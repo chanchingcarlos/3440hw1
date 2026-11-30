@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-HK">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>術語對照表 · SEEM3440 運籌學（二）</title>
+<meta name="description" content="SEEM3440 運籌學（二）終期試溫習網站：整數規劃、分支定界、線搜索法、牛頓法與最陡下降法、KKT 約束最優化，附完整歷屆試卷與逐題解答。">
+<link rel="stylesheet" href="assets/css/main.css">
+<link rel="stylesheet" href="assets/css/tools.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%2314181f'/><text x='16' y='23' font-family='serif' font-size='17' fill='%23b4532a' text-anchor='middle'>運</text></svg>">
+
+</head>
+<body>
+<div class="shell">
+
+  <aside class="rail">
+    <div class="rail__brand">
+      <a class="rail__mark" href="index.html">運籌學（二）</a>
+      <p class="rail__sub">SEEM3440 · 中大系統工程及工程管理學系</p>
+    </div>
+    <nav class="rail__nav" aria-label="章節">
+<div class="rail__group">開始</div>
+<a href="index.html">主頁</a>
+<a href="exam-day.html">考試日須知<span class="n">須知</span></a>
+<a href="exam-final-2526.html">2526 終期試逐題解<span class="n">5 題</span></a>
+<a href="past-papers.html">歷屆試卷<span class="n">3 份</span></a>
+<div class="rail__group">講義第 2 章 — 整數規劃</div>
+<a href="ch2-ip.html">§2 建模<span class="n">建模</span></a>
+<a href="ch3-bnb.html">§2 列舉與分支定界<span class="n">B&B</span></a>
+<div class="rail__group">講義第 3 章 — 非線性規劃</div>
+<a href="ch0-background.html">§3.1 數學基礎<span class="n">基礎</span></a>
+<a href="ch4-nlp-1d.html">§3.2 一維無約束<span class="n">線搜索</span></a>
+<a href="ch5-nlp-nd.html">§3.3 多維無約束<span class="n">下降法</span></a>
+<a href="ch6-constrained.html">§3.4–3.5 約束最優化<span class="n">KKT</span></a>
+<div class="rail__group">參考</div>
+<a href="formulas.html">公式速查表<span class="n">必背</span></a>
+<a href="glossary.html" aria-current="page">術語對照表<span class="n">EN＋中</span></a>
+<a href="quiz.html">自測測驗<span class="n">31 題</span></a>
+<a href="library.html">PDF 資料庫<span class="n">121 份</span></a>
+<div class="rail__group">習題詳解</div>
+<a href="hw-guide.html">五份作業逐步解<span class="n">手算</span></a>
+</nav>
+  </aside>
+
+  <div class="main">
+    <div class="topbar">
+      <div class="topbar__crumb"><b>參考</b> · 術語對照表（English＋中文）</div>
+      <div class="topbar__spacer"></div>
+      <div class="topbar__prog" data-progress></div>
+      <button class="topbar__btn" onclick="window.print()">列印本頁</button>
+    </div>
+
+    <main class="page">
+
+<div class="masthead">
+  <p class="masthead__eyebrow">參考 · 中英術語對照表</p>
+  <h1>術語對照表</h1>
+  <p class="masthead__lede">
+    2525–26 終期試卷全英文書寫。呢一頁把全科每一個重要概念嘅
+    <strong>英文專有名詞</strong>同<strong>中文解釋</strong>放在同一行，
+    等你喺考場睇到英文題目嗰陣，唔使再猜呢個詞係咩意思。
+  </p>
+</div>
+
+<div class="ff" data-filter><input class="ff__q" type="search" placeholder="搜尋英文、中文、關鍵字…  例如“big-M”、“KKT”、“分支定界”、“KKT”、“fibonacci”" aria-label="搜尋"><button class="btn ff__clear">清除</button><span class="ff__count"></span></div>
+
+<div class="note note--exam">
+  <p class="note__label">點用呢一頁</p>
+  <ul style="margin-bottom:0">
+    <li>睇卷嗰陣如果撞到一個唔明嘅英文詞，就喺上面打個關鍵字搜。</li>
+    <li>每條術語都指返去網站對應嗰一頁，方便你即時重溫做題步驟。</li>
+    <li>寫答案嗰陣：<strong>技術詞用英文</strong>（考官睇英文答卷），
+      <strong>解釋用中文</strong>。呢個比例喺
+      <a href="formulas.html">公式速查表</a> 最後一段有講。</li>
+  </ul>
+</div>
+
+<div class="rule">全科術語（English → 中文 → 解釋 → 見邊一頁）</div>
+
+<div class="tbl-wrap">
+<table class="glo__tbl">
+<thead>
+<tr>
+  <th style="width:24%">English 術語</th>
+  <th style="width:16%">中文</th>
+  <th>解釋 ／ 點解重要</th>
+  <th style="width:12%">見邊一頁</th>
+</tr>
+</thead>
+<tbody>
+<tr class="glo__chaprow"><td colspan="4" class="glo__chap">第 2 章 · <a href="ch2-ip.html">整數規劃</a></td></tr>
+<tr data-ff="Integer Programming (IP) 整數規劃 所有變數都係整數嘅線性規劃；係本課程第一部分嘅全部內容。 IP integer program 第 2 章 — 整數規劃"><td class="glo__en">Integer Programming (IP)</td><td class="glo__zh">整數規劃</td><td class="glo__note">所有變數都係整數嘅線性規劃；係本課程第一部分嘅全部內容。</td><td class="glo__page"><a href="ch2-ip.html">ch2-ip</a></td></tr>
+<tr data-ff="Linear Integer Programming (IP) 線性整數規劃 目標函數同約束都係線性、但變數要整數。2526 第 1 題原題就係問 “Formulate a Linear Integer Programming Model”。 LIP linear IP 第 2 章 — 整數規劃"><td class="glo__en">Linear Integer Programming (IP)</td><td class="glo__zh">線性整數規劃</td><td class="glo__note">目標函數同約束都係線性、但變數要整數。2526 第 1 題原題就係問 “Formulate a Linear Integer Programming Model”。</td><td class="glo__page"><a href="ch2-ip.html">ch2-ip</a></td></tr>
+<tr data-ff="Mixed Integer Programming (MIP) 混合整數規劃 只有部分變數係整數，其餘連續。實際業務問題最常見嗰種。 MIP 第 2 章 — 整數規劃"><td class="glo__en">Mixed Integer Programming (MIP)</td><td class="glo__zh">混合整數規劃</td><td class="glo__note">只有部分變數係整數，其餘連續。實際業務問題最常見嗰種。</td><td class="glo__page"><a href="ch2-ip.html">ch2-ip</a></td></tr>
+<tr data-ff="Pure Integer Programming (PIP) 純整數規劃 全部變數都係整數（唔一定 0/1）；指派同運輸問題通常屬於呢類。 PIP 第 2 章 — 整數規劃"><td class="glo__en">Pure Integer Programming (PIP)</td><td class="glo__zh">純整數規劃</td><td class="glo__note">全部變數都係整數（唔一定 0/1）；指派同運輸問題通常屬於呢類。</td><td class="glo__page"><a href="ch2-ip.html">ch2-ip</a></td></tr>
+<tr data-ff="Binary Integer Programming (BIP) 二元整數規劃 全部變數只取 0 或 1，用嚟編碼“係／否”嘅邏輯條件。 BIP 0-1 IP 0–1 IP 第 2 章 — 整數規劃"><td class="glo__en">Binary Integer Programming (BIP)</td><td class="glo__zh">二元整數規劃</td><td class="glo__note">全部變數只取 0 或 1，用嚟編碼“係／否”嘅邏輯條件。</td><td class="glo__page"><a href="ch2-ip.html">ch2-ip</a></td></tr>
+<tr data-ff="Big-M Constant 大 M 常數 一個夠大嘅常數，令非-active 嘅約束自動滿足；要有數據支持，唔可以隨便寫。 big-M Big M M constant 第 2 章 — 整數規劃"><td class="glo__en">Big-M Constant</td><td class="glo__zh">大 M 常數</td><td class="glo__note">一個夠大嘅常數，令非-active 嘅約束自動滿足；要有數據支持，唔可以隨便寫。</td><td class="glo__page"><a href="ch2-ip.html">ch2-ip</a></td></tr>
+<tr data-ff="Big-M Method 大 M 法 用大 M 常數將邏輯條件轉成線性約束嘅建模手法。 big-M method 第 2 章 — 整數規劃"><td class="glo__en">Big-M Method</td><td class="glo__zh">大 M 法</td><td class="glo__note">用大 M 常數將邏輯條件轉成線性約束嘅建模手法。</td><td class="glo__page"><a href="ch2-ip.html">ch2-ip</a></td></tr>
+<tr data-ff="Indicator Variable 二元變數 0–1 變數，用嚟表示某個活動或決策有冇發生；2526 第 1 題嘅 y₁, y₂, y₃ 就係。 indicator 第 2 章 — 整數規劃"><td class="glo__en">Indicator Variable</td><td class="glo__zh">二元變數</td><td class="glo__note">0–1 變數，用嚟表示某個活動或決策有冇發生；2526 第 1 題嘅 y₁, y₂, y₃ 就係。</td><td class="glo__page"><a href="ch2-ip.html">ch2-ip</a></td></tr>
+<tr data-ff="Either-or Constraint 互斥約束 兩條約束之中至少一條必須成立；用 y 同大 M 將佢哋分開。 either-or 第 2 章 — 整數規劃"><td class="glo__en">Either-or Constraint</td><td class="glo__zh">互斥約束</td><td class="glo__note">兩條約束之中至少一條必須成立；用 y 同大 M 將佢哋分開。</td><td class="glo__page"><a href="ch2-ip.html">ch2-ip</a></td></tr>
+<tr data-ff="Exhaustive Enumeration 列舉法 逐個試晒所有整數組合，計目標值再比較；2526 第 2 題指定要用。 enumeration brute force 第 2 章 — 整數規劃"><td class="glo__en">Exhaustive Enumeration</td><td class="glo__zh">列舉法</td><td class="glo__note">逐個試晒所有整數組合，計目標值再比較；2526 第 2 題指定要用。</td><td class="glo__page"><a href="ch3-bnb.html">ch3-bnb</a></td></tr>
+<tr data-ff="Branch-and-Bound (B&B) 分支定界法 分治式演算法：分支 → 界定 → fathom；2122 終期試一棵樹值 26 分。 B&B branch and bound 第 2 章 — 整數規劃"><td class="glo__en">Branch-and-Bound (B&B)</td><td class="glo__zh">分支定界法</td><td class="glo__note">分治式演算法：分支 → 界定 → fathom；2122 終期試一棵樹值 26 分。</td><td class="glo__page"><a href="ch3-bnb.html">ch3-bnb</a></td></tr>
+<tr data-ff="LP Relaxation 線性規劃鬆弛 放寬整數限制之後嘅 LP；佢嘅解值係原問題嘅上界。 relaxation LP relaxation 第 2 章 — 整數規劃"><td class="glo__en">LP Relaxation</td><td class="glo__zh">線性規劃鬆弛</td><td class="glo__note">放寬整數限制之後嘅 LP；佢嘅解值係原問題嘅上界。</td><td class="glo__page"><a href="ch3-bnb.html">ch3-bnb</a></td></tr>
+<tr data-ff="Incumbent 當前最優解 由分支持續改善嘅現有最佳整數解；fathom 測試 1 就係同佢比。 incumbent solution best so far 第 2 章 — 整數規劃"><td class="glo__en">Incumbent</td><td class="glo__zh">當前最優解</td><td class="glo__note">由分支持續改善嘅現有最佳整數解；fathom 測試 1 就係同佢比。</td><td class="glo__page"><a href="ch3-bnb.html">ch3-bnb</a></td></tr>
+<tr data-ff="Fathomed Node 已剪枝節點 被三個測試其中之一判定唔使再搜尋嘅分支節點。 fathom fathomed 第 2 章 — 整數規劃"><td class="glo__en">Fathomed Node</td><td class="glo__zh">已剪枝節點</td><td class="glo__note">被三個測試其中之一判定唔使再搜尋嘅分支節點。</td><td class="glo__page"><a href="ch3-bnb.html">ch3-bnb</a></td></tr>
+<tr data-ff="Integer Feasible Solution 整數可行解 所有變數都係整數、而且滿足所有約束嘅解。 integer feasible 第 2 章 — 整數規劃"><td class="glo__en">Integer Feasible Solution</td><td class="glo__zh">整數可行解</td><td class="glo__note">所有變數都係整數、而且滿足所有約束嘅解。</td><td class="glo__page"><a href="ch3-bnb.html">ch3-bnb</a></td></tr>
+<tr data-ff="Binding Constraint 起作用嘅約束 喺最優解處剛好取等號嘅約束；唔起作用就乘子為零（互補條件）。 active constraint binding 第 2 章 — 整數規劃"><td class="glo__en">Binding Constraint</td><td class="glo__zh">起作用嘅約束</td><td class="glo__note">喺最優解處剛好取等號嘅約束；唔起作用就乘子為零（互補條件）。</td><td class="glo__page"><a href="ch6-constrained.html">ch6-constrained</a></td></tr>
+<tr data-ff="Assumed Integer Solution 假設整數解 列舉法入面假設某個候選點可行、並且用咗嚟更新 incumbent 嘅解。 assumed integer 第 2 章 — 整數規劃"><td class="glo__en">Assumed Integer Solution</td><td class="glo__zh">假設整數解</td><td class="glo__note">列舉法入面假設某個候選點可行、並且用咗嚟更新 incumbent 嘅解。</td><td class="glo__page"><a href="ch3-bnb.html">ch3-bnb</a></td></tr>
+<tr data-ff="Feasible Region 可行域 滿足所有約束嘅點嘅集合；圖形法入面就係嗰多邊形。 feasible set feasible region 第 2 章 — 整數規劃"><td class="glo__en">Feasible Region</td><td class="glo__zh">可行域</td><td class="glo__note">滿足所有約束嘅點嘅集合；圖形法入面就係嗰多邊形。</td><td class="glo__page"><a href="ch2-ip.html">ch2-ip</a></td></tr>
+<tr data-ff="Objective Function 目標函數 要最大化（或最小化）嗰條式；記得明確引入 z 寫低個值。 objective function 第 2 章 — 整數規劃"><td class="glo__en">Objective Function</td><td class="glo__zh">目標函數</td><td class="glo__note">要最大化（或最小化）嗰條式；記得明確引入 z 寫低個值。</td><td class="glo__page"><a href="ch2-ip.html">ch2-ip</a></td></tr>
+<tr data-ff="Constraint 約束 限制可行解嘅條件；≤ 型、= 型、≥ 型各有唔同處理手法。 constraints 第 2 章 — 整數規劃"><td class="glo__en">Constraint</td><td class="glo__zh">約束</td><td class="glo__note">限制可行解嘅條件；≤ 型、= 型、≥ 型各有唔同處理手法。</td><td class="glo__page"><a href="ch2-ip.html">ch2-ip</a></td></tr>
+<tr data-ff="Optimal Solution 最優解 令目標函數達到最佳值嘅可行解。 optimum optimal solution 第 2 章 — 整數規劃"><td class="glo__en">Optimal Solution</td><td class="glo__zh">最優解</td><td class="glo__note">令目標函數達到最佳值嘅可行解。</td><td class="glo__page"><a href="ch2-ip.html">ch2-ip</a></td></tr>
+<tr data-ff="Dual Problem 對偶問題 由原問題推導出嚟嘅線性規劃；分支定界第二步用對偶單純形法求解。 dual dual problem 第 2 章 — 整數規劃"><td class="glo__en">Dual Problem</td><td class="glo__zh">對偶問題</td><td class="glo__note">由原問題推導出嚟嘅線性規劃；分支定界第二步用對偶單純形法求解。</td><td class="glo__page"><a href="ch3-bnb.html">ch3-bnb</a></td></tr>
+<tr class="glo__chaprow"><td colspan="4" class="glo__chap">第 3 章 · <a href="ch0-background.html">數學基礎</a></td></tr>
+<tr data-ff="Hessian Matrix 海森矩陣 二階偏導組成嘅對稱矩陣 ∇²f(x)；決定一個駐點嘅性質。 Hessian 第 3 章 — 數學基礎"><td class="glo__en">Hessian Matrix</td><td class="glo__zh">海森矩陣</td><td class="glo__note">二階偏導組成嘅對稱矩陣 ∇²f(x)；決定一個駐點嘅性質。</td><td class="glo__page"><a href="ch0-background.html">ch0-background</a></td></tr>
+<tr data-ff="Sylvester's Criterion 賽爾維斯特準則 對稱矩陣正定 ⟺ 所有首領主子式都為正；2526 第 4 題指定用。 Sylvester Sylvester's criterion leading principal minors 第 3 章 — 數學基礎"><td class="glo__en">Sylvester's Criterion</td><td class="glo__zh">賽爾維斯特準則</td><td class="glo__note">對稱矩陣正定 ⟺ 所有首領主子式都為正；2526 第 4 題指定用。</td><td class="glo__page"><a href="ch0-background.html">ch0-background</a></td></tr>
+<tr data-ff="Positive Definite (PD) 正定 所有特徵值都係正；2×2 情況即 a₁₁ > 0 且 a₁₁a₂₂ − a₁₂² > 0。 PD positive definite 第 3 章 — 數學基礎"><td class="glo__en">Positive Definite (PD)</td><td class="glo__zh">正定</td><td class="glo__note">所有特徵值都係正；2×2 情況即 a₁₁ > 0 且 a₁₁a₂₂ − a₁₂² > 0。</td><td class="glo__page"><a href="ch0-background.html">ch0-background</a></td></tr>
+<tr data-ff="Positive Semidefinite (PSD) 半正定 所有特徵值非負；喺二階必要條件入面出現。 PSD positive semidefinite 第 3 章 — 數學基礎"><td class="glo__en">Positive Semidefinite (PSD)</td><td class="glo__zh">半正定</td><td class="glo__note">所有特徵值非負；喺二階必要條件入面出現。</td><td class="glo__page"><a href="ch0-background.html">ch0-background</a></td></tr>
+<tr data-ff="Indefinite 不定 有正有負嘅特徵值；對應到鞍點。 indefinite matrix 第 3 章 — 數學基礎"><td class="glo__en">Indefinite</td><td class="glo__zh">不定</td><td class="glo__note">有正有負嘅特徵值；對應到鞍點。</td><td class="glo__page"><a href="ch0-background.html">ch0-background</a></td></tr>
+<tr data-ff="Saddle Point 鞍點 Hessian 不定時嘅駐點；某啲方向係極小、某些方向係極大。 saddle 第 3 章 — 數學基礎"><td class="glo__en">Saddle Point</td><td class="glo__zh">鞍點</td><td class="glo__note">Hessian 不定時嘅駐點；某啲方向係極小、某些方向係極大。</td><td class="glo__page"><a href="ch0-background.html">ch0-background</a></td></tr>
+<tr data-ff="Strict Convexity 嚴格凸性 嚴格凸函數保證任何駐點都係唯一嘅全局極小點。 strictly convex 第 3 章 — 數學基礎"><td class="glo__en">Strict Convexity</td><td class="glo__zh">嚴格凸性</td><td class="glo__note">嚴格凸函數保證任何駐點都係唯一嘅全局極小點。</td><td class="glo__page"><a href="ch0-background.html">ch0-background</a></td></tr>
+<tr data-ff="Taylor Expansion 泰勒展開 用局部多項式近似函數；牛頓法嘅理論基礎。 Taylor Taylor theorem 第 3 章 — 數學基礎"><td class="glo__en">Taylor Expansion</td><td class="glo__zh">泰勒展開</td><td class="glo__note">用局部多項式近似函數；牛頓法嘅理論基礎。</td><td class="glo__page"><a href="ch0-background.html">ch0-background</a></td></tr>
+<tr data-ff="Stationary Point 駐點 滿足 ∇f(x̄) = 0 嘅點；係咪極小點要靠二階條件判斷。 stationary critical point 第 3 章 — 數學基礎"><td class="glo__en">Stationary Point</td><td class="glo__zh">駐點</td><td class="glo__note">滿足 ∇f(x̄) = 0 嘅點；係咪極小點要靠二階條件判斷。</td><td class="glo__page"><a href="ch5-nlp-nd.html">ch5-nlp-nd</a></td></tr>
+<tr class="glo__chaprow"><td colspan="4" class="glo__chap">第 3 章 §3.2 · <a href="ch4-nlp-1d.html">一維無約束最優化</a></td></tr>
+<tr data-ff="Unconstrained Optimization 無約束最優化 冇任何約束嘅最小化問題；2526 第 3、4 題都係呢類。 unconstrained 第 3 章 §3.2 — 一維無約束最優化"><td class="glo__en">Unconstrained Optimization</td><td class="glo__zh">無約束最優化</td><td class="glo__note">冇任何約束嘅最小化問題；2526 第 3、4 題都係呢類。</td><td class="glo__page"><a href="ch4-nlp-1d.html">ch4-nlp-1d</a></td></tr>
+<tr data-ff="Line Search 線搜索 沿住一個方向搵最好嘅步長；最陡下降同牛頓法都要靠佢。 line search 第 3 章 §3.2 — 一維無約束最優化"><td class="glo__en">Line Search</td><td class="glo__zh">線搜索</td><td class="glo__note">沿住一個方向搵最好嘅步長；最陡下降同牛頓法都要靠佢。</td><td class="glo__page"><a href="ch4-nlp-1d.html">ch4-nlp-1d</a></td></tr>
+<tr data-ff="Unimodal Function 單峰函數 先單調跌再單調升；六種線搜索方法全部只靠呢個假設。 unimodal 第 3 章 §3.2 — 一維無約束最優化"><td class="glo__en">Unimodal Function</td><td class="glo__zh">單峰函數</td><td class="glo__note">先單調跌再單調升；六種線搜索方法全部只靠呢個假設。</td><td class="glo__page"><a href="ch4-nlp-1d.html">ch4-nlp-1d</a></td></tr>
+<tr data-ff="Interval of Uncertainty 不確定區間 線搜索過程中仍然可能藏住極小點嘅區間 [aₙ, bₙ]。 uncertain interval interval of uncertainty 第 3 章 §3.2 — 一維無約束最優化"><td class="glo__en">Interval of Uncertainty</td><td class="glo__zh">不確定區間</td><td class="glo__note">線搜索過程中仍然可能藏住極小點嘅區間 [aₙ, bₙ]。</td><td class="glo__page"><a href="ch4-nlp-1d.html">ch4-nlp-1d</a></td></tr>
+<tr data-ff="Fibonacci Search 斐波那契搜索 縮區間方法入面最快嘅一種；但總求值次數 N 必須事先定好。 Fibonacci fibonacci search 第 3 章 §3.2 — 一維無約束最優化"><td class="glo__en">Fibonacci Search</td><td class="glo__zh">斐波那契搜索</td><td class="glo__note">縮區間方法入面最快嘅一種；但總求值次數 N 必須事先定好。</td><td class="glo__page"><a href="ch4-nlp-1d.html">ch4-nlp-1d</a></td></tr>
+<tr data-ff="Golden Section Search 黃金分割搜索 用 τ = 0.618 取代斐波那契比值；唔使事先定 N。 golden section golden ratio 第 3 章 §3.2 — 一維無約束最優化"><td class="glo__en">Golden Section Search</td><td class="glo__zh">黃金分割搜索</td><td class="glo__note">用 τ = 0.618 取代斐波那契比值；唔使事先定 N。</td><td class="glo__page"><a href="ch4-nlp-1d.html">ch4-nlp-1d</a></td></tr>
+<tr data-ff="Golden Ratio 黃金比例 τ = (√5 − 1)/2 ≈ 0.618；黃金分割搜索嘅收縮比。 golden ratio tau 第 3 章 §3.2 — 一維無約束最優化"><td class="glo__en">Golden Ratio</td><td class="glo__zh">黃金比例</td><td class="glo__note">τ = (√5 − 1)/2 ≈ 0.618；黃金分割搜索嘅收縮比。</td><td class="glo__page"><a href="formulas.html">formulas</a></td></tr>
+<tr data-ff="Dichotomous Search 二分搜索 喺中點左右各 δ/2 求值；兩個求值點之間距離正好係 δ。 dichotomous dichotomous search 第 3 章 §3.2 — 一維無約束最優化"><td class="glo__en">Dichotomous Search</td><td class="glo__zh">二分搜索</td><td class="glo__note">喺中點左右各 δ/2 求值；兩個求值點之間距離正好係 δ。</td><td class="glo__page"><a href="ch4-nlp-1d.html">ch4-nlp-1d</a></td></tr>
+<tr data-ff="Bisection Method 平分法 要第一階導數；區間每次縮一半，收敛最快嘅一維方法。 bisection 第 3 章 §3.2 — 一維無約束最優化"><td class="glo__en">Bisection Method</td><td class="glo__zh">平分法</td><td class="glo__note">要第一階導數；區間每次縮一半，收敛最快嘅一維方法。</td><td class="glo__page"><a href="ch4-nlp-1d.html">ch4-nlp-1d</a></td></tr>
+<tr data-ff="Newton-Raphson Method 牛頓法 用二次近似求極小；收斂階至少 2，但起點太遠就會崩。 Newton's method Newton method Newton-Raphson 第 3 章 §3.2 — 一維無約束最優化"><td class="glo__en">Newton-Raphson Method</td><td class="glo__zh">牛頓法</td><td class="glo__note">用二次近似求極小；收斂階至少 2，但起點太遠就會崩。</td><td class="glo__page"><a href="ch5-nlp-nd.html">ch5-nlp-nd</a></td></tr>
+<tr class="glo__chaprow"><td colspan="4" class="glo__chap">第 3 章 §3.3 · <a href="ch5-nlp-nd.html">多維無約束最優化</a></td></tr>
+<tr data-ff="Steepest Descent Method 最陡下降法 方向 d = −∇f(x)；全域收斂，但收斂慢。 steepest descent 第 3 章 §3.3 — 多維無約束最優化"><td class="glo__en">Steepest Descent Method</td><td class="glo__zh">最陡下降法</td><td class="glo__note">方向 d = −∇f(x)；全域收斂，但收斂慢。</td><td class="glo__page"><a href="ch5-nlp-nd.html">ch5-nlp-nd</a></td></tr>
+<tr data-ff="Descent Direction 下降方向 令 f 沿住呢個方向下降嘅方向；最陡下降方向就係 −∇f(x)。 descent direction 第 3 章 §3.3 — 多維無約束最優化"><td class="glo__en">Descent Direction</td><td class="glo__zh">下降方向</td><td class="glo__note">令 f 沿住呢個方向下降嘅方向；最陡下降方向就係 −∇f(x)。</td><td class="glo__page"><a href="ch5-nlp-nd.html">ch5-nlp-nd</a></td></tr>
+<tr data-ff="Step Length 步長 沿搜索方向行嘅距離 α；牛頓法崩壞通常就係步長太大。 step length 第 3 章 §3.3 — 多維無約束最優化"><td class="glo__en">Step Length</td><td class="glo__zh">步長</td><td class="glo__note">沿搜索方向行嘅距離 α；牛頓法崩壞通常就係步長太大。</td><td class="glo__page"><a href="ch5-nlp-nd.html">ch5-nlp-nd</a></td></tr>
+<tr data-ff="Armijo Rule 阿米若條件 線搜索接受條件：f(x + αd) 足夠細幅下降先接受呢個步長。 Armijo Armijo rule 第 3 章 §3.3 — 多維無約束最優化"><td class="glo__en">Armijo Rule</td><td class="glo__zh">阿米若條件</td><td class="glo__note">線搜索接受條件：f(x + αd) 足夠細幅下降先接受呢個步長。</td><td class="glo__page"><a href="ch5-nlp-nd.html">ch5-nlp-nd</a></td></tr>
+<tr data-ff="Modified Hessian Matrix 修正海森矩陣 用 ∇²f + βI（β ≥ 0）令方向一定有定義；2122 同 1718 都用過。 modified Hessian Hessian modification 第 3 章 §3.3 — 多維無約束最優化"><td class="glo__en">Modified Hessian Matrix</td><td class="glo__zh">修正海森矩陣</td><td class="glo__note">用 ∇²f + βI（β ≥ 0）令方向一定有定義；2122 同 1718 都用過。</td><td class="glo__page"><a href="ch5-nlp-nd.html">ch5-nlp-nd</a></td></tr>
+<tr data-ff="First-order Necessary Condition 一階必要條件 無約束時即係 ∇f(x*) = 0；答題要逐個分量寫方程。 first-order necessary 第 3 章 §3.3 — 多維無約束最優化"><td class="glo__en">First-order Necessary Condition</td><td class="glo__zh">一階必要條件</td><td class="glo__note">無約束時即係 ∇f(x*) = 0；答題要逐個分量寫方程。</td><td class="glo__page"><a href="ch5-nlp-nd.html">ch5-nlp-nd</a></td></tr>
+<tr class="glo__chaprow"><td colspan="4" class="glo__chap">第 3 章 §3.4–3.5 · <a href="ch6-constrained.html">約束最優化</a></td></tr>
+<tr data-ff="Equality Constrained Optimization 等式約束最優化 約束全部寫成 h(x) = 0；用拉格朗日乘子處理。 equality constrained 第 3 章 §3.4–3.5 — 約束最優化"><td class="glo__en">Equality Constrained Optimization</td><td class="glo__zh">等式約束最優化</td><td class="glo__note">約束全部寫成 h(x) = 0；用拉格朗日乘子處理。</td><td class="glo__page"><a href="ch6-constrained.html">ch6-constrained</a></td></tr>
+<tr data-ff="Inequality Constrained Optimization 不等式約束最優化 包含 g(x) ≤ 0 嘅約束；要用 KKT 條件同互補條件。 inequality constrained 第 3 章 §3.4–3.5 — 約束最優化"><td class="glo__en">Inequality Constrained Optimization</td><td class="glo__zh">不等式約束最優化</td><td class="glo__note">包含 g(x) ≤ 0 嘅約束；要用 KKT 條件同互補條件。</td><td class="glo__page"><a href="ch6-constrained.html">ch6-constrained</a></td></tr>
+<tr data-ff="Lagrangian 拉格朗日函數 本課程用 L(x, λ) = f(x) + Σλᵢhᵢ(x)；正負號用錯會全盤皆輸。 Lagrangian function 第 3 章 §3.4–3.5 — 約束最優化"><td class="glo__en">Lagrangian</td><td class="glo__zh">拉格朗日函數</td><td class="glo__note">本課程用 L(x, λ) = f(x) + Σλᵢhᵢ(x)；正負號用錯會全盤皆輸。</td><td class="glo__page"><a href="ch6-constrained.html">ch6-constrained</a></td></tr>
+<tr data-ff="Lagrange Multiplier 拉格朗日乘子 等式約束嘅乘子；2526 第 5 題答案係 λ* = 1。 multiplier Lagrange multiplier 第 3 章 §3.4–3.5 — 約束最優化"><td class="glo__en">Lagrange Multiplier</td><td class="glo__zh">拉格朗日乘子</td><td class="glo__note">等式約束嘅乘子；2526 第 5 題答案係 λ* = 1。</td><td class="glo__page"><a href="ch6-constrained.html">ch6-constrained</a></td></tr>
+<tr data-ff="KKT Conditions 庫哈－塔克條件 不等式約束嘅一階必要條件：可行性、互補、乘子符號、梯度為零。 KKT Karush-Kuhn-Tucker 第 3 章 §3.4–3.5 — 約束最優化"><td class="glo__en">KKT Conditions</td><td class="glo__zh">庫哈－塔克條件</td><td class="glo__note">不等式約束嘅一階必要條件：可行性、互補、乘子符號、梯度為零。</td><td class="glo__page"><a href="ch6-constrained.html">ch6-constrained</a></td></tr>
+<tr data-ff="Complementary Slackness 互補條件 μⱼgⱼ(x*) = 0；約束唔起作用就乘子係零。 complementary slackness 第 3 章 §3.4–3.5 — 約束最優化"><td class="glo__en">Complementary Slackness</td><td class="glo__zh">互補條件</td><td class="glo__note">μⱼgⱼ(x*) = 0；約束唔起作用就乘子係零。</td><td class="glo__page"><a href="ch6-constrained.html">ch6-constrained</a></td></tr>
+<tr data-ff="Second-order Sufficient Condition 二階充分條件 Hessian（喺切空間上）正定 ⟹ 嚴格局部極小點。 second-order sufficient 第 3 章 §3.4–3.5 — 約束最優化"><td class="glo__en">Second-order Sufficient Condition</td><td class="glo__zh">二階充分條件</td><td class="glo__note">Hessian（喺切空間上）正定 ⟹ 嚴格局部極小點。</td><td class="glo__page"><a href="ch6-constrained.html">ch6-constrained</a></td></tr>
+<tr data-ff="Strict Local Minimizer 嚴格局部極小點 附近所有其他點嘅目標值都嚴格大過佢；考試結論句式 “Hence x* is a strict local minimizer.” strict local minimizer strict local minimiser 第 3 章 §3.4–3.5 — 約束最優化"><td class="glo__en">Strict Local Minimizer</td><td class="glo__zh">嚴格局部極小點</td><td class="glo__note">附近所有其他點嘅目標值都嚴格大過佢；考試結論句式 “Hence x* is a strict local minimizer.”</td><td class="glo__page"><a href="ch6-constrained.html">ch6-constrained</a></td></tr>
+<tr data-ff="Tangent Space 切空間 留喺約束面上嘅方向所組成嘅子空間；二階判別只可以喺呢度做。 tangent space 第 3 章 §3.4–3.5 — 約束最優化"><td class="glo__en">Tangent Space</td><td class="glo__zh">切空間</td><td class="glo__note">留喺約束面上嘅方向所組成嘅子空間；二階判別只可以喺呢度做。</td><td class="glo__page"><a href="ch6-constrained.html">ch6-constrained</a></td></tr>
+<tr data-ff="Critical Direction 臨界方向 滿足 ∇h(x*)ᵀy = 0 嘅方向 y；2526 第 5 題 (c) 就係搵佢。 critical direction 第 3 章 §3.4–3.5 — 約束最優化"><td class="glo__en">Critical Direction</td><td class="glo__zh">臨界方向</td><td class="glo__note">滿足 ∇h(x*)ᵀy = 0 嘅方向 y；2526 第 5 題 (c) 就係搵佢。</td><td class="glo__page"><a href="ch6-constrained.html">ch6-constrained</a></td></tr>
+<tr data-ff="Quadratic Form 二次型 yᵀ∇²L y；正定 ⟹ 嚴格局部極小，負定 ⟹ 嚴格局部極大。 quadratic form 第 3 章 §3.4–3.5 — 約束最優化"><td class="glo__en">Quadratic Form</td><td class="glo__zh">二次型</td><td class="glo__note">yᵀ∇²L y；正定 ⟹ 嚴格局部極小，負定 ⟹ 嚴格局部極大。</td><td class="glo__page"><a href="ch6-constrained.html">ch6-constrained</a></td></tr>
+<tr class="glo__chaprow"><td colspan="4" class="glo__chap">第 4–5 章（2018 講義） · <a href="hw-guide.html">動態規劃與馬可夫</a></td></tr>
+<tr data-ff="Dynamic Programming 動態規劃 將多階段決策問題逐段拆解嘅方法；作業 4 兩條題都用。 DP 第 4–5 章（2018 講義）— 動態規劃與馬可夫"><td class="glo__en">Dynamic Programming</td><td class="glo__zh">動態規劃</td><td class="glo__note">將多階段決策問題逐段拆解嘅方法；作業 4 兩條題都用。</td><td class="glo__page"><a href="hw-guide.html">hw-guide</a></td></tr>
+<tr data-ff="Bellman's Principle of Optimality 貝爾曼最優性原理 “每一步都揀最好嘅選擇，全段就最好”；DP 嘅理論基礎。 Bellman principle of optimality 第 4–5 章（2018 講義）— 動態規劃與馬可夫"><td class="glo__en">Bellman's Principle of Optimality</td><td class="glo__zh">貝爾曼最優性原理</td><td class="glo__note">“每一步都揀最好嘅選擇，全段就最好”；DP 嘅理論基礎。</td><td class="glo__page"><a href="hw-guide.html">hw-guide</a></td></tr>
+<tr data-ff="Bellman Equation 貝爾曼方程 將剩餘問題嘅價值寫成遞迴關係嘅方程。 Bellman equation 第 4–5 章（2018 講義）— 動態規劃與馬可夫"><td class="glo__en">Bellman Equation</td><td class="glo__zh">貝爾曼方程</td><td class="glo__note">將剩餘問題嘅價值寫成遞迴關係嘅方程。</td><td class="glo__page"><a href="hw-guide.html">hw-guide</a></td></tr>
+<tr data-ff="Stage 階段 DP 裏面決策嘅時間步驟；一條路徑由若干階段組成。 stage 第 4–5 章（2018 講義）— 動態規劃與馬可夫"><td class="glo__en">Stage</td><td class="glo__zh">階段</td><td class="glo__note">DP 裏面決策嘅時間步驟；一條路徑由若干階段組成。</td><td class="glo__page"><a href="hw-guide.html">hw-guide</a></td></tr>
+<tr data-ff="State 狀態 喺某個階段嘅現況摘要；由狀態出發嘅最優選擇只取決於狀態。 state 第 4–5 章（2018 講義）— 動態規劃與馬可夫"><td class="glo__en">State</td><td class="glo__zh">狀態</td><td class="glo__note">喺某個階段嘅現況摘要；由狀態出發嘅最優選擇只取決於狀態。</td><td class="glo__page"><a href="hw-guide.html">hw-guide</a></td></tr>
+<tr data-ff="Decision 決策 喺一個狀態之下可以揀嘅行動方案。 decision 第 4–5 章（2018 講義）— 動態規劃與馬可夫"><td class="glo__en">Decision</td><td class="glo__zh">決策</td><td class="glo__note">喺一個狀態之下可以揀嘅行動方案。</td><td class="glo__page"><a href="hw-guide.html">hw-guide</a></td></tr>
+<tr data-ff="Transition Function 轉移函數 由（狀態、決策）去到下一個狀態嘅規則。 transition function 第 4–5 章（2018 講義）— 動態規劃與馬可夫"><td class="glo__en">Transition Function</td><td class="glo__zh">轉移函數</td><td class="glo__note">由（狀態、決策）去到下一個狀態嘅規則。</td><td class="glo__page"><a href="hw-guide.html">hw-guide</a></td></tr>
+<tr data-ff="Return Function 收益函數 由某個階段開始嘅累積收益。 return function 第 4–5 章（2018 講義）— 動態規劃與馬可夫"><td class="glo__en">Return Function</td><td class="glo__zh">收益函數</td><td class="glo__note">由某個階段開始嘅累積收益。</td><td class="glo__page"><a href="hw-guide.html">hw-guide</a></td></tr>
+<tr data-ff="Backward Recursion 倒推法 由最後一個階段向前推；Stage 遞迴嘅標準做法。 backward recursion 第 4–5 章（2018 講義）— 動態規劃與馬可夫"><td class="glo__en">Backward Recursion</td><td class="glo__zh">倒推法</td><td class="glo__note">由最後一個階段向前推；Stage 遞迴嘅標準做法。</td><td class="glo__page"><a href="hw-guide.html">hw-guide</a></td></tr>
+<tr data-ff="Forward Recursion 正推法 由第一個階段向後推；資源分配問題通常用呢個。 forward recursion 第 4–5 章（2018 講義）— 動態規劃與馬可夫"><td class="glo__en">Forward Recursion</td><td class="glo__zh">正推法</td><td class="glo__note">由第一個階段向後推；資源分配問題通常用呢個。</td><td class="glo__page"><a href="hw-guide.html">hw-guide</a></td></tr>
+<tr data-ff="Resource Allocation Problem 資源分配問題 有限資源分畀多個用途、以最大化總收益；DP 嘅典型例子。 resource allocation 第 4–5 章（2018 講義）— 動態規劃與馬可夫"><td class="glo__en">Resource Allocation Problem</td><td class="glo__zh">資源分配問題</td><td class="glo__note">有限資源分畀多個用途、以最大化總收益；DP 嘅典型例子。</td><td class="glo__page"><a href="hw-guide.html">hw-guide</a></td></tr>
+<tr data-ff="Markov Chain 馬可夫鏈 下一個狀態嘅分佈只取決於現時狀態；作業 5 第 1 題。 Markov Markov chain 第 4–5 章（2018 講義）— 動態規劃與馬可夫"><td class="glo__en">Markov Chain</td><td class="glo__zh">馬可夫鏈</td><td class="glo__note">下一個狀態嘅分佈只取決於現時狀態；作業 5 第 1 題。</td><td class="glo__page"><a href="hw-guide.html">hw-guide</a></td></tr>
+<tr data-ff="State Transition Matrix 狀態轉移矩陣 以機率為元素、描述狀態之間轉移嘅矩陣 P。 transition matrix 第 4–5 章（2018 講義）— 動態規劃與馬可夫"><td class="glo__en">State Transition Matrix</td><td class="glo__zh">狀態轉移矩陣</td><td class="glo__note">以機率為元素、描述狀態之間轉移嘅矩陣 P。</td><td class="glo__page"><a href="hw-guide.html">hw-guide</a></td></tr>
+<tr data-ff="Steady-state Distribution 穩態分佈 長期-limit 各狀態嘅機率分佈；由 π = πP 解出。 steady state stationary distribution 第 4–5 章（2018 講義）— 動態規劃與馬可夫"><td class="glo__en">Steady-state Distribution</td><td class="glo__zh">穩態分佈</td><td class="glo__note">長期-limit 各狀態嘅機率分佈；由 π = πP 解出。</td><td class="glo__page"><a href="hw-guide.html">hw-guide</a></td></tr>
+<tr data-ff="Markov Decision Process (MDP) 馬可夫決策過程 狀態轉移具馬可夫性、而行動會影響回報嘅決策過程。 MDP 第 4–5 章（2018 講義）— 動態規劃與馬可夫"><td class="glo__en">Markov Decision Process (MDP)</td><td class="glo__zh">馬可夫決策過程</td><td class="glo__note">狀態轉移具馬可夫性、而行動會影響回報嘅決策過程。</td><td class="glo__page"><a href="hw-guide.html">hw-guide</a></td></tr>
+<tr data-ff="Value Function 價值函數 由某個狀態出發可以攞到嘅最大期望累積回報。 value function 第 4–5 章（2018 講義）— 動態規劃與馬可夫"><td class="glo__en">Value Function</td><td class="glo__zh">價值函數</td><td class="glo__note">由某個狀態出發可以攞到嘅最大期望累積回報。</td><td class="glo__page"><a href="hw-guide.html">hw-guide</a></td></tr>
+<tr data-ff="Policy 策略 由狀態決定行動嘅規則；MDP 最優化嘅成果。 policy 第 4–5 章（2018 講義）— 動態規劃與馬可夫"><td class="glo__en">Policy</td><td class="glo__zh">策略</td><td class="glo__note">由狀態決定行動嘅規則；MDP 最優化嘅成果。</td><td class="glo__page"><a href="hw-guide.html">hw-guide</a></td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="rule">答卷常用英文句式 — 照抄就得分</div>
+
+<div class="tbl-wrap"><table class=""><thead><tr><th class="">場合</th><th class="">英文原句</th><th class="">中文意思</th></tr></thead><tbody><tr><td class="">證明正定</td><td class="">Its leading principal minors are 3 and 55. Both are positive, so ∇²f is positive definite by Sylvester's criterion.</td><td class="">其首領主子式為 3 同 55，兩者皆正，故 ∇²f 由賽爾維斯特準則知為正定。</td></tr><tr><td class="">fathom 測試</td><td class="">Bound ≈ 23.33 &gt; z* = 23, so test 1 fails. The LP relaxation has no feasible solution, so it is fathomed by test 2.</td><td class="">上界約 23.33 大過 z* = 23，故測試 1 失敗；LP 鬆弛無可行解，故由測試 2 剪枝。</td></tr><tr><td class="">LP 解係整數</td><td class="">The optimal solution of the LP relaxation is integral, so the node is fathomed by test 3 and becomes the incumbent solution.</td><td class="">LP 鬆弛嘅最優解為整數，故該節點由測試 3 剪枝，並成為當前最優解。</td></tr><tr><td class="">分支變數</td><td class="">The first fractional variable in natural order is x₁ = 3.75, so we branch on x₁.</td><td class="">自然次序下第一個非整數變數為 x₁ = 3.75，故喺 x₁ 上分支。</td></tr><tr><td class="">KKT 互補</td><td class="">The multiplier μ₁ = 0 by complementary slackness since g₁(x*) &lt; 0.</td><td class="">由於 g₁(x*) &lt; 0，由互補條件知乘子 μ₁ = 0。</td></tr><tr><td class="">切空間</td><td class="">The critical direction y must satisfy ∇h(x*)ᵀy = 0.</td><td class="">臨界方向 y 必須滿足 ∇h(x*)ᵀy = 0。</td></tr><tr><td class="">嚴格局部極小</td><td class="">Hence x* is a strict local minimizer.</td><td class="">故 x* 係嚴格局部極小點。</td></tr><tr><td class="">大 M</td><td class="">M₁ = min{⌊480/8⌋, ⌊320/5⌋, ⌊150/3⌋} = min{60, 64, 50} = 50.</td><td class="">大 M 常數取遍所有含該變數約束之比值下限，並向下取整。</td></tr></tbody></table></div>
+
+<div class="rule">出處</div>
+
+<div class="docs"><a class="doc" href="assets/pdf/final-2526.pdf" target="_blank" rel="noopener"><span class="doc__icon">PDF</span><span><span class="doc__t">2525–26 終期試卷（全英文）</span> <span class="doc__d">試卷原題，可對照術語</span></span></a>
+<a class="doc" href="assets/pdf/final-2526-solutions.pdf" target="_blank" rel="noopener"><span class="doc__icon">PDF</span><span><span class="doc__t">2525–26 終期試官方解答</span> <span class="doc__d">官方英文句式來源</span></span></a>
+<a class="doc" href="assets/pdf/lec-ch02.pdf" target="_blank" rel="noopener"><span class="doc__icon">PDF</span><span><span class="doc__t">第 2 章 — 整數規劃</span> <span class="doc__d">IP 建模術語</span></span></a>
+<a class="doc" href="assets/pdf/lec-ch06.pdf" target="_blank" rel="noopener"><span class="doc__icon">PDF</span><span><span class="doc__t">第 3 章 §3.4–3.5 — 約束最優化</span> <span class="doc__d">Lagrangian、KKT 術語</span></span></a></div>
+
+<div class="note note--key">
+  <p class="note__label">返去考試</p>
+  <p style="margin:0">
+    <a href="index.html">主頁</a> ·
+    <a href="exam-final-2526.html">2526 逐題解</a> ·
+    <a href="formulas.html">公式速查表</a> ·
+    <a href="exam-day.html">考試日須知</a>
+  </p>
+</div>
+
+<nav class="pagenav"><a class="prev" href="formulas.html"><small>← 上一頁</small><strong>公式速查表</strong></a><a class="next" href="quiz.html"><small>下一頁 →</small><strong>自測測驗</strong></a></nav>
+    </main>
+
+    <footer class="foot">
+      <div class="foot__in">
+        <div>
+          <strong>SEEM3440 運籌學（二）</strong><br>
+          終期試 — 12 月 17 日（四）12:30–14:30，大學體育館。<br>
+          開卷，只准紙本；所有電子器材一律禁止。
+        </div>
+        <div class="foot__sig">
+          由 <strong>Carlos</strong>（學號 1155214176）自學編製<br>
+          香港中文大學 系統工程及工程管理學系<br>
+          講義版權 © 吳志光博士（Dr. Ng Chi-Kong）
+        </div>
+      </div>
+      <p class="foot__note">
+        呢個網站係一個人讀書時整出嚟嘅讀書筆記，主要用途係考試前可以快速翻返公式表同自己嘅推導步驟。
+        內容以課程講義為準；如果同老師講嘅有出入，梗係以老師為準。唔好轉發課程材料。
+      </p>
+    </footer>
+  </div>
+</div>
+<script src="assets/js/tools.js" defer></script>
+</body>
+</html>

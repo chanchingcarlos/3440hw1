@@ -1,1 +1,12 @@
-.DS_Store
+# 課程 PDF 已由獨立 repo chanchingcarlos/or2 托管並部署到 GitHub Pages
+# 呢度唔重複存放，避免同一批 121 份 PDF 入兩次 git history
+study-site/assets/pdf/
+
+# Python build 產生嘅快取
+__pycache__/
+*.pyc
+
+# 建置過程嘅臨時產物
+study-site/_site/
+study-site/build/_*.json
+study-site/_shot*.png

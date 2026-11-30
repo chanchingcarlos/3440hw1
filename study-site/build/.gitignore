@@ -1,0 +1,10 @@
+# Python build 產生嘅快取
+__pycache__/
+*.pyc
+
+# 建置過程嘅臨時產物／除錯腳本
+.pdfinfo.json
+_dbg_*.py
+_fixquotes.py
+_repair_escapes.py
+*.bak

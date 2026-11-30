@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-HK">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>一維無約束最優化 · SEEM3440 運籌學（二）</title>
+<meta name="description" content="SEEM3440 運籌學（二）終期試溫習網站：整數規劃、分支定界、線搜索法、牛頓法與最陡下降法、KKT 約束最優化，附完整歷屆試卷與逐題解答。">
+<link rel="stylesheet" href="assets/css/main.css">
+<link rel="stylesheet" href="assets/css/tools.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%2314181f'/><text x='16' y='23' font-family='serif' font-size='17' fill='%23b4532a' text-anchor='middle'>運</text></svg>">
+
+</head>
+<body>
+<div class="shell">
+
+  <aside class="rail">
+    <div class="rail__brand">
+      <a class="rail__mark" href="index.html">運籌學（二）</a>
+      <p class="rail__sub">SEEM3440 · 中大系統工程及工程管理學系</p>
+    </div>
+    <nav class="rail__nav" aria-label="章節">
+<div class="rail__group">開始</div>
+<a href="index.html">主頁</a>
+<a href="exam-day.html">考試日須知<span class="n">須知</span></a>
+<a href="exam-final-2526.html">2526 終期試逐題解<span class="n">5 題</span></a>
+<a href="past-papers.html">歷屆試卷<span class="n">3 份</span></a>
+<div class="rail__group">講義第 2 章 — 整數規劃</div>
+<a href="ch2-ip.html">§2 建模<span class="n">建模</span></a>
+<a href="ch3-bnb.html">§2 列舉與分支定界<span class="n">B&B</span></a>
+<div class="rail__group">講義第 3 章 — 非線性規劃</div>
+<a href="ch0-background.html">§3.1 數學基礎<span class="n">基礎</span></a>
+<a href="ch4-nlp-1d.html" aria-current="page">§3.2 一維無約束<span class="n">線搜索</span></a>
+<a href="ch5-nlp-nd.html">§3.3 多維無約束<span class="n">下降法</span></a>
+<a href="ch6-constrained.html">§3.4–3.5 約束最優化<span class="n">KKT</span></a>
+<div class="rail__group">參考</div>
+<a href="formulas.html">公式速查表<span class="n">必背</span></a>
+<a href="glossary.html">術語對照表<span class="n">EN＋中</span></a>
+<a href="quiz.html">自測測驗<span class="n">31 題</span></a>
+<a href="library.html">PDF 資料庫<span class="n">121 份</span></a>
+<div class="rail__group">習題詳解</div>
+<a href="hw-guide.html">五份作業逐步解<span class="n">手算</span></a>
+</nav>
+  </aside>
+
+  <div class="main">
+    <div class="topbar">
+      <div class="topbar__crumb"><b>第 3 章 §3.2</b> · 非線性規劃 — 一維線搜索</div>
+      <div class="topbar__spacer"></div>
+      <div class="topbar__prog" data-progress></div>
+      <button class="topbar__btn" onclick="window.print()">列印本頁</button>
+    </div>
+
+    <main class="page">
+
+<div class="masthead">
+  <p class="masthead__eyebrow">第 3 章 · 非線性規劃 — §3.2 一維無約束最優化<span class="masthead__eyebrow__en">Chapter 3 · Nonlinear Programming — §3.2 One-Dimensional Unconstrained</span></p>
+  <h1>線搜索法</h1>
+  <p class="masthead__lede">
+    線搜索係解決一維最小化問題嘅程序。佢係最陡下降法同牛頓法嘅引擎室，
+    而且喺呢門課係直接、而且係重複地考 —— 自 2017 年起每一份終期試都有線搜索題，
+    2018 年嗰份更加喺同一條題入面用咗兩個唔同嘅方法。
+  </p>
+  <p class="masthead__note">
+    <strong>呢章要點</strong>　題目一出現就分清係邊種方法，然後照住砌表。
+    記得寫低每次淘汰嘅理由（保留邊個區間），唔可以淨係抄數字。
+  </p>
+</div>
+
+<div class="rule">框架（Framework）— <span class="term"><span class="term__en">Unconstrained Optimization</span><span class="term__zh">無約束最優化</span></span></div>
+
+<div class="eq"><span class="eq__lbl"><span class="termlbl"><span class="termlbl__en">Problem</span><span class="termlbl__zh">問題</span></span></span>
+Min f(x), &nbsp; s.t. &nbsp; x ∈ S = [a, b] ⊂ ℝ<br><br>
+其中 f : ℝ ↦ ℝ，&nbsp; [a, b] 係一個已給嘅 <span class="term"><span class="term__en">Interval of Uncertainty</span><span class="term__zh">不確定區間</span></span>（不確定區間），
+而 f 喺 [a, b] 上係<strong><span class="term"><span class="term__en">Unimodal Function</span><span class="term__zh">單峰函數</span></span></strong>嘅。
+</div>
+
+<p>
+  <strong><span class="term term--zh"><span class="term__zh">單峰函數</span></span>（單峰）</strong>嘅意思：如果
+  <span class="sym">a &lt; x<sub>1</sub> &lt; x<sub>2</sub> &lt; x<sup>*</sup> &lt; x<sub>3</sub> &lt; x<sub>4</sub> &lt; b</span>
+  而 <span class="sym">x<sup>*</sup></span> 係極小點，咁
+  <span class="sym">f(a) &gt; f(x<sub>1</sub>) &gt; f(x<sub>2</sub>) &gt; f(x<sup>*</sup>)</span>
+  同 <span class="sym">f(x<sup>*</sup>) &lt; f(x<sub>3</sub>) &lt; f(x<sub>4</sub>) &lt; f(b)</span>。
+  下面每一種方法都只靠呢個假設，冇其他 ——
+  呢個假設就係 <span class="term term--zh"><span class="term__zh">單峰函數</span></span>（單峰性）。
+</p>
+
+<section class="tool"><div class="tool__hd"><h3 class="tool__t">線搜索模擬器 — 砌表之前先喺度試一次</h3><span class="tool__badge">互動工具</span></div><p class="tool__hint">
+揀個方法同函數，然後撳<strong>“做一步”</strong>睇下淘汰過程。
+每次迭代都會話你知保留邊個區間同點解 —— 呢個就係答題簿上面要寫嘅嗰句。
+想一次睇晒就撳<strong>“跑到最後”</strong>。圖上面每一個點都標住
+<span class="sym">f(x)</span> 嘅值，虛線係假設極小點 <span class="sym">x* = ½(a+b)</span>。
+</p><div data-ls data-cfg='{"fn": "quad", "method": "fib", "a": 0, "b": 1, "c": 0.65, "N": 6, "delta": 0.01}'></div></section>
+
+<div class="subhead"><span class="subhead__n">4.1</span><h2>淘汰法</h2></div>
+
+<p>已知喺 <span class="sym">a &lt; x<sub>1</sub> &lt; x<sub>2</sub> &lt; b</span> 嘅兩個求值
+  （<span class="sym">f(x<sub>1</sub>)</span> 同 <span class="sym">f(x<sub>2</sub>)</span>）：</p>
+
+<div class="tbl-wrap"><table class=""><thead><tr><th class="c">情況</th><th class="">條件</th><th class="">淘汰</th></tr></thead><tbody><tr><td class="c">1</td><td class=""><span class='sym'>f(x<sub>1</sub>) &lt; f(x<sub>2</sub>)</span></td><td class="">[x<sub>2</sub>, b]</td></tr><tr><td class="c">2</td><td class=""><span class='sym'>f(x<sub>1</sub>) &gt; f(x<sub>2</sub>)</span></td><td class="">[a, x<sub>1</sub>]</td></tr><tr><td class="c">3</td><td class=""><span class='sym'>f(x<sub>1</sub>) = f(x<sub>2</sub>)</span></td><td class="">兩邊都淘汰 [a, x<sub>1</sub>] 同 [x<sub>2</sub>, b]（罕見 — 通常唔理）</td></tr></tbody></table></div>
+
+<div class="formula"><span class="formula__lbl"><span class="termlbl"><span class="termlbl__en">Output of Every Method</span><span class="termlbl__zh">每一種方法嘅輸出</span></span></span><div class="formula__body">
+或者<br>
+&nbsp;&nbsp;1. 最終嘅不確定區間 <span class="sym">[a<sub>N</sub>, b<sub>N</sub>]</span>，或者<br>
+&nbsp;&nbsp;2. <strong>假設極小點</strong> <span class="sym">x* = ½(a<sub>N</sub> + b<sub>N</sub>)</span>，同埋<br>
+&nbsp;&nbsp;&nbsp;&nbsp;其<strong>最大誤差</strong> <span class="sym">E<sub>N</sub> = ½(b<sub>N</sub> − a<sub>N</sub>)</span>
+</div><div class="formula__note">
+<strong>答題要寫齊呢兩樣。</strong>淨係報區間長度唔夠，
+一定要寫假設極小點同最大誤差。
+</div></div>
+
+<div class="rule">六種方法（Six Line Search Methods）</div>
+
+<div class="subhead"><span class="subhead__n">4.2</span><h2>窮舉搜索（Exhaustive Search）</h2></div>
+
+<p>
+  喺 <span class="sym">N</span> 個等距點求值，揀最好嗰個，保留佢左右兩個鄰居。
+</p>
+
+<div class="formula"><span class="formula__lbl">公式</span><div class="formula__body">
+<span class="sym">x<sub>k</sub> = a + [k/(N+1)] L<sub>0</sub></span>, &nbsp; k = 1,…,N, &nbsp; <span class="sym">L<sub>0</sub> = b − a</span><br>
+<span class="sym">K = arg min<sub>k</sub> f(x<sub>k</sub>)</span><br>
+最終區間 = <span class="sym">[x<sub>K−1</sub>, x<sub>K+1</sub>]</span>, &nbsp; <span class="sym">L<sub>N</sub> = [2/(N+1)] L<sub>0</sub></span><br>
+<span class="sym">x* = x<sub>K</sub></span>, &nbsp; <span class="sym">E<sub>N</sub> = L<sub>0</sub>/(N+1)</span>
+</div><div class="formula__note">
+<strong>原型</strong>（a = 0, b = 1, N = 6）：最好嘅值喺
+<span class="sym">x<sub>5</sub> = 5/7</span>，<span class="sym">f = 0.80</span>。
+最終區間 <span class="sym">[4/7, 6/7]</span>，長度 <span class="sym">2/7</span>，
+假設極小點 <span class="sym">5/7 = 0.71429</span>，最大誤差 <span class="sym">1/7</span>。
+</div></div>
+
+<aside class="trap"><p class="trap__lbl">易錯點</p>
+<p style="margin:0">
+<strong>缺點：</strong>唔用淘汰法；<span class="sym">N</span> 必須事先定好；
+屬於同步搜索，效率相對低。考試通常唔會考呢種，
+但如果題目只係話“窮舉”，呢啲公式就係答案。
+</p>
+</aside>
+
+<div class="subhead"><span class="subhead__n">4.3</span><h2>二分搜索（Dichotomous Search）</h2></div>
+
+<p>
+  喺中點左右各距離 <span class="sym">δ</span> 嘅兩個點求值，每次淘汰接近一半嘅區間。
+</p>
+
+<div class="formula"><span class="formula__lbl">公式</span><div class="formula__body">
+<span class="sym">x<sub>k−1</sub> = a<sub>k−2</sub> + L<sub>k−2</sub>/2 − δ/2</span><br>
+<span class="sym">x<sub>k</sub> &nbsp;&nbsp;&nbsp;= a<sub>k−2</sub> + L<sub>k−2</sub>/2 + δ/2</span><br><br>
+若 <span class="sym">f(x<sub>k−1</sub>) &lt; f(x<sub>k</sub>)</span>：&nbsp;
+<span class="sym">[a<sub>k</sub>, b<sub>k</sub>] = [a<sub>k−2</sub>, x<sub>k</sub>]</span><br>
+否則：&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+<span class="sym">[a<sub>k</sub>, b<sub>k</sub>] = [x<sub>k−1</sub>, b<sub>k−2</sub>]</span><br><br>
+<span class="sym">L<sub>k</sub> = L<sub>k−2</sub>/2 + δ/2</span><br>
+<span class="sym">L<sub>N</sub> = (L<sub>0</sub>/2<sup>N/2</sup> + δ)(1 − 1/2<sup>N/2</sup>)</span>
+</div><div class="formula__note">
+<strong>最易錯：</strong>兩個求值位置<em>距離</em>係
+<span class="sym">δ</span>，所以分別喺中點左右各 <span class="sym">δ/2</span>，
+唔係各 <span class="sym">δ</span>。寫錯呢個，之後所有數都錯。
+</div></div>
+
+<p>
+  <strong>原型</strong>（a = 0, b = 1, N = 6, δ = 0.0001）：最終區間
+  <span class="sym">[0.62494, 0.75003]</span>，長度 <span class="sym">0.12509</span>，
+  <span class="sym">x* = 0.68748</span>，<span class="sym">E = 0.06254</span>。
+</p>
+
+<div class="note note--warn">
+  <p class="note__label">效率陷阱</p>
+  <p style="margin:0">
+    隨住 <span class="sym">k</span> 增加，<span class="sym">L<sub>k</sub></span> 收縮，
+    但 <span class="sym">δ</span> 唔變，所以 <span class="sym">δ/L<sub>k</sub></span> 愈大，
+    效率<em>會下降</em>。呢個就係 1718 終期試要求你<strong>證明二分搜索
+    用固定 δ 永遠達唔到容差 ε = 0.02</strong>嘅原因 ——
+    最終區間長度有下界 <span class="sym">δ</span>。
+  </p>
+</div>
+
+<div class="subhead"><span class="subhead__n">4.4</span><h2>斐波那契搜索（Fibonacci Search）</h2></div>
+
+<p>
+  縮區間方法入面<strong>最快</strong>嘅一種（<span class="term"><span class="term__en">Fibonacci Search</span><span class="term__zh">斐波那契搜索</span></span>）。
+  佢將每個新求值點嘅位置最優化，令之前嘅資訊可以重用得最多。
+</p>
+
+<div class="eq"><span class="eq__lbl"><span class="termlbl"><span class="termlbl__en">Fibonacci Numbers</span><span class="termlbl__zh">斐波那契數</span></span></span>
+F<sub>0</sub> = F<sub>1</sub> = 1, &nbsp; F<sub>k</sub> = F<sub>k−1</sub> + F<sub>k−2</sub><br>
+{ 1, 1, 2, 3, 5, 8, 13, 21, 34, 55, 89, … }
+</div>
+
+<div class="formula"><span class="formula__lbl">公式</span><div class="formula__body">
+<span class="sym">L*<sub>2</sub> = [F<sub>N−2</sub>/F<sub>N</sub>] L<sub>0</sub></span><br>
+<span class="sym">x<sub>1</sub> = a + [F<sub>N−2</sub>/F<sub>N</sub>] L<sub>0</sub></span><br>
+<span class="sym">x<sub>2</sub> = b − [F<sub>N−2</sub>/F<sub>N</sub>] L<sub>0</sub> = a + [F<sub>N−1</sub>/F<sub>N</sub>] L<sub>0</sub></span><br><br>
+<span class="sym">L*<sub>k</sub> = [F<sub>N−k</sub>/F<sub>N−(k−2)</sub>] L<sub>k−1</sub></span><br>
+<span class="sym">L<sub>k</sub> &nbsp;&nbsp;&nbsp;= [F<sub>N−(k−1)</sub>/F<sub>N</sub>] L<sub>0</sub></span><br><br>
+<span class="sym">L<sub>N</sub> = L<sub>0</sub>/F<sub>N</sub></span> &nbsp;或&nbsp;
+<span class="sym">L<sub>0</sub>/F<sub>N</sub> + δ</span><br>
+<span class="sym">E<sub>N</sub> = ½(L<sub>0</sub>/F<sub>N</sub> + δ)</span>
+</div><div class="formula__note">
+第一次求值喺 <span class="sym">x<sub>1</sub></span>；之後每次迭代只需要<em>一次</em>新求值，
+因為每次迭代嘅第二個點同上一次保留嘅點重合。
+第 <span class="sym">N</span> 個點放喺
+<span class="sym">x<sub>N</sub> = a<sub>N−1</sub> + L<sub>N−1</sub>/2 + δ</span> ——
+中點加 <span class="sym">δ</span>。呢個“加 δ”係最常被漏掉嘅細節。
+</div></div>
+
+<p>
+  <strong>原型</strong>（a = 0, b = 1, N = 6, δ = 0.0001）：最終區間
+  <span class="sym">[8/13, 9/13]</span>，長度 <span class="sym">1/13</span>，
+  <span class="sym">x* = 17/26 = 0.65385</span>，<span class="sym">E = 1/26</span>。
+</p>
+
+<p>
+  <strong>優點：</strong>每次迭代一次求值；最快嘅方法。
+  <strong>缺點：</strong><span class="sym">N</span> 必須事先定好；要自己砌斐波那契數列。
+</p>
+
+<div class="subhead"><span class="subhead__n">4.5</span><h2>黃金分割搜索（Golden Section Search）</h2></div>
+
+<p>
+  <span class="term term--zh"><span class="term__zh">斐波那契搜索</span></span> 要求事先知道 <span class="sym">N</span>。
+  <span class="term"><span class="term__en">Golden Section Search</span><span class="term__zh">黃金分割搜索</span></span> 用一個常數取代斐波那契比值，
+  所以唔使知道 <span class="sym">N</span> —— 代價係慢少少。
+</p>
+
+<div class="eq"><span class="eq__lbl"><span class="termlbl"><span class="termlbl__en">Golden Ratio</span><span class="termlbl__zh">黃金比例</span></span></span>
+τ = (√5 − 1)/2 ≈ 0.618 &nbsp;&nbsp;（φ = 1/τ ≈ 1.618 亦稱為黃金比例）<br><br>
+τ 滿足 τ² + τ − 1 = 0
+</div>
+
+<div class="formula"><span class="formula__lbl">公式</span><div class="formula__body">
+<span class="sym">L<sub>k</sub> = τ L<sub>k−1</sub> = τ<sup>k−1</sup> L<sub>0</sub></span><br>
+<span class="sym">L<sub>N</sub> = τ<sup>N−1</sup> L<sub>0</sub></span><br><br>
+<span class="sym">x<sub>1</sub> = a<sub>0</sub> + τ L<sub>0</sub></span><br>
+之後將每個 <span class="sym">x<sub>k</sub></span> 對稱放喺
+<span class="sym">[a<sub>k−1</sub>, b<sub>k−1</sub>]</span> 入面，關於保留咗嗰個舊點
+</div><div class="formula__note">
+<strong>答題寫法：</strong>寫 <span class="sym">τ = 0.618</span>，
+然後逐次寫 <span class="sym">L<sub>k</sub> = τ L<sub>k−1</sub></span>，
+再寫新求值點。記得每次迭代只需要<em>一次</em>求值。
+</div></div>
+
+<p>
+  <strong>原型</strong>（a = 0, b = 1, N = 6, τ = 0.61803399）：最終區間
+  <span class="sym">[0.61803, 0.70820]</span>，長度 <span class="sym">0.09017</span>，
+  <span class="sym">x* = 0.66312</span>，<span class="sym">E = 0.04508</span>。
+</p>
+
+<div class="subhead"><span class="subhead__n">4.6</span><h2>平分法（Bisection Method）— 用一階導數</h2></div>
+
+<p>
+  呢種方法（<span class="term"><span class="term__en">Bisection Method</span><span class="term__zh">平分法</span></span>）要 <span class="sym">f′</span>，唔係 <span class="sym">f</span>。
+  令 <span class="sym">g(x) = f′(x)</span>；咁
+  <span class="sym">g(a)g(b) &lt; 0</span> 就保證（由介值定理）
+  <span class="sym">g</span> 喺 <span class="sym">(a, b)</span> 有一個根。
+  然後平分、睇符號、重複。
+</p>
+
+<div class="formula"><span class="formula__lbl">公式</span><div class="formula__body">
+<span class="sym">L<sub>k</sub> = L<sub>k−1</sub>/2 = L<sub>0</sub>/2<sup>k</sup></span><br>
+<span class="sym">L<sub>N</sub> = L<sub>0</sub>/2<sup>N</sup></span><br><br>
+若 <span class="sym">g(x<sub>1</sub>)</span> 同 <span class="sym">g(a<sub>0</sub>)</span> 異號 →
+<span class="sym">[a<sub>1</sub>, b<sub>1</sub>] = [a<sub>0</sub>, x<sub>1</sub>]</span><br>
+若 <span class="sym">g(x<sub>1</sub>)</span> 同 <span class="sym">g(b<sub>0</sub>)</span> 異號 →
+<span class="sym">[a<sub>1</sub>, b<sub>1</sub>] = [x<sub>1</sub>, b<sub>0</sub>]</span>
+</div><div class="formula__note">
+<strong>答題要點：</strong>每次寫明你計咗 <span class="sym">g(x<sub>1</sub>)</span>，
+同 <span class="sym">g(a<sub>0</sub>)</span>／<span class="sym">g(b<sub>0</sub>)</span> 符號相反，
+所以保留邊一邊。符號判斷要寫出嚟先有分。
+</div></div>
+
+<p>
+  <strong>優點：</strong>快。<strong>缺點：</strong>要一階導數，
+  同埋要知 <span class="sym">g(a)</span> 同 <span class="sym">g(b)</span> 嘅符號。
+</p>
+
+<div class="subhead"><span class="subhead__n">4.7</span><h2>牛頓法（Newton-Raphson Method，一維）</h2></div>
+
+<div class="formula"><span class="formula__lbl"><span class="termlbl"><span class="termlbl__en">Formula</span><span class="termlbl__zh">公式</span></span></span><div class="formula__body">
+<span class="sym">x<sub>k+1</sub> = x<sub>k</sub> − f′(x<sub>k</sub>) / f″(x<sub>k</sub>)</span>
+</div><div class="formula__note">
+<strong>前提假設：</strong><span class="sym">f ∈ C²[a,b]</span>、單峰；
+極小點滿足 <span class="sym">f″(x<sup>*</sup>) &gt; 0</span>；
+初始點 <span class="sym">x<sub>0</sub></span> 已給，而且夠近
+<span class="sym">x<sup>*</sup></span>。
+</div></div>
+
+<p>
+  <strong>原型</strong>（<span class="sym">f(x) = 12x⁶ + 3x⁴ − 12x + 7</span> 喺
+  <span class="sym">[0,1]</span>）：
+</p>
+
+<div class="tbl-wrap"><table class=""><thead><tr><th class="c">k</th><th class="num">x<sub>k</sub></th><th class="num">f(x<sub>k</sub>)</th><th class="num">f′(x<sub>k</sub>)</th><th class="num">f″(x<sub>k</sub>)</th></tr></thead><tbody><tr><td class="c">0</td><td class="num">1.00000000</td><td class="num">10.00000000</td><td class="num">72.000</td><td class="num">396.000</td></tr><tr><td class="c">1</td><td class="num">0.81818182</td><td class="num">2.12600864</td><td class="num">20.971</td><td class="num">185.424</td></tr><tr><td class="c">2</td><td class="num">0.70508362</td><td class="num">0.75488262</td><td class="num">4.753</td><td class="num">106.872</td></tr><tr><td class="c">3</td><td class="num">0.66060775</td><td class="num">0.64138867</td><td class="num">0.518</td><td class="num">81.471</td></tr><tr><td class="c">4</td><td class="num">0.65446241</td><td class="num">0.63977963</td><td class="num">8.66e−3</td><td class="num">81.465</td></tr><tr><td class="c">5</td><td class="num">0.65435608</td><td class="num">0.63977917</td><td class="num">2.55e−6</td><td class="num">81.427</td></tr><tr><td class="c">6</td><td class="num">0.65435605</td><td class="num">0.63977917</td><td class="num">2.20e−13</td><td class="num">81.427</td></tr></tbody></table></div>
+
+<p>
+  <strong>優點：</strong>最快嘅方法。<strong>缺點：</strong>要二階導數；
+  <span class="sym">x<sub>0</sub></span> 必須夠近 <span class="sym">x<sup>*</sup></span>。
+</p>
+
+<div class="subhead"><span class="subhead__n">4.8</span><h2>假位置法（False Position Method）</h2></div>
+
+<div class="formula"><span class="formula__lbl">公式</span><div class="formula__body">
+<span class="sym">x<sub>k+1</sub> = x<sub>k</sub> − [ (x<sub>k−1</sub> − x<sub>k</sub>) / (f′(x<sub>k−1</sub>) − f′(x<sub>k</sub>)) ] · f′(x<sub>k</sub>)</span>
+</div><div class="formula__note">
+佢將 <span class="sym">g = f′</span> 嘅一階泰勒展開用<em>弦</em>去近似，
+而唔係用切線。所以只需要一階導數，但需要兩個起始點。
+收斂階係 <strong>1.618</strong>，牛頓法係 <strong>2</strong>。
+</div></div>
+
+<p>
+  <strong>原型</strong>：由 <span class="sym">x<sub>−1</sub> = 1.0</span>、
+  <span class="sym">x<sub>0</sub> = 0.9</span> 開始，
+  七次迭代後到達 <span class="sym">x* = 0.65435659</span>。
+</p>
+
+<div class="rule">對照表 — 一定要背（Comparison Table）</div>
+
+<div class="tbl-wrap"><table class=""><caption><span class="termlbl"><span class="termlbl__en">Minimum Number of Function Evaluations</span><span class="termlbl__zh">所需最少函數求值次數</span></span>（L₀ = 1，δ = 0.0001）</caption><thead><tr><th class="">方法</th><th class="c">E<sub>N</sub> ≤ 0.1</th><th class="c">E<sub>N</sub> ≤ 0.01</th><th class="c">E<sub>N</sub> ≤ 0.001</th><th class="c">要導數？</th><th class="c">事先知 N？</th></tr></thead><tbody><tr><td class="">窮舉搜索（Exhaustive）</td><td class="c">N ≥ 9</td><td class="c">N ≥ 99</td><td class="c">N ≥ 999</td><td class="c">否</td><td class="c">是</td></tr><tr><td class="">二分搜索（Dichotomous）</td><td class="c">N ≥ 6</td><td class="c">N ≥ 12</td><td class="c">N ≥ 20</td><td class="c">否</td><td class="c">否</td></tr><tr><td class=""><strong>斐波那契搜索（Fibonacci）</strong></td><td class="c"><strong>N ≥ 4</strong></td><td class="c"><strong>N ≥ 9</strong></td><td class="c"><strong>N ≥ 14</strong></td><td class="c">否</td><td class="c">是</td></tr><tr><td class="">黃金分割搜索（Golden Section）</td><td class="c">N ≥ 5</td><td class="c">N ≥ 10</td><td class="c">N ≥ 14</td><td class="c">否</td><td class="c">否</td></tr></tbody></table></div>
+
+<aside class="note note--key"><p class="note__label"><span class="termlbl"><span class="termlbl__en">Which Method?</span><span class="termlbl__zh">點樣揀</span></span></p>
+
+<ul style="margin-bottom:0">
+<li><strong>求值次數固定，要最快：</strong>斐波那契搜索
+      （<span class="term term--zh"><span class="term__zh">斐波那契搜索</span></span>）。</li>
+<li><strong>唔知 N：</strong>黃金分割（Golden Section Search）或二分。</li>
+<li><strong>導數平：</strong>平分法（Bisection Method，要 <span class="sym">f′</span>）
+      或牛頓法（Newton's Method，要 <span class="sym">f′</span>、<span class="sym">f″</span>）。</li>
+<li><strong>題目話“with N function evaluations”：</strong>就係指斐波那契、黃金分割、二分或窮舉。
+  如果題目點名咗邊種方法，就用嗰種 —— 唔好用“更好”嗰種代替。</li>
+</ul>
+
+</aside>
+
+<div class="rule">收斂速度（Rate of Convergence）</div>
+
+<div class="eq"><span class="eq__lbl"><span class="termlbl"><span class="termlbl__en">Definition</span><span class="termlbl__zh">定義</span></span></span>
+<b>收斂階 p</b>（對 <span class="sym">{r<sub>k</sub> → r<sup>*</sup>}</span>）：<br>
+&nbsp;&nbsp;0 &lt; lim<sub>k→∞</sub> |r<sub>k+1</sub> − r<sup>*</sup>| / |r<sub>k</sub> − r<sup>*</sup>|<sup>p</sup> = β &lt; ∞<br><br>
+<b>線性收斂</b>（階 1）：&nbsp;
+0 &lt; lim |r<sub>k+1</sub> − r<sup>*</sup>| / |r<sub>k</sub> − r<sup>*</sup>| = β &lt; 1<br><br>
+例子：<span class="sym">r<sub>k</sub> = 1/k</span> → 階 1，唔係線性 ·
+<span class="sym">r<sub>k</sub> = a<sup>k</sup></span> (0&lt;a&lt;1) → 階 1，比值 a ·
+<span class="sym">r<sub>k</sub> = a<sup>2k</sup></span> → 階 2
+</div>
+
+<div class="tbl-wrap"><table class=""><caption><span class="termlbl"><span class="termlbl__en">Rate of Convergence</span><span class="termlbl__zh">收斂速度</span></span></caption><thead><tr><th class="">方法</th><th class="">收斂階</th></tr></thead><tbody><tr><td class="">牛頓法（Newton）</td><td class=""><strong>2</strong>（二次）— 前提係 <span class='sym'>x<sub>0</sub></span> 夠近 <span class='sym'>x<sup>*</sup></span></td></tr><tr><td class="">假位置法（False Position）</td><td class=""><strong>1.618</strong></td></tr><tr><td class="">平分法（Bisection）</td><td class="">1（線性），比值 ½</td></tr></tbody></table></div>
+
+<div class="rule">答題流程 — 睇一條線搜索題（Procedure for a Line Search Question）</div>
+
+<ol class="steps">
+<li><h4>第一步：計 L₀（Initial Interval）</h4><span class="sym">L<sub>0</sub> = b − a</span>。呢個係之後所有計算嘅基礎。</li>
+<li><h4>第二步：如果要求，就由容差求 N</h4>黃金分割：<span class="sym">N ≥ log(ε/L<sub>0</sub>)/log(τ) + 1</span>。<br>斐波那契：揀 <span class="sym">N</span> 使 <span class="sym">L<sub>0</sub>/F<sub>N</sub> ≤ 2ε</span>。</li>
+<li><h4>第三步：砌表逐次迭代（Iteration Table）</h4>表格欄位：<span class="sym">k</span>、<span class="sym">a<sub>k−1</sub></span>、兩個求值點、<span class="sym">b<sub>k−1</sub></span>、<span class="sym">L<sub>k</sub>/2</span>、同埋函數值。砌一張表好過寫散數。</li>
+<li><h4>第四步：寫淘汰結論（Elimination Rule）</h4>每次都寫明保留邊個區間（例如“f(x₁) < f(x₂) ⇒ keep [a, x₂]”）。</li>
+<li><h4>第五步：報答案（Final Answer）</h4>最終區間、假設極小點（中點）、最大誤差。三樣都要寫。</li>
+</ol>
+
+<div class="rule">一頁總結 — 考前淨係記呢啲就得（One-page Summary）</div>
+
+<div class="kgrid"><div class="kcard"><p class="kcard__t">① 先計 L₀</p><p class="kcard__b"><strong>L₀ = b − a</strong>。所有後續計算嘅地基，唔計就全錯。</p></div>
+<div class="kcard kcard--copper"><p class="kcard__t">② 淘汰法只有三種情況（Elimination）</p><p class="kcard__b">f(x₁) &lt; f(x₂) → 留 [a, x₂]；f(x₁) &gt; f(x₂) → 留 [x₁, b]；相等 → 兩邊都留（罕見）。</p></div>
+<div class="kcard kcard--copper"><p class="kcard__t">③ 每次迭代只需一次求值（One Evaluation per Iteration）</p><p class="kcard__b">斐波那契同黃金分割都係。答案要寫明重用咗上一個點。</p></div>
+<div class="kcard kcard--copper"><p class="kcard__t">④ 斐波那契要 N（Fibonacci Search）</p><p class="kcard__b">L<sub>N</sub> = L₀/F<sub>N</sub>。F₀ = F₁ = 1，之後加前兩個。</p></div>
+<div class="kcard kcard--copper"><p class="kcard__t">⑤ 黃金分割唔使 N（Golden Ratio）</p><p class="kcard__b">τ = 0.618，L<sub>k</sub> = τL<sub>k−1</sub>。用 τ 唔用 0.618034 答案都啱。</p></div>
+<div class="kcard kcard--copper"><p class="kcard__t">⑥ 二分要加 δ/2（Dichotomous）</p><p class="kcard__b">兩個求值點喺中點<em>左右各 δ/2</em>，唔係各 δ。</p></div>
+<div class="kcard kcard--copper"><p class="kcard__t">⑦ 報答案要三樣（Final Answer）</p><p class="kcard__b">最終區間、假設極小點 x* = ½(a+b)、最大誤差 E = ½(b−a)。</p></div>
+<div class="kcard kcard--copper"><p class="kcard__t">⑧ 收斂階（Rate of Convergence）</p><p class="kcard__b">牛頓法 2（二次）、假位置法 1.618、平分法 1。</p></div></div>
+
+<div class="rule">呢一章點樣出現喺考試</div>
+
+<div class="tbl-wrap"><table class=""><thead><tr><th class="">試卷</th><th class="">題目</th><th class="">要求嘅方法</th></tr></thead><tbody><tr><td class=""><strong>2526 終期</strong></td><td class="">第 3(b) 題 · 10 分</td><td class="">斐波那契搜索（Fibonacci Search），4 次求值，δ = 0.01，第四個點放喺中點加 δ</td></tr><tr><td class="">2526 終期</td><td class="">第 4(c)(i) 題 · 4 分</td><td class="">求黃金分割搜索需要幾多 N，令 <span class='sym'>L<sub>N</sub> ≤ 0.1</span></td></tr><tr><td class="">2526 終期</td><td class="">第 4(c)(ii) 題 · 7 分</td><td class="">喺搜索線上做一次黃金分割搜索迭代</td></tr><tr><td class="">2122 終期</td><td class="">第 2(b) 題 · 10 分</td><td class="">二分搜索（Dichotomous Search），N = 4，δ = 0.02</td></tr><tr><td class="">2122 終期</td><td class="">第 3(c) 題 · 6 分</td><td class="">斐波那契搜索第一次迭代，N = 4</td></tr><tr><td class="">1718 終期</td><td class="">第 2(b) 題 · 11 分</td><td class="">二分搜索；證明某個容差永遠達唔到</td></tr><tr><td class="">1718 終期</td><td class="">第 3(b) 題 · 17 分</td><td class="">斐波那契搜索，N = 4，兩次迭代</td></tr><tr><td class="">作業 3</td><td class="">第 2–8 題</td><td class="">六種方法全部用喺同一個函數 <span class='sym'>f(x) = e<sup>cos x</sup></span></td></tr></tbody></table></div>
+
+<div class="note note--exam">
+  <p class="note__label">最後提醒</p>
+  <p style="margin:0">
+    線搜索嗰啲題目之所以年年考，係因為佢哋<strong>純靠砌表</strong>，
+    唔使識任何新概念。只要你手上有正確嘅公式，同埋肯花時間逐格砌，
+    呢幾十分係最穩陣嘅。唔好因為“感覺好難”而跳過。
+  </p>
+</div>
+
+<div class="rule">出處</div>
+
+<div class="docs"><a class="doc" href="assets/pdf/lec-ch04.pdf" target="_blank" rel="noopener"><span class="doc__icon">PDF</span><span><span class="doc__t">第 3 章 §3.2 — 一維無約束（講義，70 頁）</span> <span class="doc__d">六種方法連原型例子</span></span></a>
+<a class="doc" href="assets/pdf/tut-04.pdf" target="_blank" rel="noopener"><span class="doc__icon">PDF</span><span><span class="doc__t">教程 4</span> <span class="doc__d">線搜索練習</span></span></a>
+<a class="doc" href="assets/pdf/tut-04-solutions.pdf" target="_blank" rel="noopener"><span class="doc__icon">PDF</span><span><span class="doc__t">教程 4 — 完整解答</span> </span></a>
+<a class="doc" href="assets/pdf/hw-3.pdf" target="_blank" rel="noopener"><span class="doc__icon">PDF</span><span><span class="doc__t">作業 3</span> <span class="doc__d">第 2–8 題將六種方法用喺同一個函數</span></span></a>
+<a class="doc" href="assets/pdf/hw-3-solutions.pdf" target="_blank" rel="noopener"><span class="doc__icon">PDF</span><span><span class="doc__t">作業 3 — 官方解答</span> </span></a></div>
+
+<div class="note note--key">
+  <p class="note__label">下一步</p>
+  <p style="margin:0">
+    <a href="ch5-nlp-nd.html"><strong>第 3 章 §3.3 — 多維無約束最優化</strong></a>：
+    最陡下降法、牛頓法，同埋線搜索點樣嵌入落去。
+  </p>
+</div>
+
+<nav class="pagenav"><a class="prev" href="ch0-background.html"><small>← 上一頁</small><strong>第 3 章 §3.1 基礎</strong></a><a class="next" href="ch5-nlp-nd.html"><small>下一頁 →</small><strong>第 3 章 §3.3 下降法</strong></a></nav>
+    </main>
+
+    <footer class="foot">
+      <div class="foot__in">
+        <div>
+          <strong>SEEM3440 運籌學（二）</strong><br>
+          終期試 — 12 月 17 日（四）12:30–14:30，大學體育館。<br>
+          開卷，只准紙本；所有電子器材一律禁止。
+        </div>
+        <div class="foot__sig">
+          由 <strong>Carlos</strong>（學號 1155214176）自學編製<br>
+          香港中文大學 系統工程及工程管理學系<br>
+          講義版權 © 吳志光博士（Dr. Ng Chi-Kong）
+        </div>
+      </div>
+      <p class="foot__note">
+        呢個網站係一個人讀書時整出嚟嘅讀書筆記，主要用途係考試前可以快速翻返公式表同自己嘅推導步驟。
+        內容以課程講義為準；如果同老師講嘅有出入，梗係以老師為準。唔好轉發課程材料。
+      </p>
+    </footer>
+  </div>
+</div>
+<script src="assets/js/tools.js" defer></script>
+</body>
+</html>
