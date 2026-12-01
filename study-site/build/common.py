@@ -19,10 +19,13 @@ NAV = [
         ("§3.3 多維無約束", "ch5-nlp-nd.html", "下降法"),
         ("§3.4–3.5 約束最優化", "ch6-constrained.html", "KKT"),
     ]),
+    ("今年評核內容 — 全範圍必溫", [
+        ("動態規劃 + 馬爾可夫鏈 + MDP", "dpmk.html", "DP／MK"),
+    ]),
     (    "參考", [
         ("公式速查表", "formulas.html", "必背"),
         ("術語對照表", "glossary.html", "EN＋中"),
-        ("自測測驗", "quiz.html", "31 題"),
+        ("自測測驗", "quiz.html", "36 題"),
         ("PDF 資料庫", "library.html", "121 份"),
     ]),
     ("習題詳解", [
@@ -41,6 +44,7 @@ PAGECHAIN = [
     ("ch4-nlp-1d.html", "第 3 章 §3.2 線搜索"),
     ("ch5-nlp-nd.html", "第 3 章 §3.3 下降法"),
     ("ch6-constrained.html", "第 3 章 §3.4–3.5 KKT"),
+    ("dpmk.html", "2018 舊版 · DP／Markov／MDP"),
     ("formulas.html", "公式速查表"),
     ("glossary.html", "術語對照表"),
     ("quiz.html", "自測測驗"),
@@ -99,6 +103,14 @@ EYEBROW_EN = {
         "Chapter 3 · Nonlinear Programming — §3.4–3.5 Constrained Optimization",
     "2526 · 五份作業 · 逐步手算教學":
         "Assignments 1–5 · Step-by-step Worked Solutions",
+    "2018 舊版講義 · 第 4–5 章 · 全範圍必溫":
+        "2018 Lecture Notes · Chapters 4–5 · In Scope for the Final",
+    "2018 舊版 第 4 章 · 動態規劃（Dynamic Programming）":
+        "Chapter 4 (2018) · Dynamic Programming",
+    "2018 舊版 第 5 章 · 馬爾可夫鏈（Markov Chains）":
+        "Chapter 5 (2018) · Markov Chains",
+    "2018 舊版 第 5 章 §5.8 · 馬爾可夫決策過程（MDP）":
+        "Section 5.8 (2018) · Markov Decision Processes",
 }
 
 import re as _re
@@ -432,6 +444,42 @@ def enum_table(c1=6.5, c2=5, c3=0, A=None, B=None, lo=None, hi=None, sense="max"
     return f'<div data-enum=\'{payload}\'></div>'
 
 
+def mc_calc(P=None, states=None, n=2):
+    """互動馬爾可夫鏈轉移矩陣計算器。輸入 P 同 n，顯示 P^n、穩態分佈同長期極限。"""
+    import json
+    cfg = {
+        "P": P or [[0.8, 0.2], [0.6, 0.4]],
+        "states": states or ["0", "1"],
+        "n": n,
+    }
+    payload = json.dumps(cfg, ensure_ascii=False)
+    payload = (payload.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+               .replace("'", "&#39;"))
+    return f'<div data-mc=\'{payload}\'></div>'
+
+
+def dp_table(items=None, Y=5, sense="max"):
+    """互動貝爾曼倒推表生成器。
+
+    items = [{"name": "用途 1", "v": 65, "w": 2}, ...]
+    v = 單位收益，w = 單位消耗。
+    """
+    import json
+    cfg = {
+        "items": items or [
+            {"name": "用途 1", "v": 65, "w": 2},
+            {"name": "用途 2", "v": 30, "w": 1},
+            {"name": "用途 3", "v": 80, "w": 3},
+        ],
+        "Y": Y,
+        "sense": sense,
+    }
+    payload = json.dumps(cfg, ensure_ascii=False)
+    payload = (payload.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+               .replace("'", "&#39;"))
+    return f'<div data-dp=\'{payload}\'></div>'
+
+
 # ==================================================================
 #  雙語術語層 (Bilingual Terminology Layer)
 #  2525–26 終期試卷全英文書寫，所以每個重要概念都要同時有
@@ -702,88 +750,90 @@ TERMS = {
     # ---------------- Chapter 4 — Dynamic Programming / Markov ----------------
     "dynamic_programming": {
         "en": "Dynamic Programming", "zh": "動態規劃",
-        "note": "將多階段決策問題逐段拆解嘅方法；作業 4 兩條題都用。",
-        "page": "hw-guide.html", "alt": ["DP"],
+        "note": "將多階段決策問題逐段拆解嘅方法；作業 4 兩條題都用。"
+                "2018 舊版講義第 4 章。",
+        "page": "dpmk.html", "alt": ["DP"],
     },
     "bellman_principle": {
         "en": "Bellman's Principle of Optimality", "zh": "貝爾曼最優性原理",
         "note": "“每一步都揀最好嘅選擇，全段就最好”；DP 嘅理論基礎。",
-        "page": "hw-guide.html", "alt": ["Bellman", "principle of optimality"],
+        "page": "dpmk.html", "alt": ["Bellman", "principle of optimality"],
     },
     "bellman_equation": {
         "en": "Bellman Equation", "zh": "貝爾曼方程",
         "note": "將剩餘問題嘅價值寫成遞迴關係嘅方程。",
-        "page": "hw-guide.html", "alt": ["Bellman equation"],
+        "page": "dpmk.html", "alt": ["Bellman equation"],
     },
     "stage": {
         "en": "Stage", "zh": "階段",
         "note": "DP 裏面決策嘅時間步驟；一條路徑由若干階段組成。",
-        "page": "hw-guide.html", "alt": ["stage"],
+        "page": "dpmk.html", "alt": ["stage"],
     },
     "state": {
         "en": "State", "zh": "狀態",
         "note": "喺某個階段嘅現況摘要；由狀態出發嘅最優選擇只取決於狀態。",
-        "page": "hw-guide.html", "alt": ["state"],
+        "page": "dpmk.html", "alt": ["state"],
     },
     "decision": {
         "en": "Decision", "zh": "決策",
         "note": "喺一個狀態之下可以揀嘅行動方案。",
-        "page": "hw-guide.html", "alt": ["decision"],
+        "page": "dpmk.html", "alt": ["decision"],
     },
     "transition_function": {
         "en": "Transition Function", "zh": "轉移函數",
         "note": "由（狀態、決策）去到下一個狀態嘅規則。",
-        "page": "hw-guide.html", "alt": ["transition function"],
+        "page": "dpmk.html", "alt": ["transition function"],
     },
     "return_function": {
         "en": "Return Function", "zh": "收益函數",
         "note": "由某個階段開始嘅累積收益。",
-        "page": "hw-guide.html", "alt": ["return function"],
+        "page": "dpmk.html", "alt": ["return function"],
     },
     "backward_recursion": {
         "en": "Backward Recursion", "zh": "倒推法",
         "note": "由最後一個階段向前推；Stage 遞迴嘅標準做法。",
-        "page": "hw-guide.html", "alt": ["backward recursion"],
+        "page": "dpmk.html", "alt": ["backward recursion"],
     },
     "forward_recursion": {
         "en": "Forward Recursion", "zh": "正推法",
         "note": "由第一個階段向後推；資源分配問題通常用呢個。",
-        "page": "hw-guide.html", "alt": ["forward recursion"],
+        "page": "dpmk.html", "alt": ["forward recursion"],
     },
     "resource_allocation": {
         "en": "Resource Allocation Problem", "zh": "資源分配問題",
         "note": "有限資源分畀多個用途、以最大化總收益；DP 嘅典型例子。",
-        "page": "hw-guide.html", "alt": ["resource allocation"],
+        "page": "dpmk.html", "alt": ["resource allocation"],
     },
     "markov_chain": {
         "en": "Markov Chain", "zh": "馬可夫鏈",
-        "note": "下一個狀態嘅分佈只取決於現時狀態；作業 5 第 1 題。",
-        "page": "hw-guide.html", "alt": ["Markov", "Markov chain"],
+        "note": "下一個狀態嘅分佈只取決於現時狀態；作業 5 第 1 題。"
+                "2018 舊版講義第 5 章。",
+        "page": "dpmk.html", "alt": ["Markov", "Markov chain"],
     },
     "state_transition_matrix": {
         "en": "State Transition Matrix", "zh": "狀態轉移矩陣",
         "note": "以機率為元素、描述狀態之間轉移嘅矩陣 P。",
-        "page": "hw-guide.html", "alt": ["transition matrix"],
+        "page": "dpmk.html", "alt": ["transition matrix"],
     },
     "steady_state_distribution": {
         "en": "Steady-state Distribution", "zh": "穩態分佈",
         "note": "長期-limit 各狀態嘅機率分佈；由 π = πP 解出。",
-        "page": "hw-guide.html", "alt": ["steady state", "stationary distribution"],
+        "page": "dpmk.html", "alt": ["steady state", "stationary distribution"],
     },
     "markov_decision_process": {
         "en": "Markov Decision Process (MDP)", "zh": "馬可夫決策過程",
         "note": "狀態轉移具馬可夫性、而行動會影響回報嘅決策過程。",
-        "page": "hw-guide.html", "alt": ["MDP"],
+        "page": "dpmk.html", "alt": ["MDP"],
     },
     "value_function": {
         "en": "Value Function", "zh": "價值函數",
         "note": "由某個狀態出發可以攞到嘅最大期望累積回報。",
-        "page": "hw-guide.html", "alt": ["value function"],
+        "page": "dpmk.html", "alt": ["value function"],
     },
     "policy": {
         "en": "Policy", "zh": "策略",
         "note": "由狀態決定行動嘅規則；MDP 最優化嘅成果。",
-        "page": "hw-guide.html", "alt": ["policy"],
+        "page": "dpmk.html", "alt": ["policy"],
     },
 
     # ---------------- 其他 / 一般 ----------------
@@ -828,6 +878,11 @@ TERMS = {
         "page": "formulas.html", "alt": ["golden ratio", "tau"],
     },
 }
+
+# 由 p_dpmk.py 帶入嘅額外術語（馬可夫鏈同 MDP 專用）
+from terms_extra import EXTRA_TERMS  # noqa: E402
+TERMS.update(EXTRA_TERMS)
+
 
 # 已出現過嘅術語 key（每頁用 term_first() 時重設）
 _TERM_SEEN = set()

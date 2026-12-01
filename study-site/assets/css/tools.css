@@ -1228,3 +1228,174 @@ table.mini th { font-size: 0.68rem; }
   color: var(--ink-5);
   margin-top: 0.28rem;
 }
+
+/* ------------------------------------------------------------------
+   馬爾可夫鏈轉移矩陣計算器（data-mc）同 貝爾曼倒推表生成器（data-dp）
+   ------------------------------------------------------------------ */
+.mc__in, .dp__in {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem 0.9rem;
+  align-items: flex-end;
+  padding-bottom: 0.85rem;
+  margin-bottom: 0.9rem;
+  border-bottom: 1px dashed var(--paper-line);
+}
+.mc__in .fld, .dp__in .fld { min-width: 5.5rem; }
+.mc__in .fld--wide, .dp__in .fld--wide { flex: 1 1 22rem; }
+.mc__in input[type="text"], .mc__in .fld--wide input,
+.dp__in .fld--wide input {
+  font-family: var(--mono);
+  font-size: 0.82rem;
+}
+.mc__out:empty, .dp__out:empty { display: none; }
+
+.mc__lbl, .dp__stage {
+  font-family: var(--sans);
+  font-size: 0.73rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: var(--ink);
+  margin: 1.1rem 0 0.35rem;
+}
+.dp__stage { color: var(--copper-dk); }
+
+.mc__tbl, .dp__tbl {
+  font-family: var(--sans);
+  font-size: 0.8rem;
+}
+.mc__tbl th, .dp__tbl th {
+  font-size: 0.68rem;
+  letter-spacing: 0.03em;
+  padding: 0.36rem 0.5rem;
+}
+.mc__tbl td, .dp__tbl td {
+  padding: 0.3rem 0.5rem;
+}
+.mc__rn, .dp__rn {
+  font-family: var(--mono);
+  font-weight: 700;
+  color: var(--ink-2);
+  background: var(--paper-2);
+  white-space: nowrap;
+}
+.mc__tbl td.is-best, .dp__tbl td.is-best {
+  background: var(--copper-wash);
+  color: var(--copper-dk);
+  font-weight: 700;
+}
+.mc__tbl--pi td { font-weight: 700; }
+
+.mc__err {
+  background: var(--err-wash);
+  border-left: 3px solid var(--err);
+  padding: 0.6rem 0.85rem;
+  margin-bottom: 0.8rem;
+  font-size: 0.82rem;
+  color: var(--ink-2);
+  line-height: 1.7;
+}
+
+.mc__sum {
+  background: var(--paper-hi);
+  border-left: 3px solid var(--copper);
+  padding: 0.7rem 0.9rem;
+  margin: 1rem 0 0.85rem;
+}
+.mc__best {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 1.02rem;
+  color: var(--ink);
+}
+.mc__best strong { color: var(--copper-dk); }
+.mc__cmp {
+  font-family: var(--sans);
+  font-size: 0.74rem;
+  color: var(--ink-3);
+  letter-spacing: 0.03em;
+}
+.mc__meta {
+  margin: 0.35rem 0 0;
+  font-family: var(--sans);
+  font-size: 0.8rem;
+  color: var(--ink-2);
+}
+.mc__hint {
+  font-family: var(--sans);
+  font-size: 0.78rem;
+  color: var(--ink-3);
+  line-height: 1.78;
+  margin: 0.85rem 0 0;
+}
+
+/* ============================================================
+   dpmk.html — 動態規劃 / 馬爾可夫鏈 專用表格與註釋
+   ============================================================ */
+
+.dpmk-tbl {
+  font-family: var(--sans);
+  font-size: 0.86rem;
+}
+.dpmk-tbl caption {
+  font-family: var(--sans);
+  font-size: 0.78rem;
+  color: var(--ink-3);
+  text-align: left;
+  padding-bottom: 0.4rem;
+  letter-spacing: 0.02em;
+}
+.dpmk-tbl th,
+.dpmk-tbl td {
+  padding: 0.32rem 0.6rem;
+}
+.dpmk-tbl tbody tr:nth-child(even) {
+  background: var(--paper-2);
+}
+.dpmk-tbl td.num {
+  font-family: var(--serif);
+  font-variant-numeric: lining-nums tabular-nums;
+}
+.dpmk-tbl td.is-key {
+  font-weight: 700;
+  color: var(--copper-dk);
+  background: var(--copper-wash);
+}
+.dpmk-tbl--wide {
+  font-size: 0.8rem;
+}
+.dpmk-tbl--wide th,
+.dpmk-tbl--wide td {
+  padding: 0.3rem 0.42rem;
+}
+.dpmk-tbl--calc td:nth-child(2) {
+  font-family: var(--serif);
+  font-style: italic;
+  color: var(--ink-2);
+  white-space: nowrap;
+}
+.dpmk-tbl--matrix {
+  display: inline-table;
+  min-width: 0;
+}
+
+.dpmk-note {
+  font-family: var(--sans);
+  font-size: 0.85rem;
+  line-height: 1.8;
+  color: var(--ink-2);
+  background: var(--paper-hi);
+  border-left: 2px solid var(--rule-hard);
+  padding: 0.55rem 0.85rem;
+  margin: 0.75rem 0 1rem;
+}
+.dpmk-note .sym {
+  font-style: italic;
+}
+
+.dpmk-small {
+  font-family: var(--sans);
+  font-size: 0.78rem;
+  color: var(--ink-3);
+  letter-spacing: 0.01em;
+}

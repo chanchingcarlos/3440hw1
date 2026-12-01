@@ -1818,11 +1818,19 @@ INTRO = r"""
 
 <div class="note note--exam">
   <p class="note__label">考試範圍提提</p>
-  <p style="margin:0">2526 終期試範圍係 <strong>Chapter 2（Integer Programming）</strong> +
-  <strong>Chapter 3（Nonlinear Programming 3.1–3.5）</strong>。
-  作業四（DP）同作業五（Markov chains）<strong>唔喺終期試範圍</strong>，
-  但兩份作業本身都要交，所以呢頁一樣寫齊。</p>
+  <p style="margin:0">終期試章程寫明 <strong>Scope: All materials</strong> ——
+  <strong>課程全部內容都會考</strong>。歷屆試卷出過嘅主要係
+  <strong>Chapter 2（Integer Programming）</strong> 同
+  <strong>Chapter 3（Nonlinear Programming 3.1–3.5）</strong>，
+  但<strong>唔代表其他章唔考</strong>：動態規劃同馬爾可夫鏈（2018 舊版第 4、5 章）
+  亦都喺範圍內，所以呢兩份作業一定要寫齊，兩章亦都要溫。</p>
 </div>
+<p style="font-size:0.92rem;color:var(--ink-3)">
+  註：DP 同 Markov 喺 2018 年舊版課程係第 4、5 章；2025–26 學年嘅講義將非線性規劃
+  拆成第 3 至 6 章，DP/Markov 只保留喺舊版講義度。呢兩章嘅重點（貝爾曼方程、狀態轉移矩陣、
+  穩態分佈）喺<a href="dpmk.html">動態規劃與馬爾可夫鏈</a>有完整概念教學，
+  喺<a href="hw-guide.html">習題詳解</a>有完整手算教學。
+</p>
 """
 
 # =====================================================================

@@ -22,8 +22,20 @@ BODY = r"""
     <dt>地點</dt><dd>大學體育館</dd>
     <dt>到達時間</dt><dd>至少提早 15 分鐘，即 12:15 前</dd>
     <dt>計算機登記</dt><dd><strong>12 月 5 日（六）</strong>之前</dd>
-    <dt>範圍</dt><dd>全部章節</dd>
+    <dt>期中考</dt><dd><strong>今年冇期中考</strong>（Fall 2026 無 Mid-Term Examination）</dd>
+    <dt>範圍</dt><dd><strong>全部內容</strong>（考試章程寫 “Scope: All materials”）</dd>
   </dl>
+</div>
+
+<div class="note note--warn">
+  <p class="note__label">範圍：全部內容</p>
+  <p style="margin:0">
+    考試章程寫住 <strong>Scope: All materials</strong>，即係<strong>課程全部內容都會考</strong>，
+    包括動態規劃同馬爾可夫鏈（2018 舊版講義嘅第 4、5 章）。
+    歷屆終期試雖然冇出過呢兩章嘅題目，但<strong>唔代表唔會考</strong> ——
+    今年課程已經重新編排過章節（見
+    <a href="dpmk.html">動態規劃與馬爾可夫鏈</a>），所以要照全部內容溫。
+  </p>
 </div>
 
 <div class="rule">准帶與禁帶</div>
@@ -129,7 +141,7 @@ BODY = r"""
 """ + note("要帶", """
 <ul style="margin-bottom:0">
 <li><span class="tick tick--ok">准</span> 已登記嘅計算機（1 至 2 部），電芯新嘅</li>
-<li><span class="tick tick--ok">准</span> 印出嘅講義 — 第 2、3、4、5、6 章</li>
+<li><span class="tick tick--ok">准</span> 印出嘅講義 — 2025–26 現行版（第 2 章 IP、第 3 至 6 章 NLP）＋ 2018 舊版 DP／Markov 兩章</li>
 <li><span class="tick tick--ok">准</span> 印出嘅教程筆記同作業解答</li>
 <li><span class="tick tick--ok">准</span> 印出嘅 2526 終期試卷同解答</li>
 <li><span class="tick tick--ok">准</span> 印出嘅公式速查表（呢個網站嘅<a href="formulas.html">公式頁</a>）</li>
@@ -176,6 +188,17 @@ BODY = r"""
     ("assets/pdf/final-2122-solutions.pdf", "2121–22 終期試解答", "26 分嗰條畫圖題嘅示範解答"),
     ("assets/pdf/midterm-1718.pdf", "1717–18 期中考", "畫圖指示嘅原始版本"),
 ]) + r"""
+
+<div class="note note--exam">
+  <p class="note__label">今年課程改咗，舊題未必用得</p>
+  <p style="margin:0">
+    考試章程明講：<strong>“this year’s curriculum is new, so some questions in the past
+    papers are no longer relevant.”</strong>
+    即係話歷屆試卷入面啲題目，<strong>唔一定再適用</strong> —— 你要對照
+    <a href="past-papers.html">歷屆試卷逐題拆解</a>睇清楚每條題對應邊一章，
+    唔好將舊題嘅答案直接照抄。
+  </p>
+</div>
 
 <div class="note note--key">
   <p class="note__label">返去考試</p>

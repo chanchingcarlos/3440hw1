@@ -330,6 +330,57 @@ fathoming 同最優性判斷；如果未被 fathom，就當佢係第一次完整
 唔好假設每個 <span class="sym">μ<sub>j</sub></span> 都係 0，要用第 4 條逐個推。
 """) + r"""
 
+<div class="rule">動態規劃與馬爾可夫鏈</div>
+
+""" + formula("{{lbl:Bellman's Principle of Optimality|貝爾曼最優性原理}}", """
+<span class="sym">f<sub>n</sub>(s) = max<sub>u</sub> { r(s, u) + f<sub>n+1</sub>(s') }</span>，
+其中 <span class="sym">s</span> 係狀態、<span class="sym">u</span> 係決策、
+<span class="sym">s' = T(s, u)</span> 係轉移後狀態。
+<span class="sym">f<sub>n</sub>(s)</span> 係由狀態 <span class="sym">s</span> 出發仲有
+<span class="sym">n</span> 個階段時嘅最優總收益。
+""", """
+<strong>倒推法順序：</strong>由最後一個階段 <span class="sym">f<sub>N</sub>(s) = r(s)</span> 開始，
+逐個階段向前推，砌一張“階段 × 狀態”嘅表。
+""") + formula("{{lbl:DP Standard Elements|DP 五大要素}}", """
+<span class="sym">stage</span>（階段）、<span class="sym">state</span>（狀態）、
+<span class="sym">decision</span>（決策）、<span class="sym">transition function</span>（轉移函數）、
+<span class="sym">return function</span>（收益函數）。
+""", """
+<strong>最易錯：</strong>狀態一定要足以決定“由呢度開始仲可以做咩”——
+如果同一個狀態喺唔同時點有唔同選擇，就唔係有效狀態。
+""") + formula("{{lbl:Transition Probability Matrix|狀態轉移機率矩陣}}", """
+<span class="sym">P<sub>ij</sub> = P(X<sub>t+1</sub> = j | X<sub>t</sub> = i)</span>，
+<span class="sym">P</span> 每行加埋等於 1。n 步轉移機率矩陣係
+<span class="sym">P<sup>(n)</sup> = P<sup>n</sup></span>。
+""", """
+<strong>方向要睇清楚：</strong>如果老師用列向量（<span class="sym">x<sub>t+1</sub> = Pᵀx<sub>t</sub></span>），
+就要按佢嘅寫法，唔好自己改。畫表時每格寫點解係咁數。
+""") + formula("{{lbl:Steady-state Distribution|穩態分佈}}", """
+<span class="sym">π = πP</span>，即 <span class="sym">π(P − I) = 0</span>，連同
+<span class="sym">Σ<sub>i</sub> π<sub>i</sub> = 1</span>。
+另一個寫法：<span class="sym">π<sup>T</sup>(P − I) = 0</span>（行向量）。
+""", """
+<strong>步驟：</strong>① 寫出平衡方程（通常得 n − 1 條獨立方程）；
+② 加總和等於 1；③ 聯立求解；④ <strong>驗算</strong>把 π 代回 <span class="sym">πP</span> 睇係咪等於 π。
+""") + formula("{{lbl:Absorbing Chain|吸收鏈}}", """
+吸收狀態係 <span class="sym">P<sub>ii</sub> = 1</span> 嘅狀態；一旦進入就永遠留喺度。
+矩陣 <span class="sym">P</span> 可寫成 <span class="sym">P = [Q R; 0 I]</span>，
+<span class="sym">Q</span> 係暫態狀態之間嘅轉移、<span class="sym">R</span> 係由暫態到吸收狀態嘅轉移。
+<span class="sym">F = (I − Q)<sup>−1</sup></span> 係基本矩陣。
+""", """
+<strong>期望步數</strong>由 <span class="sym">t = N( I − Q )<sup>−1</sup></span> 計
+（<span class="sym">N</span> 係起始狀態個數）。
+""") + formula("{{lbl:Markov Decision Process (MDP)|馬爾可夫決策過程}}", """
+一個 MDP 由五樣嘢組成：狀態集 <span class="sym">S</span>、決策集 <span class="sym">A</span>、
+轉移機率 <span class="sym">P(s'|s,a)</span>、收益 <span class="sym">r(s,a,s')</span>、折扣因子
+<span class="sym">γ ∈ [0, 1)</span>。目標係搵一個 <strong>策略</strong>
+<span class="sym">π: S → A</span>，最大化
+<span class="sym">V<sup>π</sup>(s) = E<sub>π</sub>[ Σ<sub>t=0</sub><sup>∞</sup> γ<sup>t</sup> R<sub>t+1</sub> | X<sub>t</sub> = s ]</span>。
+""", """
+<strong>Bellman 最優方程：</strong>
+<span class="sym">V*(s) = max<sub>a</sub> { Σ<sub>s'</sub> P(s'|s,a)[ r(s,a,s') + γ V*(s') ] }</span>。
+""") + r"""
+
 <div class="rule">考試常用英文句式</div>
 
 """ + table("", ["場合", "照抄呢句"], [

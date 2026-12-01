@@ -1270,6 +1270,299 @@
     build();
   }
 
+/* ============================================================
+   13. 馬爾可夫鏈轉移矩陣計算器（data-mc）
+   輸入一步轉移矩陣 P 同步數 n，顯示 P^n、穩態分佈同每行嘅極限。
+   ============================================================ */
+  function initMC(root) {
+    const cfg = {
+      states: ["0", "1"],
+      P: [[0.8, 0.2], [0.6, 0.4]],
+      n: 2
+    };
+    try {
+      const raw = root.dataset.mc;
+      if (raw) {
+        const o = JSON.parse(raw);
+        if (o.states) cfg.states = o.states;
+        if (o.P) cfg.P = o.P;
+        if (o.n !== undefined) cfg.n = o.n;
+      }
+    } catch (e) { /* 用預設值 */ }
+
+    const nStates = cfg.states.length;
+
+    root.innerHTML = `
+      <div class="mc">
+        <div class="mc__in">
+          <label class="fld fld--wide"><span>一步轉移矩陣 P（每行用逗號分隔，行之間用分號）</span>
+            <input class="mc__pmat" value="${cfg.P.map(r => r.join(",")).join(";")}"></label>
+          <label class="fld"><span>步數 n</span><input class="mc__n" type="number" min="1" max="60" value="${cfg.n}"></label>
+          <label class="fld"><span>狀態名（逗號分隔）</span><input class="mc__states" value="${cfg.states.join(",")}"></label>
+          <button class="btn btn--primary mc__go">計 Pⁿ</button>
+        </div>
+        <div class="mc__out" aria-live="polite"></div>
+      </div>`;
+
+    const out = $(".mc__out", root);
+
+    function parseP(txt) {
+      const rows = txt.split(";").map(r => r.trim()).filter(r => r.length);
+      return rows.map(r => r.split(",").map(x => parseFloat(x.trim())));
+    }
+
+    function matMul(A, B) {
+      const n = A.length, m = B[0].length, k = B.length;
+      const C = [];
+      for (let i = 0; i < n; i++) {
+        C.push(new Array(m).fill(0));
+        for (let j = 0; j < m; j++) {
+          let s = 0;
+          for (let t = 0; t < k; t++) s += A[i][t] * B[t][j];
+          C[i][j] = s;
+        }
+      }
+      return C;
+    }
+
+    function matPow(A, n) {
+      const m = A.length;
+      let R = A.map((row, i) => row.map((v, j) => (i === j ? 1 : 0)));
+      let base = A;
+      let e = n;
+      while (e > 0) {
+        if (e & 1) R = matMul(R, base);
+        base = matMul(base, base);
+        e >>= 1;
+      }
+      return R;
+    }
+
+    // 穩態分佈：反覆乘 P 直到收斂（簡單可靠）
+    function steady(P, iters) {
+      let v = P.map(() => 1 / P.length);
+      for (let t = 0; t < iters; t++) {
+        const w = new Array(P.length).fill(0);
+        for (let i = 0; i < P.length; i++)
+          for (let j = 0; j < P.length; j++) w[j] += v[i] * P[i][j];
+        v = w;
+      }
+      return v;
+    }
+
+    function render() {
+      const P = parseP($(".mc__pmat", root).value);
+      const n = Math.max(1, Math.min(60, parseInt($(".mc__n", root).value, 10) || 1));
+      const names = ($(".mc__states", root).value || "")
+        .split(",").map(s => s.trim()).filter(s => s.length);
+      const st = names.length === P.length ? names : P.map((_, i) => String(i));
+
+      if (!P.length || P.some(r => r.length !== P.length || r.some(v => !isFinite(v)))) {
+        out.innerHTML = `<div class="mc__err">矩陣格式唔啱：每行要同樣數目嘅數字，而且全部要係有限嘅。</div>`;
+        return;
+      }
+      const rowSums = P.map(r => r.reduce((a, b) => a + b, 0));
+      const bad = rowSums.some(s => Math.abs(s - 1) > 1e-6);
+
+      const Pn = matPow(P, n);
+      const pi = steady(P, 4000);
+
+      let html = "";
+      if (bad) {
+        html += `<div class="mc__err">注意：呢個矩陣每一行加埋唔等於 1（第 ${
+          rowSums.map((s, i) => `第 ${i + 1} 行 = ${fmt(s, 4)}`).join("，")}），
+          所以唔係一個合法嘅轉移機率矩陣。以下數字只係純代數結果。</div>`;
+      }
+
+      html += `<p class="mc__lbl">P<sup>${n}</sup>（n = ${n}）</p>`;
+      html += `<div class="tbl-wrap"><table class="mc__tbl"><thead><tr><th></th>`;
+      st.forEach(s => { html += `<th class="num">${s}</th>`; });
+      html += `</tr></thead><tbody>`;
+      Pn.forEach((row, i) => {
+        html += `<tr><td class="mc__rn">${st[i]}</td>`;
+        row.forEach(v => { html += `<td class="num">${fmt(v, 4)}</td>`; });
+        html += `</tr>`;
+      });
+      html += `</tbody></table></div>`;
+
+      html += `<p class="mc__lbl">穩態分佈 π（π = πP，Σπ = 1）</p>`;
+      html += `<div class="tbl-wrap"><table class="mc__tbl mc__tbl--pi"><thead><tr><th></th>`;
+      st.forEach(s => { html += `<th class="num">${s}</th>`; });
+      html += `<th class="num">Σ</th></tr></thead><tbody><tr><td class="mc__rn">π</td>`;
+      pi.forEach(v => { html += `<td class="num">${fmt(v, 4)}</td>`; });
+      html += `<td class="num">${fmt(pi.reduce((a, b) => a + b, 0), 4)}</td></tr></tbody></table></div>`;
+
+      // 逐行極限
+      const Pbig = matPow(P, 300);
+      html += `<p class="mc__lbl">各行嘅長期極限（300 步之後）</p>`;
+      html += `<div class="tbl-wrap"><table class="mc__tbl"><thead><tr><th></th>`;
+      st.forEach(s => { html += `<th class="num">${s}</th>`; });
+      html += `</tr></thead><tbody>`;
+      Pbig.forEach((row, i) => {
+        html += `<tr><td class="mc__rn">${st[i]}</td>`;
+        row.forEach(v => { html += `<td class="num">${fmt(v, 4)}</td>`; });
+        html += `</tr>`;
+      });
+      html += `</tbody></table></div>`;
+
+      html += `<p class="mc__hint">解讀：如果每一行最後都變成同一個向量
+        （π），呢條鏈就係<strong>不可約</strong>（irreducible）而且<strong>非週期</strong>，
+        長期極限就係穩態分佈。如果每一行最後變成唔同嘅向量，
+        呢條鏈係<strong>可約</strong>（reducible），起點會影響長期分佈。
+        順帶一提，狀態 i 嘅期望返回時間係 <span class="sym">μᵢᵢ = 1/πᵢ</span>。</p>`;
+
+      out.innerHTML = html;
+    }
+
+    $(".mc__go", root).addEventListener("click", render);
+    root.addEventListener("input", render);
+    render();
+  }
+
+  function initDP(root) {
+    const cfg = {
+      Y: 5,
+      // 每個用途：{ v: 單位收益, w: 單位消耗, name: 名稱 }
+      items: [
+        { v: 65, w: 2, name: "用途 1" },
+        { v: 30, w: 1, name: "用途 2" },
+        { v: 80, w: 3, name: "用途 3" }
+      ],
+      sense: "max"
+    };
+    try {
+      const raw = root.dataset.dp;
+      if (raw) {
+        const o = JSON.parse(raw);
+        if (o.Y !== undefined) cfg.Y = o.Y;
+        if (o.items) cfg.items = o.items;
+        if (o.sense) cfg.sense = o.sense;
+      }
+    } catch (e) { /* 用預設值 */ }
+
+    root.innerHTML = `
+      <div class="dp">
+        <div class="dp__in">
+          <label class="fld"><span>資源上限 Y</span><input class="dp__Y" type="number" min="1" max="40" value="${cfg.Y}"></label>
+          <label class="fld fld--wide"><span>各用途（名稱:單位收益:單位消耗，用分號分隔）</span>
+            <input class="dp__items" value="${cfg.items.map(i => `${i.name}:${i.v}:${i.w}`).join(";")}"></label>
+          <label class="fld"><span>目標</span>
+            <select class="dp__sense">
+              <option value="max"${cfg.sense === "max" ? " selected" : ""}>最大化總收益</option>
+              <option value="min"${cfg.sense === "min" ? " selected" : ""}>最小化總成本</option>
+            </select></label>
+          <button class="btn btn--primary dp__go">砌倒推表</button>
+        </div>
+        <div class="dp__out" aria-live="polite"></div>
+      </div>`;
+
+    const out = $(".dp__out", root);
+
+    function parseItems(txt) {
+      return txt.split(";").map(s => s.trim()).filter(s => s.length).map(s => {
+        const parts = s.split(":").map(x => x.trim());
+        return {
+          name: parts[0] || "用途",
+          v: parseFloat(parts[1]) || 0,
+          w: Math.max(1, parseInt(parts[2], 10) || 1)
+        };
+      }).filter(i => isFinite(i.v));
+    }
+
+    // 倒推：f*_j(y) = max/min_{0<=x<=floor(y/w_j)} [ v_j*x + f*_{j+1}(y - w_j*x) ]
+    function build(Y, items, sense) {
+      const n = items.length;
+      // f[j][y] = { val, x }
+      const f = [];
+      for (let j = n + 1; j >= 1; j--) f[j] = [];
+      for (let y = 0; y <= Y; y++) f[n + 1][y] = { val: 0, x: 0 };
+      for (let j = n; j >= 1; j--) {
+        for (let y = 0; y <= Y; y++) {
+          let best = null;
+          const maxX = Math.floor(y / items[j - 1].w);
+          for (let x = 0; x <= maxX; x++) {
+            const val = items[j - 1].v * x + f[j + 1][y - items[j - 1].w * x].val;
+            if (best === null ||
+                (sense === "max" ? val > best.val : val < best.val)) {
+              best = { val: val, x: x };
+            }
+          }
+          f[j][y] = best;
+        }
+      }
+      return f;
+    }
+
+    function render() {
+      const Y = Math.max(1, Math.min(40, parseInt($(".dp__Y", root).value, 10) || 1));
+      const items = parseItems($(".dp__items", root).value);
+      const sense = $(".dp__sense", root).value;
+
+      if (!items.length) {
+        out.innerHTML = `<div class="mc__err">至少要輸入一個用途。</div>`;
+        return;
+      }
+      const n = items.length;
+      const f = build(Y, items, sense);
+      const cmp = sense === "max" ? "最大" : "最小";
+
+      let html = "";
+
+      // 每一階段嘅表：行 = 狀態 y，列 = 決策 x
+      for (let j = n; j >= 1; j--) {
+        const it = items[j - 1];
+        html += `<p class="dp__stage">階段 ${j} — ${it.name}
+          （單位收益 ${fmt(it.v, 4)}，單位消耗 ${it.w}）</p>`;
+        const maxX = Math.floor(Y / it.w);
+        html += `<div class="tbl-wrap"><table class="dp__tbl"><thead><tr><th>y \\ x</th>`;
+        for (let x = 0; x <= maxX; x++) html += `<th class="num">${x}</th>`;
+        html += `<th class="num">${cmp}值</th><th class="num">x*</th></tr></thead><tbody>`;
+        for (let y = 0; y <= Y; y++) {
+          html += `<tr><td class="dp__rn">${y}</td>`;
+          for (let x = 0; x <= maxX; x++) {
+            if (it.w * x > y) { html += `<td class="num">–</td>`; continue; }
+            const val = it.v * x + f[j + 1][y - it.w * x].val;
+            const isBest = f[j][y].x === x && it.w * x <= y;
+            html += `<td class="num${isBest ? " is-best" : ""}">${fmt(val, 4)}</td>`;
+          }
+          html += `<td class="num is-best">${fmt(f[j][y].val, 4)}</td>`;
+          html += `<td class="num">${f[j][y].x}</td></tr>`;
+        }
+        html += `</tbody></table></div>`;
+      }
+
+      // 回溯
+      const alloc = new Array(n).fill(0);
+      let y = Y;
+      for (let j = 1; j <= n; j++) {
+        alloc[j - 1] = f[j][y].x;
+        y -= items[j - 1].w * alloc[j - 1];
+      }
+      const total = f[1][Y].val;
+
+      html += `<div class="dp__sum">
+        <p class="dp__best">${cmp}總收益 = <strong>${fmt(total, 4)}</strong>
+          <span class="mc__cmp">（f*₁(${Y})）</span></p>
+        <p class="mc__meta">最優分配：${items.map((it, k) =>
+          `${it.name} → ${alloc[k]} 單位`).join("，")}。
+          用掉 ${items.reduce((s, it, k) => s + it.w * alloc[k], 0)} / ${Y} 單位資源。</p>
+      </div>`;
+
+      html += `<p class="mc__hint">表讀法：第 <span class="sym">j</span> 個表嘅橫行係
+        <strong>狀態</strong> <span class="sym">y</span>（仲有幾多資源未派），
+        直行係<strong>決策</strong> <span class="sym">x</span>（今次派幾多）。
+        斜格 = 呢一步嘅收益 + 下一階段嘅${cmp}值；
+        粗體格 = 該行嘅${cmp}值同最優決策。
+        呢個表就係 DP 嘅全部工作 —— 考試答題時每一格都要寫出計數過程。</p>`;
+
+      out.innerHTML = html;
+    }
+
+    $(".dp__go", root).addEventListener("click", render);
+    root.addEventListener("input", render);
+    render();
+  }
+
   /* ============================================================
      啟動
      ============================================================ */
@@ -1286,5 +1579,7 @@
     $$("[data-toc]").forEach(initTOC);
     $$("[data-copy]").forEach(initCopy);
     $$("[data-enum]").forEach(initEnum);
+    $$("[data-mc]").forEach(initMC);
+    $$("[data-dp]").forEach(initDP);
   });
 })();

@@ -41,13 +41,26 @@ CHAPTERS = [
         "second_order_sufficient_condition", "strict_local_minimizer",
         "tangent_space", "critical_direction", "quadratic_form",
     ]),
-    ("第 4–5 章（2018 講義）— 動態規劃與馬可夫", "hw-guide.html", [
+    ("動態規劃（今年作業四）— Dynamic Programming", "dpmk.html", [
         "dynamic_programming", "bellman_principle", "bellman_equation",
         "stage", "state", "decision", "transition_function",
         "return_function", "backward_recursion", "forward_recursion",
-        "resource_allocation", "markov_chain", "state_transition_matrix",
-        "steady_state_distribution", "markov_decision_process",
-        "value_function", "policy",
+        "resource_allocation",
+    ]),
+    ("馬爾可夫鏈（今年作業五）— Markov Chains", "dpmk.html", [
+        "markov_chain", "markov_property", "state_transition_matrix",
+        "transition_probability", "n_step_transition_probability",
+        "chapman_kolmogorov", "stationary_transition_probabilities",
+        "accessibility", "communication", "irreducibility",
+        "transient_state", "recurrent_state", "absorbing_state",
+        "periodicity", "ergodicity",
+        "steady_state_distribution", "expected_recurrence_time",
+        "first_passage", "expected_first_passage_time",
+        "fundamental_matrix", "absorption_probability",
+    ]),
+    ("馬爾可夫決策過程 — Markov Decision Processes", "dpmk.html", [
+        "markov_decision_process", "value_function", "policy",
+        "stationary_policy", "one_step_expected_revenue",
     ]),
 ]
 

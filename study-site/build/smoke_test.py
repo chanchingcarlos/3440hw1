@@ -146,14 +146,14 @@ def run():
         print("\n[1] quiz.html — 自測測驗")
         goto(ws, f"{base}/quiz.html")
         n = evaluate(ws, "document.querySelectorAll('.qz__item').length")
-        check("31 題全部 render", n == 31, n)
+        check("36 題全部 render", n == 36, n)
         check("計分環存在", evaluate(ws, "!!document.querySelector('.qz__ring')"))
         # 由 data 讀答案索引，確保測試係答「啱」嗰個
         keys = evaluate(ws, """(() => {
             const raw = document.querySelector('.qz').dataset.quiz;
             return JSON.parse(raw).map(q => q.a);
         })()""")
-        check("讀到答案索引", isinstance(keys, list) and len(keys) == 31, keys)
+        check("讀到答案索引", isinstance(keys, list) and len(keys) == n, keys)
         # 答第 1 題（答中）
         evaluate(ws, "document.querySelectorAll('.qz__item')[0].querySelectorAll('.qz__opt')[%d].click()" % keys[0])
         time.sleep(0.4)
@@ -175,7 +175,7 @@ def run():
         check("答錯一個 → 67%", pct == "67%", pct)
         check("錯的標紅", evaluate(ws, "!!document.querySelector('.qz__item:nth-child(3) .qz__opt.is-wrong')"))
         check("對的標綠", evaluate(ws, "!!document.querySelector('.qz__item:nth-child(3) .qz__opt.is-right')"))
-        # 答完 31 題 → 全對應該 100%，答錯一個應該扣
+        # 答完 36 題 → 全對應該 100%，答錯一個應該扣
         evaluate(ws, """(() => {
             const keys = JSON.parse(document.querySelector('.qz').dataset.quiz).map(q => q.a);
             keys.forEach((k, i) => {
@@ -186,7 +186,7 @@ def run():
         time.sleep(0.6)
         pct = evaluate(ws, "document.querySelector('.qz__pct').textContent")
         check("30 對 1 錯 → 97%", pct == "97%", pct)
-        check("顯示已答數目", evaluate(ws, "document.querySelector('.qz__sc').textContent").find("31") >= 0,
+        check("顯示已答數目", str(n) in evaluate(ws, "document.querySelector('.qz__sc').textContent"),
               evaluate(ws, "document.querySelector('.qz__sc').textContent"))
 
         print("\n[2] ch4-nlp-1d.html — 線搜索模擬器")
@@ -465,6 +465,96 @@ def run():
         check("公式表每條都有中文標題",
               evaluate(ws, "document.querySelectorAll('.termlbl__zh').length") >= 20,
               evaluate(ws, "document.querySelectorAll('.termlbl__zh').length"))
+
+        print("\n[12] dpmk.html — 馬爾可夫鏈計算器（data-mc）")
+        goto(ws, f"{base}/dpmk.html")
+        check("頁面有載入", evaluate(ws, "document.title.indexOf('動態規劃') >= 0"),
+              evaluate(ws, "document.title"))
+        check("馬爾可夫計算器掛載", evaluate(ws, "!!document.querySelector('[data-mc]')"))
+        check("倒推表生成器掛載", evaluate(ws, "!!document.querySelector('[data-dp]')"))
+        # 預設 P = [[0.8,0.2],[0.6,0.4]]，n = 2 → P² = [[0.76,0.24],[0.72,0.28]]
+        out_mc = evaluate(ws, "document.querySelector('.mc__out').textContent")
+        check("P² 算出 0.76", "0.76" in out_mc, out_mc[:160])
+        check("P² 算出 0.24", "0.24" in out_mc, out_mc[:160])
+        check("P² 算出 0.72", "0.72" in out_mc, out_mc[:160])
+        check("P² 算出 0.28", "0.28" in out_mc, out_mc[:160])
+        # 穩態分佈 π = (0.75, 0.25)
+        # 直接讀穩態分佈表嘅格仔（fmt 會去掉尾隨零，所以係 0.75 / 0.25）
+        pi_cells = evaluate(ws, """(() => {
+            const t = document.querySelector('.mc__tbl--pi');
+            return Array.from(t.querySelectorAll('tbody td')).map(c => c.textContent.trim());
+        })()""")
+        check("穩態分佈 π₀ = 0.75", pi_cells and pi_cells[1] == "0.75", pi_cells)
+        check("穩態分佈 π₁ = 0.25", pi_cells and pi_cells[2] == "0.25", pi_cells)
+        check("穩態分佈加總 = 1", pi_cells and pi_cells[3] == "1", pi_cells)
+        # 改 n → 5，P⁵ 兩行應該一樣
+        evaluate(ws, """(() => {
+            const e = document.querySelector('.mc__n');
+            e.value = '5'; e.dispatchEvent(new Event('input', {bubbles:true}));
+        })()""")
+        time.sleep(0.4)
+        out_mc5 = evaluate(ws, "document.querySelector('.mc__out').textContent")
+        p5_cells = evaluate(ws, """(() => {
+            const t = document.querySelectorAll('.mc__tbl')[0];
+            return Array.from(t.querySelectorAll('tbody tr')[0].querySelectorAll('td'))
+                         .map(c => c.textContent.trim());
+        })()""")
+        check("n=5 時 P⁵ 收斂去 0.75/0.25",
+              len(p5_cells) == 3 and p5_cells[1] == "0.7501"
+              and p5_cells[2] == "0.2499", p5_cells)
+        # 錯誤輸入要顯示錯誤訊息，唔好當機
+        evaluate(ws, """(() => {
+            const e = document.querySelector('.mc__pmat');
+            e.value = '1,2;3'; e.dispatchEvent(new Event('input', {bubbles:true}));
+        })()""")
+        time.sleep(0.3)
+        check("壞矩陣會報錯", evaluate(ws, "!!document.querySelector('.mc__err')"),
+              evaluate(ws, "document.querySelector('.mc__out').textContent")[:120])
+
+        print("\n[13] dpmk.html — 貝爾曼倒推表生成器（data-dp）")
+        goto(ws, f"{base}/dpmk.html")
+        # 預設三種貨物、Y = 5 → f*₁(5) = 160，最優分配 (2, 1, 0)
+        out_dp = evaluate(ws, "document.querySelector('.dp__out').textContent")
+        check("倒推表砌出 160", "160" in out_dp, out_dp[:200])
+        check("回溯分配 2 單位", "→ 2 單位" in out_dp, out_dp[-300:])
+        check("回溯分配 1 單位", "→ 1 單位" in out_dp, out_dp[-300:])
+        check("回溯分配 0 單位", "→ 0 單位" in out_dp, out_dp[-300:])
+        check("三種貨物都列出",
+              out_dp.count("單位") >= 6, out_dp[-300:])
+        # 三張階段表
+        check("砌出 3 張階段表",
+              evaluate(ws, "document.querySelectorAll('.dp__tbl').length") == 3,
+              evaluate(ws, "document.querySelectorAll('.dp__tbl').length"))
+        # 改 Y = 10 → 最優值應該係 80×3 + 30×1 = 270（3 單位容量 × 3 + 剩 1）
+        evaluate(ws, """(() => {
+            const e = document.querySelector('.dp__Y');
+            e.value = '10'; e.dispatchEvent(new Event('input', {bubbles:true}));
+        })()""")
+        time.sleep(0.5)
+        out_dp10 = evaluate(ws, "document.querySelector('.dp__out').textContent")
+        check("Y=10 時算出 270", "270" in out_dp10, out_dp10[:200])
+
+        print("\n[14] dpmk.html — 內容結構")
+        goto(ws, f"{base}/dpmk.html")
+        check("有第一章錨點", evaluate(ws, "!!document.querySelector('#dp')"))
+        check("有第二章錨點", evaluate(ws, "!!document.querySelector('#mk')"))
+        check("有第三章錨點", evaluate(ws, "!!document.querySelector('#mdp')"))
+        check("三章標題齊全",
+              evaluate(ws, "document.querySelectorAll('.rule').length") >= 4,
+              evaluate(ws, "document.querySelectorAll('.rule').length"))
+        check("有多張表",
+              evaluate(ws, "document.querySelectorAll('table').length") >= 15,
+              evaluate(ws, "document.querySelectorAll('table').length"))
+        check("有答案框",
+              evaluate(ws, "document.querySelectorAll('.ans').length") >= 5,
+              evaluate(ws, "document.querySelectorAll('.ans').length"))
+        check("有陷阱框",
+              evaluate(ws, "document.querySelectorAll('.trap').length") >= 5,
+              evaluate(ws, "document.querySelectorAll('.trap').length"))
+        check("導航有 2018 舊版分組",
+              "今年評核內容" in evaluate(ws, "document.querySelector('.rail__nav').textContent"))
+        check("當前頁標記正確",
+              evaluate(ws, "!!document.querySelector('.rail__nav a[aria-current=\"page\"]')"))
 
         ws.call("Page.close")
     except Exception as e:

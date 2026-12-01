@@ -43,7 +43,7 @@ SECTIONS = [
     ("講義 — 較早年版本",
      "可以當做額外練習：數學內容一樣，只係符號同例題唔同。"
      "留意 <em>2018 年講義嘅第 4 章係動態規劃</em>、<em>第 5 章係馬爾可夫鏈</em> — "
-     "嗰兩章唔喺本課程範圍，純粹為咗完整性而收錄。",
+     "呢兩章喺歷屆終期試冇考過，但考試章程係 “Scope: All materials”，一樣要溫。",
      match(r"^lec-ch\d\d-" + YEARED.replace(r"\.pdf$", r"") + r"\.pdf$")
      + match(r"^lec-ch05b-")
      + match(r"^lec-ch03-nlp-combined")),

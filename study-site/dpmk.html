@@ -1,0 +1,1614 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-HK">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>動態規劃、馬爾可夫鏈同馬爾可夫決策過程 · SEEM3440 運籌學（二）</title>
+<meta name="description" content="SEEM3440 運籌學（二）終期試溫習網站：整數規劃、分支定界、線搜索法、牛頓法與最陡下降法、KKT 約束最優化，附完整歷屆試卷與逐題解答。">
+<link rel="stylesheet" href="assets/css/main.css">
+<link rel="stylesheet" href="assets/css/tools.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%2314181f'/><text x='16' y='23' font-family='serif' font-size='17' fill='%23b4532a' text-anchor='middle'>運</text></svg>">
+
+</head>
+<body>
+<div class="shell">
+
+  <aside class="rail">
+    <div class="rail__brand">
+      <a class="rail__mark" href="index.html">運籌學（二）</a>
+      <p class="rail__sub">SEEM3440 · 中大系統工程及工程管理學系</p>
+    </div>
+    <nav class="rail__nav" aria-label="章節">
+<div class="rail__group">開始</div>
+<a href="index.html">主頁</a>
+<a href="exam-day.html">考試日須知<span class="n">須知</span></a>
+<a href="exam-final-2526.html">2526 終期試逐題解<span class="n">5 題</span></a>
+<a href="past-papers.html">歷屆試卷<span class="n">3 份</span></a>
+<div class="rail__group">講義第 2 章 — 整數規劃</div>
+<a href="ch2-ip.html">§2 建模<span class="n">建模</span></a>
+<a href="ch3-bnb.html">§2 列舉與分支定界<span class="n">B&B</span></a>
+<div class="rail__group">講義第 3 章 — 非線性規劃</div>
+<a href="ch0-background.html">§3.1 數學基礎<span class="n">基礎</span></a>
+<a href="ch4-nlp-1d.html">§3.2 一維無約束<span class="n">線搜索</span></a>
+<a href="ch5-nlp-nd.html">§3.3 多維無約束<span class="n">下降法</span></a>
+<a href="ch6-constrained.html">§3.4–3.5 約束最優化<span class="n">KKT</span></a>
+<div class="rail__group">今年評核內容 — 全範圍必溫</div>
+<a href="dpmk.html" aria-current="page">動態規劃 + 馬爾可夫鏈 + MDP<span class="n">DP／MK</span></a>
+<div class="rail__group">參考</div>
+<a href="formulas.html">公式速查表<span class="n">必背</span></a>
+<a href="glossary.html">術語對照表<span class="n">EN＋中</span></a>
+<a href="quiz.html">自測測驗<span class="n">36 題</span></a>
+<a href="library.html">PDF 資料庫<span class="n">121 份</span></a>
+<div class="rail__group">習題詳解</div>
+<a href="hw-guide.html">五份作業逐步解<span class="n">手算</span></a>
+</nav>
+  </aside>
+
+  <div class="main">
+    <div class="topbar">
+      <div class="topbar__crumb"><b>DP／Markov／MDP</b> · 今年評核內容</div>
+      <div class="topbar__spacer"></div>
+      <div class="topbar__prog" data-progress></div>
+      <button class="topbar__btn" onclick="window.print()">列印本頁</button>
+    </div>
+
+    <main class="page">
+
+<div class="masthead">
+  <p class="masthead__eyebrow">今年評核內容 · DP／Markov／MDP · 全範圍必溫</p>
+  <h1>動態規劃、馬爾可夫鏈<br>同馬爾可夫決策過程</h1>
+  <p class="masthead__lede">
+    今年<strong>作業四同作業五</strong>就係動態規劃同馬爾可夫鏈 ——
+    即係話呢兩章係今年課程正式評核嘅一部分。
+    2025–26 學年嘅講義重新編過章，冇再單獨出呢兩章，所以要靠 2018 舊版講義嘅內容補返概念。
+    呢一頁補嘅就係嗰份概念教學，唔靠作業題碰運氣。
+  </p>
+  <p class="masthead__note">
+    <strong>呢頁要點</strong>　DP 靠“寫齊六要素，再砌倒推表”；
+    Markov 靠“砌轉移矩陣，再解聯立方程”。兩樣都係砌表嘅手藝，唔係公式題。
+  </p>
+</div>
+
+<div class="note note--exam">
+  <p class="note__label">點解要加呢兩章</p>
+  <ul style="margin-bottom:0">
+    <li>今年<strong>作業四</strong>（士多分配）就係<strong>動態規劃</strong>，
+        今年<strong>作業五</strong>（機台故障）就係<strong>馬爾可夫鏈</strong> ——
+        呢兩章係今年課程正式評核嘅內容，唔係補充材料。</li>
+    <li>考試章程寫明 <strong>Scope: All materials</strong>，所以終期試一樣會考。</li>
+    <li>DP 同 Markov 喺 2018 年舊版講義係第 4 章同第 5 章；
+        2025–26 學年嘅講義重新編過章，冇再單獨出呢兩章。</li>
+    <li>歷屆終期試（1718、2122）都冇出過呢類題目，
+        所以只能靠 2018 舊版講義同今年作業嘅題型去掌握出題角度。</li>
+  </ul>
+  <p style="margin:.5rem 0 0">
+    所以呢一頁係用舊版講義嘅內容補返概念教學：第一章講 DP，第二章講馬爾可夫鏈，
+    第三章講馬爾可夫決策過程（MDP）。每章都有一個完整手算例子，
+    全部數字都驗算過。
+  </p>
+</div>
+
+<nav class="toc">
+<a href="#dp">第一章 · 動態規劃</a>
+<a href="#dp-ex43">1.3 手算：貨物分配</a>
+<a href="#dp-ex44">1.4 手算：牛奶分配</a>
+<a href="#mk">第二章 · 馬爾可夫鏈</a>
+<a href="#mk-steady">2.4 穩態分佈</a>
+<a href="#mk-absorb">2.6 吸收鏈</a>
+<a href="#mdp">第三章 · 馬爾可夫決策過程</a>
+</nav>
+<div class="kgrid"><div class="kcard kcard--copper"><p class="kcard__t">DP · 六要素</p><p class="kcard__b">階段、狀態、決策、轉移方程、遞推關係、邊界條件。<strong>缺一樣都扣分</strong>。</p></div>
+<div class="kcard"><p class="kcard__t">DP · 方向</p><p class="kcard__b">倒推法：最後階段向前推（剩幾多嘢）；正推法：第一階段向後推（做咗幾多）。</p></div>
+<div class="kcard kcard--teal"><p class="kcard__t">Markov · 矩陣</p><p class="kcard__b">行 = 由邊個狀態出發，列 = 去邊個狀態；<strong>每一行加埋要等於 1</strong>。</p></div>
+<div class="kcard kcard--teal"><p class="kcard__t">Markov · 穩態</p><p class="kcard__b">解 <span class='sym'>π = πP</span> 加 <span class='sym'>Σπ = 1</span>；M + 2 條方程、M + 1 個未知數，所以<strong>有一條係多餘</strong>。</p></div>
+<div class="kcard kcard--teal"><p class="kcard__t">Markov · 吸收</p><p class="kcard__b">重新排列狀態順序 → <span class='sym'>P = [N A; 0 I]</span> → <span class='sym'>(I − N)<sup>−1</sup></span> 乜都有。</p></div>
+<div class="kcard kcard--moss"><p class="kcard__t">MDP · 關鍵</p><p class="kcard__b">行動會影響轉移機率，亦影響即時同未來收益；所以遞推式多咗一個 <span class='sym'>max<sub>k</sub></span>。</p></div>
+<div class="kcard kcard--amber"><p class="kcard__t">出處</p><p class="kcard__b">全部來自 2018 年吳志光博士嘅講義第 4 章（76 頁）、第 5 章（82 頁）同 §5.8（24 頁）。</p></div></div>
+<section id="dp">
+
+<div class="rule">第一章 — 動態規劃（Dynamic Programming）</div>
+
+<div class="masthead" style="border-bottom:none;padding-bottom:0;margin-bottom:1rem">
+  <p class="masthead__eyebrow">2018 舊版 第 4 章 · 動態規劃（Dynamic Programming）<span class="masthead__eyebrow__en">Chapter 4 (2018) · Dynamic Programming</span></p>
+</div>
+
+<p>
+  <span class="term"><span class="term__en">Dynamic Programming</span><span class="term__zh">動態規劃</span></span> 係一種解<strong>決策問題</strong>嘅數學技巧
+  （Bellman, 1957）。同線性規劃唔同，DP <em>冇</em>一套標準嘅數學模型 ——
+  每個問題都要自己砌出啱嘅遞推方程。所以要用 DP，需要少少
+  “認得出結構”嘅眼光。
+</p>
+
+<p>
+  DP 嘅理論基礎係 <span class="term"><span class="term__en">Bellman's Principle of Optimality</span><span class="term__zh">貝爾曼最優性原理</span></span>。講義原文（2018 舊版第 4 頁）：
+</p>
+
+<p class="qtext__en">
+“An optimal policy has the property that whatever the initial state and
+initial decision are, the remaining decisions must constitute an optimal
+policy with regard to the state resulting from the first decision.”
+[Bellman, 1957]
+</p>
+
+<p class="qtext__zh">
+中文翻譯：“一個最優策略有咁嘅性質：無論初始狀態同初始決策係乜，
+餘下嘅決策都必須就住第一個決策所產生嘅嗰個狀態，構成一個最優策略。”
+</p>
+
+<div class="note note--key">
+  <p class="note__label">呢句原理其實講緊乜</p>
+  <p style="margin:0">
+    一句話：<strong>“每一步都揀最好嘅選擇，全段就最好”</strong>。
+    呢個叫<strong>分解</strong>（decomposition）—— 將一個大問題拆成細問題，
+    細問題嘅最優解就係下一個細問題嘅輸入。DP 唔係一個模型，
+    係一套<strong>砌表嘅程序</strong>。
+  </p>
+</div>
+
+<div class="note note--exam">
+  <p class="note__label">DP 嘅兩大類（2018 舊版第 4 頁）</p>
+  <ul style="margin-bottom:0">
+    <li><strong>Deterministic（確定型）</strong>：下一階段嘅狀態完全由
+      當前狀態同決策決定。</li>
+    <li><strong>Stochastic／Probabilistic（隨機型）</strong>：下一階段嘅狀態
+      有一個概率分佈 —— 但呢個分佈仍然<em>只</em>由當前狀態同決策決定。</li>
+  </ul>
+</div>
+
+<div class="subhead"><span class="subhead__n">1.1</span><h2>DP 嘅六要素：每條題都要寫齊</h2></div>
+
+<p>
+  2018 舊版講義用一個原型例子（由城市 A 走到城市 I 嘅最短路）講解 DP 嘅結構。
+  每個 DP 問題都要寫齊以下六樣，<strong>缺一樣都會扣分</strong>。
+</p>
+
+<div class="tbl-wrap"><table>
+  <caption>DP 六要素（對應講義“Prototype Example”）</caption>
+  <thead><tr>
+    <th>要素</th><th>英文</th><th>原型例子（最短路）</th><th>你答题时要写嘅嘢</th>
+  </tr></thead>
+  <tbody>
+    <tr><td><strong>階段</strong></td><td>Stage</td>
+      <td>年份 <span class="sym">t = 1, 2, 3, 4</span></td>
+      <td>點解分階段、每個階段做乜</td></tr>
+    <tr><td><strong>狀態</strong></td><td>State</td>
+      <td>位置 <span class="sym">y<sub>t</sub></span></td>
+      <td>定義狀態變數 <span class="sym">y<sub>j</sub></span> 同佢嘅意義</td></tr>
+    <tr><td><strong>決策</strong></td><td>Decision</td>
+      <td>行 U 定行 D</td>
+      <td>寫低決策變數 <span class="sym">x<sub>j</sub></span> 同佢嘅可行範圍</td></tr>
+    <tr><td><strong>轉移方程</strong></td><td>Transition Equation</td>
+      <td><span class="sym">y<sub>t+1</sub> = φ(y<sub>t</sub>, x<sub>t</sub>)</span></td>
+      <td>下一個狀態點樣由當前狀態同決策決定</td></tr>
+    <tr><td><strong>遞推關係</strong></td><td>Recursive Relation</td>
+      <td><span class="sym">f<sub>t</sub>(y<sub>t</sub>, x<sub>t</sub>) =
+      L(y<sub>t</sub>, y<sub>t+1</sub>) + f*<sub>t+1</sub>(y<sub>t+1</sub>)</span></td>
+      <td>寫低 <span class="sym">f<sub>j</sub></span> 嘅定義式同取 max／min 嘅式</td></tr>
+    <tr><td><strong>邊界條件</strong></td><td>Boundary Condition</td>
+      <td><span class="sym">f*<sub>5</sub>(I) = 0</span></td>
+      <td>最後一個階段嘅值（例如殘值、或者歸零）</td></tr>
+    <tr><td><strong>目標</strong></td><td>Goal</td>
+      <td>由 A 到 I 嘅最短距離 = <span class="sym">f*<sub>1</sub>(A)</span></td>
+      <td>最後要答嗰個數 <span class="sym">f*<sub>1</sub>(Y)</span></td></tr>
+  </tbody>
+</table></div>
+
+<div class="trap">
+  <p class="trap__lbl">易錯點：DP 答題最常見嘅三個扣分位</p>
+  <ul style="margin:0">
+    <li><strong>淨係寫遞推方程，冇寫邊界條件</strong> —— 遞推方程一定要配合
+      邊界條件先解得出，兩樣一齊寫。</li>
+    <li><strong>狀態定義唔清楚</strong> —— 狀態一定要“足夠”：
+      由同一個狀態出發，之後嘅最優選擇必須完全一樣。
+      唔夠就會砌錯表。</li>
+    <li><strong>決定 max 定 min 擺錯位</strong> —— 收益最大化用 max，
+      成本最小化用 min；搞錯方向整張表都錯。</li>
+  </ul>
+</div>
+
+<div class="subhead"><span class="subhead__n">1.2</span><h2>倒推法同正推法</h2></div>
+
+<p>
+  DP 嘅遞推關係可以寫成兩種方向。共通點係：都要先計<strong>最後一個階段</strong>，
+  因為最後一個階段嘅值係邊界條件直接俾嘅。
+</p>
+
+<div class="vs">
+  <div class="vs__col vs__col--a">
+    <p class="vs__h">Backward Recursion（倒推法）</p>
+    <div class="vs__c">
+      <p>由<strong>最後</strong>個階段向前推：先計 Stage n，再 Stage n−1 …，
+      直到 Stage 1。</p>
+      <p class="sym">f<sub>j</sub>(y<sub>j</sub>, x<sub>j</sub>) =
+      r<sub>j</sub>(x<sub>j</sub>) + f*<sub>j+1</sub>(y<sub>j+1</sub>)</p>
+      <p class="sym">f*<sub>j</sub>(y<sub>j</sub>) =
+      max<sub>x<sub>j</sub></sub> f<sub>j</sub>(y<sub>j</sub>, x<sub>j</sub>)</p>
+      <p>用喺：<strong>狀態係“剩低幾多嘢”</strong>嘅問題，
+      例如資源分配、設備更換。</p>
+    </div>
+  </div>
+  <div class="vs__col vs__col--b">
+    <p class="vs__h">Forward Recursion（正推法）</p>
+    <div class="vs__c">
+      <p>由<strong>第一</strong>個階段向後推：先計 Stage 1，再 Stage 2 …，
+      直到 Stage n。</p>
+      <p class="sym">f<sub>j</sub>(y<sub>j</sub>) =
+      max<sub>x<sub>j</sub></sub> { r<sub>j</sub>(x<sub>j</sub>) +
+      f*<sub>j−1</sub>(y<sub>j−1</sub>) }</p>
+      <p>用喺：<strong>狀態係“已經做咗幾多”</strong>嘅問題，
+      例如走最短路時計“由 A 行到而家呢格嘅最短距離”。</p>
+    </div>
+  </div>
+</div>
+
+<div class="note note--exam">
+  <p class="note__label">點解要寫齊方向</p>
+  <p style="margin:0">
+    倒推法同正推法計出嚟嘅<strong>答案一樣</strong>，但表嘅樣同中間變數唔同。
+    考試如果要求你<strong>砌表</strong>（DP 題通常都要求），就一定要寫清楚
+    你用邊個方向、每一格嘅數字點樣嚟。唔好淨係寫“答案係 160”。
+  </p>
+</div>
+
+
+<div class="subhead"><span class="subhead__n">1.3</span><h2>手算例子：貨物分配（確定型 DP）</h2></div>
+
+<p>
+  呢個係講義 Example 4.3。一間公司有 5 單位貨運容量，可以裝三種貨：
+</p>
+
+<div class="eq">
+  <span class="eq__lbl">例 4.3 · 原始模型</span>
+  <p class="sym">max&nbsp; 65x<sub>1</sub> + 30x<sub>2</sub> + 80x<sub>3</sub></p>
+  <p class="sym">s.t.&nbsp; 2x<sub>1</sub> + x<sub>2</sub> + 3x<sub>3</sub> ≤ 5</p>
+  <p class="sym">x<sub>j</sub> ≥ 0,&nbsp; x<sub>j</sub> integers,&nbsp; j = 1, 2, 3</p>
+</div>
+
+<p>
+  記 <span class="sym">v<sub>j</sub></span> = 第 <span class="sym">j</span> 種貨每單位嘅收益
+  （<span class="sym">v = (65, 30, 80)</span>），
+  <span class="sym">w<sub>j</sub></span> = 每單位佔用嘅容量
+  （<span class="sym">w = (2, 1, 3)</span>），
+  <span class="sym">Y = 5</span> = 總容量。
+</p>
+
+<div class="note note--key">
+  <p class="note__label">建模表：決策 → 狀態 → 轉移 → 收益</p>
+  <div class="tbl-wrap"><table>
+    <thead><tr>
+      <th>要素</th><th>呢條題嘅具體內容</th>
+    </tr></thead>
+    <tbody>
+      <tr><td><strong>階段</strong> Stage</td>
+        <td>第 <span class="sym">j</span> 種貨，<span class="sym">j = 1, 2, 3</span></td></tr>
+      <tr><td><strong>狀態</strong> State</td>
+        <td><span class="sym">y<sub>j</sub></span> = 派第 <span class="sym">j</span> 種貨之前，
+          仲有幾多容量未用（整數，0 ≤ <span class="sym">y<sub>j</sub></span> ≤ 5）</td></tr>
+      <tr><td><strong>決策</strong> Decision</td>
+        <td><span class="sym">x<sub>j</sub></span> = 派幾多單位第 <span class="sym">j</span> 種貨，
+          <span class="sym">0 ≤ x<sub>j</sub> ≤ ⌊y<sub>j</sub>/w<sub>j</sub>⌋</span></td></tr>
+      <tr><td><strong>轉移方程</strong> Transition</td>
+        <td><span class="sym">y<sub>j+1</sub> = y<sub>j</sub> − w<sub>j</sub>x<sub>j</sub></span></td></tr>
+      <tr><td><strong>收益函數</strong> Return</td>
+        <td><span class="sym">r<sub>j</sub>(x<sub>j</sub>) = v<sub>j</sub>x<sub>j</sub></span></td></tr>
+      <tr><td><strong>邊界條件</strong> Boundary</td>
+        <td><span class="sym">f*<sub>4</sub>(y<sub>4</sub>) = 0</span>；
+          <span class="sym">x*<sub>3</sub>(y<sub>3</sub>) = ⌊y<sub>3</sub>/w<sub>3</sub>⌋</span></td></tr>
+      <tr><td><strong>目標</strong> Goal</td>
+        <td><span class="sym">f*<sub>1</sub>(Y) = f*<sub>1</sub>(5)</span></td></tr>
+    </tbody>
+  </table></div>
+</div>
+
+<div class="eq">
+  <span class="eq__lbl">例 4.3 · 遞推關係</span>
+  <p class="sym">f<sub>j</sub>(y<sub>j</sub>, x<sub>j</sub>) =
+  v<sub>j</sub>x<sub>j</sub> + f*<sub>j+1</sub>(y<sub>j</sub> − w<sub>j</sub>x<sub>j</sub>)</p>
+  <p class="sym">f*<sub>j</sub>(y<sub>j</sub>) = max<sub>x<sub>j</sub></sub>
+  f<sub>j</sub>(y<sub>j</sub>, x<sub>j</sub>)&nbsp;&nbsp;（j = 1, 2, 3）</p>
+</div>
+
+<h3>Stage 3（最後一種貨）</h3>
+
+<p>
+  最後階段冇嘢好計：剩低幾多容量就全部裝第三種貨
+  （每單位 80，佔 3 單位容量）。
+</p>
+
+<div class="tbl-wrap"><table class="dpmk-tbl">
+  <caption>Stage 3：<span class="sym">f*<sub>3</sub>(y<sub>3</sub>)</span></caption>
+  <thead><tr><th class="num">y<sub>3</sub></th><th class="num">x*<sub>3</sub></th>
+    <th class="num">f*<sub>3</sub>(y<sub>3</sub>)</th></tr></thead>
+  <tbody>
+    <tr><td class="num">0</td><td class="num">0</td><td class="num">0</td></tr>
+    <tr><td class="num">1</td><td class="num">0</td><td class="num">0</td></tr>
+    <tr><td class="num">2</td><td class="num">0</td><td class="num">0</td></tr>
+    <tr><td class="num">3</td><td class="num">1</td><td class="num">80</td></tr>
+    <tr><td class="num">4</td><td class="num">1</td><td class="num">80</td></tr>
+    <tr><td class="num">5</td><td class="num">1</td><td class="num">80</td></tr>
+  </tbody>
+</table></div>
+
+<p class="dpmk-note">
+  點計：<span class="sym">y<sub>3</sub> = 3</span> 嗰行，
+  <span class="sym">x<sub>3</sub> = ⌊3/3⌋ = 1</span>，
+  所以 <span class="sym">f*<sub>3</sub>(3) = 80 × 1 = 80</span>。
+  <span class="sym">y<sub>3</sub> = 4</span> 同 <span class="sym">5</span> 都一樣：
+  最多只夠 1 單位，多出嚟嘅容量用唔到，所以都係 80。
+</p>
+
+<h3>Stage 2</h3>
+
+<p>
+  每一格 = <strong>今次收益 ＋ 下一階段嘅最優值</strong>。
+  例如 <span class="sym">y<sub>2</sub> = 5</span>、<span class="sym">x<sub>2</sub> = 1</span>：
+  今次賺 <span class="sym">30 × 1 = 30</span>，
+  剩低 <span class="sym">5 − 1 × 1 = 4</span> 單位容量，
+  交落 Stage 3 得 <span class="sym">f*<sub>3</sub>(4) = 80</span>，
+  所以 <span class="sym">f<sub>2</sub>(5, 1) = 30 + 80 = 110</span>。
+</p>
+
+<div class="tbl-wrap"><table class="dpmk-tbl dpmk-tbl--wide">
+  <caption>Stage 2：<span class="sym">f<sub>2</sub>(y<sub>2</sub>, x<sub>2</sub>)</span>
+    同 <span class="sym">f*<sub>2</sub>(y<sub>2</sub>)</span></caption>
+  <thead><tr>
+    <th class="num">y<sub>2</sub></th>
+    <th class="num">x<sub>2</sub> = 0</th>
+    <th class="num">x<sub>2</sub> = 1</th>
+    <th class="num">x<sub>2</sub> = 2</th>
+    <th class="num">x<sub>2</sub> = 3</th>
+    <th class="num">x<sub>2</sub> = 4</th>
+    <th class="num">x<sub>2</sub> = 5</th>
+    <th class="num">f*<sub>2</sub></th>
+    <th class="num">x*<sub>2</sub></th>
+  </tr></thead>
+  <tbody>
+    <tr><td class="num">1</td>
+      <td class="num">0</td><td class="num">30</td>
+      <td class="num">–</td><td class="num">–</td>
+      <td class="num">–</td><td class="num">–</td>
+      <td class="num is-key">30</td><td class="num">1</td></tr>
+    <tr><td class="num">3</td>
+      <td class="num">80</td><td class="num">30</td>
+      <td class="num">60</td><td class="num">90</td>
+      <td class="num">–</td><td class="num">–</td>
+      <td class="num is-key">90</td><td class="num">3</td></tr>
+    <tr><td class="num">5</td>
+      <td class="num">80</td><td class="num">110</td>
+      <td class="num">140</td><td class="num">90</td>
+      <td class="num">120</td><td class="num">150</td>
+      <td class="num is-key">150</td><td class="num">5</td></tr>
+  </tbody>
+</table></div>
+
+<p class="dpmk-note">
+  逐格寫低計數過程（<span class="sym">y<sub>2</sub> = 5</span> 嗰行做示範）：
+</p>
+
+<div class="tbl-wrap"><table class="dpmk-tbl dpmk-tbl--calc">
+  <thead><tr><th class="num">x<sub>2</sub></th><th>計數</th><th class="num">值</th></tr></thead>
+  <tbody>
+    <tr><td class="num">0</td>
+      <td><span class="sym">30 × 0 + f*<sub>3</sub>(5) = 0 + 80</span></td>
+      <td class="num">80</td></tr>
+    <tr><td class="num">1</td>
+      <td><span class="sym">30 × 1 + f*<sub>3</sub>(4) = 30 + 80</span></td>
+      <td class="num">110</td></tr>
+    <tr><td class="num">2</td>
+      <td><span class="sym">30 × 2 + f*<sub>3</sub>(3) = 60 + 80</span></td>
+      <td class="num">140</td></tr>
+    <tr><td class="num">3</td>
+      <td><span class="sym">30 × 3 + f*<sub>3</sub>(2) = 90 + 0</span></td>
+      <td class="num">90</td></tr>
+    <tr><td class="num">4</td>
+      <td><span class="sym">30 × 4 + f*<sub>3</sub>(1) = 120 + 0</span></td>
+      <td class="num">120</td></tr>
+    <tr><td class="num">5</td>
+      <td><span class="sym">30 × 5 + f*<sub>3</sub>(0) = 150 + 0</span></td>
+      <td class="num">150</td></tr>
+  </tbody>
+</table></div>
+
+<p class="dpmk-note">
+  <strong>最大值 150</strong>，喺 <span class="sym">x<sub>2</sub> = 5</span> 攞到，
+  所以 <span class="sym">x*<sub>2</sub>(5) = 5</span>。
+  注意 <span class="sym">y<sub>2</sub> = 3</span> 嗰行最大係 <span class="sym">90</span>
+  （<span class="sym">x<sub>2</sub> = 3</span>），比 <span class="sym">y<sub>2</sub> = 5</span> 嘅 150 細 ——
+  因為容量唔同，唔可以直接比。
+</p>
+
+<h3>Stage 1</h3>
+
+<p>
+  <span class="sym">y<sub>1</sub> = 5</span>（即係總容量 Y = 5）：
+</p>
+
+<div class="tbl-wrap"><table class="dpmk-tbl">
+  <caption>Stage 1：<span class="sym">f<sub>1</sub>(y<sub>1</sub>, x<sub>1</sub>)</span>
+    同 <span class="sym">f*<sub>1</sub>(y<sub>1</sub>)</span></caption>
+  <thead><tr>
+    <th class="num">y<sub>1</sub></th>
+    <th class="num">x<sub>1</sub> = 0</th>
+    <th class="num">x<sub>1</sub> = 1</th>
+    <th class="num">x<sub>1</sub> = 2</th>
+    <th class="num">f*<sub>1</sub></th>
+    <th class="num">x*<sub>1</sub></th>
+  </tr></thead>
+  <tbody>
+    <tr><td class="num">5</td>
+      <td class="num">150</td><td class="num">155</td><td class="num">160</td>
+      <td class="num is-key">160</td><td class="num">2</td></tr>
+  </tbody>
+</table></div>
+
+<div class="tbl-wrap"><table class="dpmk-tbl dpmk-tbl--calc">
+  <thead><tr><th class="num">x<sub>1</sub></th><th>計數</th><th class="num">值</th></tr></thead>
+  <tbody>
+    <tr><td class="num">0</td>
+      <td><span class="sym">65 × 0 + f*<sub>2</sub>(5) = 0 + 150</span></td>
+      <td class="num">150</td></tr>
+    <tr><td class="num">1</td>
+      <td><span class="sym">65 × 1 + f*<sub>2</sub>(3) = 65 + 90</span></td>
+      <td class="num">155</td></tr>
+    <tr><td class="num">2</td>
+      <td><span class="sym">65 × 2 + f*<sub>2</sub>(1) = 130 + 30</span></td>
+      <td class="num">160</td></tr>
+  </tbody>
+</table></div>
+
+<p class="dpmk-note">
+  最大值 <strong>160</strong>，喺 <span class="sym">x<sub>1</sub> = 2</span> 攞到。
+  順住回溯（backtrack）：Stage 1 用咗 <span class="sym">x<sub>1</sub> = 2</span>，
+  剩 <span class="sym">y<sub>2</sub> = 5 − 2 × 2 = 1</span>；
+  Stage 2 用咗 <span class="sym">x<sub>2</sub>(1) = 1</span>，
+  剩 <span class="sym">y<sub>3</sub> = 1 − 1 × 1 = 0</span>；
+  Stage 3 用咗 <span class="sym">x<sub>3</sub>(0) = 0</span>。
+</p>
+
+<div class="ans">
+  <p class="ans__lbl">答案</p>
+  <div class="ans__body">
+    <p><strong>最大收益 = f*<sub>1</sub>(Y) = f*<sub>1</sub>(5) = 160</strong></p>
+    <p>最優分配：<span class="sym">(x<sub>1</sub>, x<sub>2</sub>, x<sub>3</sub>) = (2, 1, 0)</span>
+      ，容量用 <span class="sym">2×2 + 1×1 + 3×0 = 5</span> 剛好用盡，
+      收益 <span class="sym">65×2 + 30×1 + 80×0 = 160</span>。</p>
+    <p class="dpmk-small">回溯路徑：
+      (j, y*<sub>j</sub>, x*<sub>j</sub>, y*<sub>j+1</sub>) =
+      (1, 5, 2, 1), (2, 1, 1, 0), (3, 0, 0, 0)</p>
+  </div>
+</div>
+
+<div class="trap">
+  <p class="trap__lbl">易錯點：Stage 1 點解淨係得三行</p>
+  <p style="margin:0">
+    因為 <span class="sym">w<sub>1</sub> = 2</span>，
+    所以 <span class="sym">x<sub>1</sub></span> 最多得 <span class="sym">⌊5/2⌋ = 2</span>，
+    <span class="sym">x<sub>1</sub> = 3</span> 已經超出容量。
+    <strong>每個階段嘅決策範圍唔同</strong>，唔可以淨係抄 Stage 2 嘅欄數。
+    同一樣，Stage 2 嘅 <span class="sym">y<sub>2</sub></span> 只需要計
+    <span class="sym">1, 3, 5</span> 呢幾行（因為
+    <span class="sym">y<sub>2</sub> = 5 − 2x<sub>1</sub></span> 只會係 5、3、1），
+    唔使砌晒 0 至 5。
+  </p>
+</div>
+
+
+<div class="subhead"><span class="subhead__n">1.4</span><h2>手算例子：牛奶分配（隨機型 DP）</h2></div>
+
+<p>
+  呢個係講義 Example 4.4。超市連鎖有 <span class="sym">n = 3</span> 間分店，
+  開初有 <span class="sym">y<sub>1</sub> = 6</span> 升牛奶要分。
+  每間分店嘅需求係隨機變數 <span class="sym">D<sub>j</sub></span>，
+  賣出每升收 <span class="sym">g = $2</span>，
+  賣唔晒嘅殘值 <span class="sym">s = $0.5</span> 每升。
+  目標係最大化<strong>總期望收益</strong>。
+</p>
+
+<div class="tbl-wrap"><table class="dpmk-tbl">
+  <caption>需求概率分佈 <span class="sym">p<sub>j</sub>(d<sub>j</sub>) = P(D<sub>j</sub> = d<sub>j</sub>)</span></caption>
+  <thead><tr><th>分店 j</th><th class="num">d = 1</th>
+    <th class="num">d = 2</th><th class="num">d = 3</th></tr></thead>
+  <tbody>
+    <tr><td>1</td><td class="num">0.6</td><td class="num">0</td><td class="num">0.4</td></tr>
+    <tr><td>2</td><td class="num">0.5</td><td class="num">0.1</td><td class="num">0.4</td></tr>
+    <tr><td>3</td><td class="num">0.4</td><td class="num">0.3</td><td class="num">0.3</td></tr>
+  </tbody>
+</table></div>
+
+<div class="note note--key">
+  <p class="note__label">隨機型 DP 嘅建模表</p>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th>要素</th><th>呢條題嘅具體內容</th></tr></thead>
+    <tbody>
+      <tr><td><strong>階段</strong></td><td>第 <span class="sym">j</span> 間分店，
+        <span class="sym">j = 1, 2, 3</span></td></tr>
+      <tr><td><strong>狀態</strong></td>
+        <td><span class="sym">y<sub>j</sub></span> = 派第 <span class="sym">j</span> 間分店之前，
+          仲有幾多牛奶</td></tr>
+      <tr><td><strong>決策</strong></td>
+        <td><span class="sym">x<sub>j</sub></span> = 派幾多升去第 <span class="sym">j</span> 間分店</td></tr>
+      <tr><td><strong>轉移方程</strong></td>
+        <td><span class="sym">y<sub>j+1</sub> = y<sub>j</sub> − x<sub>j</sub></span>
+          （呢題每升都係 1 單位，所以冇 <span class="sym">w<sub>j</sub></span>）</td></tr>
+      <tr><td><strong>收益函數</strong></td>
+        <td><span class="sym">r<sub>j</sub>(x<sub>j</sub>)</span> = 派
+          <span class="sym">x<sub>j</sub></span> 升去分店 <span class="sym">j</span> 嘅期望收益</td></tr>
+      <tr><td><strong>邊界條件</strong></td>
+        <td><span class="sym">f*<sub>4</sub>(y<sub>4</sub>) = 0</span>；
+          <span class="sym">x*<sub>3</sub>(y<sub>3</sub>) = y<sub>3</sub></span></td></tr>
+      <tr><td><strong>目標</strong></td><td><span class="sym">f*<sub>1</sub>(6)</span></td></tr>
+    </tbody>
+  </table></div>
+</div>
+
+<h3>第一步：計期望收益 <span class="sym">r<sub>j</sub>(x<sub>j</sub>)</span></h3>
+
+<p>
+  派 <span class="sym">x</span> 升去分店 <span class="sym">j</span>：
+  需求係 <span class="sym">d</span> 就賣到 <span class="sym">min(x, d)</span> 升，
+  多出嚟 <span class="sym">max(x − d, 0)</span> 升拎殘值。
+  所以
+</p>
+
+<div class="eq">
+  <p class="sym">r<sub>j</sub>(x) = Σ<sub>d</sub> p<sub>j</sub>(d) ·
+  [ g · min(x, d) + s · max(x − d, 0) ]</p>
+</div>
+
+<p class="dpmk-note">
+  手算示範：<span class="sym">r<sub>1</sub>(2)</span>：
+  <span class="sym">d = 1</span>（概率 0.6）→ 賣 1 升、殘 1 升，
+  收入 <span class="sym">2 × 1 + 0.5 × 1 = 2.5</span>；
+  <span class="sym">d = 3</span>（概率 0.4）→ 賣 2 升，冇殘，
+  收入 <span class="sym">2 × 2 = 4</span>。
+  所以 <span class="sym">r<sub>1</sub>(2) = 0.6 × 2.5 + 0.4 × 4 = 1.5 + 1.6 = 3.1</span>。
+</p>
+
+<div class="tbl-wrap"><table class="dpmk-tbl">
+  <caption>期望收益表 <span class="sym">r<sub>j</sub>(x<sub>j</sub>)</span></caption>
+  <thead><tr><th>j \ x<sub>j</sub></th><th class="num">0</th><th class="num">1</th>
+    <th class="num">2</th><th class="num">3</th></tr></thead>
+  <tbody>
+    <tr><td>1</td><td class="num">0.00</td><td class="num">2.00</td>
+      <td class="num">3.10</td><td class="num">4.20</td></tr>
+    <tr><td>2</td><td class="num">0.00</td><td class="num">2.00</td>
+      <td class="num">3.25</td><td class="num">4.35</td></tr>
+    <tr><td>3</td><td class="num">0.00</td><td class="num">2.00</td>
+      <td class="num">3.40</td><td class="num">4.35</td></tr>
+  </tbody>
+</table></div>
+
+<h3>Stage 3</h3>
+
+<p>
+  最後一間分店，剩低幾多就派幾多（<span class="sym">x*<sub>3</sub>(y<sub>3</sub>) = y<sub>3</sub></span>），
+  所以 <span class="sym">f*<sub>3</sub>(y<sub>3</sub>) = r<sub>3</sub>(y<sub>3</sub>)</span>。
+</p>
+
+<div class="tbl-wrap"><table class="dpmk-tbl">
+  <caption>Stage 3</caption>
+  <thead><tr><th class="num">y<sub>3</sub></th><th class="num">x*<sub>3</sub></th>
+    <th class="num">f*<sub>3</sub></th></tr></thead>
+  <tbody>
+    <tr><td class="num">0</td><td class="num">0</td><td class="num">0.00</td></tr>
+    <tr><td class="num">1</td><td class="num">1</td><td class="num">2.00</td></tr>
+    <tr><td class="num">2</td><td class="num">2</td><td class="num">3.40</td></tr>
+    <tr><td class="num">3</td><td class="num">3</td><td class="num">4.35</td></tr>
+  </tbody>
+</table></div>
+
+<h3>Stage 2</h3>
+
+<p>
+  <strong>關鍵分別</strong>：隨機型 DP 嘅收益函數 <span class="sym">r<sub>j</sub>(x<sub>j</sub>)</span>
+  <em>已經係期望值</em>（因為需求隨機），所以遞推式<strong>唔使再乘概率</strong>，
+  直接加就得。確定型同隨機型嘅遞推式唯一分別就係呢度。
+</p>
+
+<div class="tbl-wrap"><table class="dpmk-tbl dpmk-tbl--wide">
+  <caption>Stage 2：<span class="sym">f<sub>2</sub>(y<sub>2</sub>, x<sub>2</sub>)</span>
+    同 <span class="sym">f*<sub>2</sub>(y<sub>2</sub>)</span></caption>
+  <thead><tr>
+    <th class="num">y<sub>2</sub></th>
+    <th class="num">x<sub>2</sub> = 0</th>
+    <th class="num">x<sub>2</sub> = 1</th>
+    <th class="num">x<sub>2</sub> = 2</th>
+    <th class="num">x<sub>2</sub> = 3</th>
+    <th class="num">f*<sub>2</sub></th>
+    <th class="num">x*<sub>2</sub></th>
+  </tr></thead>
+  <tbody>
+    <tr><td class="num">0</td>
+      <td class="num">0.00</td><td class="num">–</td><td class="num">–</td><td class="num">–</td>
+      <td class="num is-key">0.00</td><td class="num">0</td></tr>
+    <tr><td class="num">1</td>
+      <td class="num">2.00</td><td class="num">2.00</td><td class="num">–</td><td class="num">–</td>
+      <td class="num is-key">2.00</td><td class="num">0 或 1</td></tr>
+    <tr><td class="num">2</td>
+      <td class="num">3.40</td><td class="num">4.00</td><td class="num">3.25</td><td class="num">–</td>
+      <td class="num is-key">4.00</td><td class="num">1</td></tr>
+    <tr><td class="num">3</td>
+      <td class="num">4.35</td><td class="num">5.40</td><td class="num">5.25</td><td class="num">4.35</td>
+      <td class="num is-key">5.40</td><td class="num">1</td></tr>
+    <tr><td class="num">4</td>
+      <td class="num">–</td><td class="num">6.35</td><td class="num">6.65</td><td class="num">6.35</td>
+      <td class="num is-key">6.65</td><td class="num">2</td></tr>
+    <tr><td class="num">5</td>
+      <td class="num">–</td><td class="num">–</td><td class="num">7.60</td><td class="num">7.75</td>
+      <td class="num is-key">7.75</td><td class="num">3</td></tr>
+    <tr><td class="num">6</td>
+      <td class="num">–</td><td class="num">–</td><td class="num">–</td><td class="num">8.70</td>
+      <td class="num is-key">8.70</td><td class="num">3</td></tr>
+  </tbody>
+</table></div>
+
+<p class="dpmk-note">
+  逐格計數過程（<span class="sym">y<sub>2</sub> = 3</span> 嗰行做示範）：
+  <span class="sym">x<sub>2</sub> = 0</span> →
+  <span class="sym">r<sub>2</sub>(0) + f*<sub>3</sub>(3) = 0 + 4.35 = 4.35</span>；
+  <span class="sym">x<sub>2</sub> = 1</span> →
+  <span class="sym">r<sub>2</sub>(1) + f*<sub>3</sub>(2) = 2.00 + 3.40 = 5.40</span>；
+  <span class="sym">x<sub>2</sub> = 2</span> →
+  <span class="sym">r<sub>2</sub>(2) + f*<sub>3</sub>(1) = 3.25 + 2.00 = 5.25</span>；
+  <span class="sym">x<sub>2</sub> = 3</span> →
+  <span class="sym">r<sub>2</sub>(3) + f*<sub>3</sub>(0) = 4.35 + 0 = 4.35</span>。
+  最大係 <strong>5.40</strong>，喺 <span class="sym">x<sub>2</sub> = 1</span> 攞到。
+</p>
+
+<h3>Stage 1</h3>
+
+<div class="tbl-wrap"><table class="dpmk-tbl">
+  <caption>Stage 1：<span class="sym">y<sub>1</sub> = 6</span></caption>
+  <thead><tr><th class="num">x<sub>1</sub></th><th>計數</th>
+    <th class="num">值</th></tr></thead>
+  <tbody>
+    <tr><td class="num">0</td>
+      <td><span class="sym">r<sub>1</sub>(0) + f*<sub>2</sub>(6) = 0.00 + 8.70</span></td>
+      <td class="num">8.70</td></tr>
+    <tr><td class="num">1</td>
+      <td><span class="sym">r<sub>1</sub>(1) + f*<sub>2</sub>(5) = 2.00 + 7.75</span></td>
+      <td class="num">9.75</td></tr>
+    <tr><td class="num">2</td>
+      <td><span class="sym">r<sub>1</sub>(2) + f*<sub>2</sub>(4) = 3.10 + 6.65</span></td>
+      <td class="num">9.75</td></tr>
+    <tr><td class="num">3</td>
+      <td><span class="sym">r<sub>1</sub>(3) + f*<sub>2</sub>(3) = 4.20 + 5.40</span></td>
+      <td class="num">9.60</td></tr>
+  </tbody>
+</table></div>
+
+<p class="dpmk-note">
+  最大值 <strong>9.75</strong>，<span class="sym">x<sub>1</sub> = 1</span> 同
+  <span class="sym">x<sub>1</sub> = 2</span> 都攞到（並列）。
+  講義表列 <span class="sym">x*<sub>1</sub> = 1 或 2</span>。
+  回溯用 <span class="sym">x<sub>1</sub> = 1</span> 嗰條：
+  <span class="sym">y<sub>2</sub> = 6 − 1 = 5</span>，
+  <span class="sym">x<sub>2</sub>(5) = 3</span>，
+  <span class="sym">y<sub>3</sub> = 5 − 3 = 2</span>，
+  <span class="sym">x<sub>3</sub>(2) = 2</span>，
+  <span class="sym">y<sub>4</sub> = 2 − 2 = 0</span>。
+</p>
+
+<div class="ans">
+  <p class="ans__lbl">答案</p>
+  <div class="ans__body">
+    <p><strong>最大總期望收益 = f*<sub>1</sub>(6) = 9.75</strong></p>
+    <p>最優分配之一：<span class="sym">(x<sub>1</sub>, x<sub>2</sub>, x<sub>3</sub>) = (1, 3, 2)</span>
+      （另一個並列解：<span class="sym">(2, 2, 2)</span>）。</p>
+    <p class="dpmk-small">回溯路徑：
+      (1, 6, 1, 5), (2, 5, 3, 2), (3, 2, 2, 0)</p>
+  </div>
+</div>
+
+<div class="trap">
+  <p class="trap__lbl">易錯點：確定型 vs 隨機型嘅遞推式</p>
+  <p style="margin:0">
+    確定型：<span class="sym">f<sub>j</sub> = r<sub>j</sub>(x<sub>j</sub>) + f*<sub>j+1</sub></span>，
+    <span class="sym">r<sub>j</sub></span> 係<strong>確定</strong>金額。<br>
+    隨機型：<span class="sym">f<sub>j</sub> = r<sub>j</sub>(x<sub>j</sub>) + f*<sub>j+1</sub></span>，
+    但 <span class="sym">r<sub>j</sub></span> 已經係<strong>期望</strong>收益
+    （機率已經喺計 <span class="sym">r<sub>j</sub></span> 時加埋）。<br>
+    如果你喺 Stage 2 再乘多次概率，就<strong>重複計算</strong>咗。
+    只有當 <span class="sym">r<sub>j</sub></span> 係逐個需求值嘅原始收入
+    （未取期望）嗰陣，先需要喺遞推式入面寫
+    <span class="sym">Σ<sub>d</sub> p<sub>j</sub>(d) · f*<sub>j+1</sub></span>。
+  </p>
+</div>
+
+</section>
+<section id="mk">
+
+<div class="rule">第二章 — 馬爾可夫鏈（Markov Chains）</div>
+
+<div class="masthead" style="border-bottom:none;padding-bottom:0;margin-bottom:1rem">
+  <p class="masthead__eyebrow">2018 舊版 第 5 章 · 馬爾可夫鏈（Markov Chains）<span class="masthead__eyebrow__en">Chapter 5 (2018) · Markov Chains</span></p>
+</div>
+
+<p>
+  <span class="term"><span class="term__en">Markov Chain</span><span class="term__zh">馬可夫鏈</span></span> 係一個<strong>離散時間隨機過程</strong>
+  <span class="sym">{X<sub>t</sub> : t = 0, 1, 2, …}</span>，
+  佢有 <span class="term"><span class="term__en">Markovian Property</span><span class="term__zh">馬可夫性質</span></span>：
+</p>
+
+<div class="eq">
+  <p class="sym">P(X<sub>t+1</sub> = j | X<sub>0</sub> = k<sub>0</sub>, …,
+  X<sub>t−1</sub> = k<sub>t−1</sub>, X<sub>t</sub> = i)
+  = P(X<sub>t+1</sub> = j | X<sub>t</sub> = i)</p>
+</div>
+
+<p class="dpmk-note">
+  簡單講：<strong>下一個狀態嘅機率分佈，只睇當前狀態，唔理之前發生過乜。</strong>
+  呢個“唔記得過去”嘅性質，就係馬爾可夫鏈嘅全部。
+</p>
+
+<div class="note note--key">
+  <p class="note__label">“無記憶性”嘅實際意思</p>
+  <p style="margin:0">
+    假設今日天氣乾（第 5 日），聽日落雨嘅概率係 0.2。
+    聽日落雨嘅概率<strong>唔會</strong>因為“今日之前連續落咗三日雨”而改變 ——
+    只要今日係乾，0.2 呢個數就唔變。呢個就係可以砌成一個矩陣嘅原因。
+  </p>
+</div>
+
+<div class="subhead"><span class="subhead__n">2.1</span><h2>狀態同轉移機率矩陣</h2></div>
+
+<p>
+  <span class="term"><span class="term__en">One-step Transition Probability</span><span class="term__zh">一步轉移機率</span></span> 記做 <span class="sym">p<sub>ij</sub></span>，
+  n 步嘅記做 <span class="sym">p<sup>(n)</sup><sub>ij</sub></span>。
+  2018 舊版講義假設三件事：狀態數有限、轉移機率<strong>齊次</strong>
+  （唔隨時間變）、初始概率已知。
+</p>
+
+<div class="note note--exam">
+  <p class="note__label">轉移機率矩陣：行同列點讀</p>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th>規則</th><th>內容</th></tr></thead>
+    <tbody>
+      <tr><td><strong>行 = 由邊個狀態出發</strong></td>
+        <td>第 <span class="sym">i</span> 行係“而家喺狀態 <span class="sym">i</span>”</td></tr>
+      <tr><td><strong>列 = 去邊個狀態</strong></td>
+        <td>第 <span class="sym">j</span> 列係“下一個去狀態 <span class="sym">j</span>”</td></tr>
+      <tr><td><strong>每一行加埋 = 1</strong></td>
+        <td><span class="sym">Σ<sub>j</sub> p<sub>ij</sub> = 1</span>，
+          因為由狀態 <span class="sym">i</span> 出發，總會去到其中一個狀態</td></tr>
+      <tr><td><strong>非負</strong></td>
+        <td><span class="sym">p<sub>ij</sub> ≥ 0</span>，機率唔可能係負</td></tr>
+    </tbody>
+  </table></div>
+</div>
+
+<h3>手算例子：天氣問題（Example 5.3）</h3>
+
+<p>
+  狀態 <span class="sym">0</span> = 乾日，<span class="sym">1</span> = 有雨。
+  已知 <span class="sym">P(X<sub>t+1</sub> = 0 | X<sub>t</sub> = 0) = 0.8</span>、
+  <span class="sym">P(X<sub>t+1</sub> = 0 | X<sub>t</sub> = 1) = 0.6</span>。
+  剩低嘅概率用“行加埋等於 1”補：
+  <span class="sym">p<sub>01</sub> = 1 − 0.8 = 0.2</span>、
+  <span class="sym">p<sub>11</sub> = 1 − 0.6 = 0.4</span>。
+</p>
+
+<div class="tbl-wrap"><table class="dpmk-tbl dpmk-tbl--matrix">
+  <caption>一步轉移機率矩陣 <span class="sym">P</span></caption>
+  <thead><tr><th>狀態</th><th class="num">0</th><th class="num">1</th></tr></thead>
+  <tbody>
+    <tr><td class="num">0</td><td class="num">0.8</td><td class="num">0.2</td></tr>
+    <tr><td class="num">1</td><td class="num">0.6</td><td class="num">0.4</td></tr>
+  </tbody>
+</table></div>
+
+<p class="dpmk-note">
+  讀法：<strong>由乾日出發，下一日仍然乾嘅概率係 0.8，落雨嘅概率係 0.2</strong>；
+  <strong>由雨天出發，下一日乾嘅概率係 0.6，落雨嘅概率係 0.4</strong>。
+  矩陣第 (0, 1) 格係 0.2 唔係 0.6 —— 因為 0.6 係“由雨天去乾日”，
+  唔好行錯行同列。
+</p>
+
+<div class="trap">
+  <p class="trap__lbl">易錯點：行同列好容易掉轉</p>
+  <p style="margin:0">
+    呢個係馬爾可夫鏈最常見嘅錯。<strong>寫緊 <span class="sym">p<sub>ij</sub></span>
+    嘅時候，記住第一個下標係“而家喺邊”（行），
+    第二個係“下一個去邊”（列）</strong>。
+    考試時砌完矩陣，記得寫一行“由狀態 <span class="sym">i</span> 出發⋯⋯”
+    自我檢查一次。
+  </p>
+</div>
+
+<div class="subhead"><span class="subhead__n">2.2</span><h2>一步轉移 vs n 步轉移</h2></div>
+
+<p>
+  <span class="term"><span class="term__en">Chapman-Kolmogorov Equations</span><span class="term__zh">查普曼－柯爾莫哥洛夫方程</span></span> 講明 n 步轉移可以拆成兩段：
+</p>
+
+<div class="eq">
+  <p class="sym">p<sup>(m+n)</sup><sub>ij</sub> =
+  Σ<sub>k</sub> p<sup>(m)</sup><sub>ik</sub> · p<sup>(n)</sup><sub>kj</sub></p>
+  <p class="sym">P<sup>(n)</sup> = P<sup>n</sup></p>
+</div>
+
+<p class="dpmk-note">
+  直覺：行 n 步可以喺中間任何一個狀態 <span class="sym">k</span> 停低，
+  所以要將所有可能嘅中途狀態加埋 —— 呢個正正就係矩陣乘積嘅定義。
+  所以 <span class="sym">P<sup>(n)</sup></span> <strong>唔使逐格砌</strong>，
+  直接計 <span class="sym">P<sup>n</sup></span> 就得。
+</p>
+
+<h3>手算：天氣問題兩步轉移（Example 5.7）</h3>
+
+<div class="eq">
+  <p class="sym">P<sup>(2)</sup> = P · P =
+  [0.8 0.2; 0.6 0.4] · [0.8 0.2; 0.6 0.4]</p>
+  <p class="sym">= [0.76 0.24; 0.72 0.28]</p>
+</div>
+
+<p class="dpmk-note">
+  逐格核對：<span class="sym">(0,0)</span> 格 =
+  <span class="sym">0.8 × 0.8 + 0.2 × 0.6 = 0.64 + 0.12 = 0.76</span>；
+  <span class="sym">(0,1)</span> 格 =
+  <span class="sym">0.8 × 0.2 + 0.2 × 0.4 = 0.16 + 0.08 = 0.24</span>。
+  解讀：<strong>如果今日乾，兩日後乾嘅概率係 0.76</strong>，
+  兩日後落雨嘅概率係 0.24。
+</p>
+
+<div class="note note--key">
+  <p class="note__label">n 步轉移矩陣嘅極限意義</p>
+  <p style="margin:0">
+    繼續計落去，<span class="sym">P<sup>(3)</sup></span> 每行係
+    <span class="sym">0.752 / 0.248</span> 同 <span class="sym">0.744 / 0.256</span>；
+    <span class="sym">P<sup>(5)</sup></span> 兩行已經一樣
+    （<span class="sym">0.750 / 0.250</span>）。
+    意思係：<strong>五日之後，今日天氣已經唔影響明日天氣</strong> ——
+    長期落去天氣分佈會“洗走”出發點嘅影響。
+  </p>
+</div>
+
+<div class="subhead"><span class="subhead__n">2.3</span><h2>狀態嘅分類</h2></div>
+
+<p>2018 舊版講義第 5.4 節將狀態分類，呢啲概念直接決定穩態分佈存在唔存在。</p>
+
+<div class="tbl-wrap"><table>
+  <caption>馬爾可夫鏈狀態分類</caption>
+  <thead><tr><th>概念</th><th>定義</th><th>符號</th></tr></thead>
+  <tbody>
+    <tr><td><strong>可達</strong> Accessible</td>
+      <td>由 <span class="sym">i</span> 有機會（某個 n 步轉移機率大過零）去到
+        <span class="sym">j</span></td>
+      <td><span class="sym">i → j</span></td></tr>
+    <tr><td><strong>相通</strong> Communicating</td>
+      <td><span class="sym">i</span> 同 <span class="sym">j</span> 互相可達</td>
+      <td><span class="sym">i ↔ j</span></td></tr>
+    <tr><td><strong>類</strong> Class</td>
+      <td>互相相通嘅狀態組成一個類</td>
+      <td>—</td></tr>
+    <tr><td><strong>不可約</strong> Irreducible</td>
+      <td>只有一個類，即所有狀態互相相通</td>
+      <td>—</td></tr>
+    <tr><td><strong>暫留</strong> Transient</td>
+      <td>離開之後就永遠唔會再返嚟</td>
+      <td>—</td></tr>
+    <tr><td><strong>常返</strong> Recurrent</td>
+      <td>離開之後會返嚟，而且期望返回時間有限</td>
+      <td>—</td></tr>
+    <tr><td><strong>吸收</strong> Absorbing</td>
+      <td><span class="sym">p<sub>ii</sub> = 1</span>，一入去就唔會再離開</td>
+      <td>—</td></tr>
+    <tr><td><strong>週期</strong> Periodic</td>
+      <td>只可以喺某啲間隔先返到嚟（例如只可以隔一步或兩步）</td>
+      <td>—</td></tr>
+  </tbody>
+</table></div>
+
+<div class="note note--exam">
+  <p class="note__label">同穩態分佈嘅關係</p>
+  <ul style="margin-bottom:0">
+    <li><strong>不可約 + 有限</strong> ⟹ 一定有唯一嘅穩態分佈
+      （但如果週期性，<span class="sym">lim P<sup>(n)</sup></span> 可能唔存在）。</li>
+    <li>如果鏈係<strong>可約</strong>，起點會影響長期分佈，
+      所以穩態分佈唔唯一，甚至唔存在。</li>
+    <li>如果鏈係<strong>不可約而且非週期</strong>（ergodic），
+      長期極限就係穩態分佈 —— 呢個係最常見嘅情況。</li>
+  </ul>
+</div>
+
+
+<div class="subhead"><span class="subhead__n">2.4</span><h2>穩態分佈（Steady-state Distribution）</h2></div>
+
+<p>
+  <span class="term"><span class="term__en">Steady-state Distribution</span><span class="term__zh">穩態分佈</span></span> 係長期落去每個狀態嘅概率。
+  佢由<strong>穩態方程</strong>解出：
+</p>
+
+<div class="eq">
+  <span class="eq__lbl">穩態方程</span>
+  <p class="sym">π = πP&nbsp;&nbsp;（向量式）</p>
+  <p class="sym">π<sub>i</sub> = Σ<sub>j</sub> π<sub>j</sub> p<sub>ji</sub>,
+  &nbsp; i = 0, 1, …, M&nbsp;&nbsp;（逐個狀態寫）</p>
+  <p class="sym">Σ<sub>i</sub> π<sub>i</sub> = 1&nbsp;&nbsp;（歸一化）</p>
+</div>
+
+<div class="trap">
+  <p class="trap__lbl">易錯點：M + 2 條方程，M + 1 個未知數</p>
+  <p style="margin:0">
+    有 <span class="sym">M + 1</span> 個狀態，就有 <span class="sym">M + 1</span> 條
+    穩態方程，再加多一條 <span class="sym">Σπ = 1</span>，
+    總共 <span class="sym">M + 2</span> 條，但未知數得 <span class="sym">M + 1</span> 個。
+    <strong>所以有條係多餘嘅</strong> —— 通常會由“
+    <span class="sym">π = πP</span> 逐個狀態寫出嗰啲”抽走一條，
+    改用 <span class="sym">Σπ = 1</span> 補。寫嘅時候記得講明
+    <strong>你刪走咗邊條</strong>，否則會被指漏寫。
+  </p>
+</div>
+
+<h3>手算：天氣問題（Example 5.18）</h3>
+
+<p>逐個狀態寫穩態方程：</p>
+
+<div class="eq">
+  <p class="sym">π<sub>0</sub> = π<sub>0</sub>p<sub>00</sub> + π<sub>1</sub>p<sub>10</sub>
+  = 0.8π<sub>0</sub> + 0.6π<sub>1</sub>
+  ⟹ 0.2π<sub>0</sub> = 0.6π<sub>1</sub></p>
+  <p class="sym">π<sub>1</sub> = π<sub>0</sub>p<sub>01</sub> + π<sub>1</sub>p<sub>11</sub>
+  = 0.2π<sub>0</sub> + 0.4π<sub>1</sub>
+  ⟹ 0.6π<sub>1</sub> = 0.2π<sub>0</sub></p>
+  <p class="sym">π<sub>0</sub> + π<sub>1</sub> = 1</p>
+</div>
+
+<p class="dpmk-note">
+  頭兩條其實<strong>係同一條</strong>（只不過寫法相反），
+  所以刪走第二條，用第一條加歸一化：
+  <span class="sym">0.2π<sub>0</sub> = 0.6π<sub>1</sub> ⟹
+  π<sub>1</sub> = π<sub>0</sub>/3</span>。
+  代入 <span class="sym">π<sub>0</sub> + π<sub>0</sub>/3 = 1 ⟹
+  (4/3)π<sub>0</sub> = 1 ⟹ π<sub>0</sub> = 0.75</span>，
+  <span class="sym">π<sub>1</sub> = 0.25</span>。
+</p>
+
+<div class="ans">
+  <p class="ans__lbl">答案</p>
+  <div class="ans__body">
+    <p><strong>π = (0.75, 0.25)<sup>T</sup></strong></p>
+    <p>即係長期落去，<strong>每四日就有一日落雨</strong>。</p>
+    <p class="dpmk-small">驗算：πP = (0.75×0.8 + 0.25×0.6,
+      0.75×0.2 + 0.25×0.4) = (0.6 + 0.15, 0.15 + 0.10) = (0.75, 0.25)，吻合。</p>
+  </div>
+</div>
+
+<div class="note note--key">
+  <p class="note__label">交叉驗證：同 Pⁿ 對數</p>
+  <p style="margin:0">
+    講義 Example 5.16 計出 <span class="sym">P<sup>(5)</sup></span> 兩行都係
+    <span class="sym">(0.750, 0.250)</span>。<strong>穩態分佈就係 Pⁿ 嘅極限</strong> ——
+    如果你計出嘅 π 同 P<sup>(n)</sup> 對唔上，就一定係其中一邊錯咗。
+    呢個係最好嘅自我檢查方法。
+  </p>
+</div>
+
+<div class="subhead"><span class="subhead__n">2.5</span><h2>首次到達時間同返回時間</h2></div>
+
+<p>
+  <span class="term"><span class="term__en">First Passage Time</span><span class="term__zh">首次到達時間</span></span>：由狀態 <span class="sym">i</span> 出發，
+  <strong>第一次</strong>到達狀態 <span class="sym">j</span> 所做嘅轉移次數。
+  當 <span class="sym">i = j</span> 嗰陣就叫<strong>返回時間</strong>（recurrence time）。
+</p>
+
+<div class="note note--key">
+  <p class="note__label">期望返回時間（定理 5.4）</p>
+  <p style="margin:0">
+    對不可約而且非週期嘅有限鏈：
+    <span class="sym">μ<sub>ii</sub> = 1 / π<sub>i</sub></span>。
+    換句話講：<strong>長期落去，每 <span class="sym">1/π<sub>i</sub></span> 次轉移
+    就會返到狀態 <span class="sym">i</span> 一次</strong>。
+  </p>
+</div>
+
+<h3>手算：天氣問題</h3>
+
+<div class="tbl-wrap"><table class="dpmk-tbl">
+  <caption>期望返回時間與期望首次到達時間</caption>
+  <thead><tr><th>量</th><th>算式</th><th class="num">值</th></tr></thead>
+  <tbody>
+    <tr><td><span class="sym">μ<sub>11</sub></span>（由 1 返 1）</td>
+      <td><span class="sym">1 / π<sub>1</sub> = 1 / 0.25</span></td>
+      <td class="num is-key">4</td></tr>
+    <tr><td><span class="sym">μ<sub>00</sub></span>（由 0 返 0）</td>
+      <td><span class="sym">1 / π<sub>0</sub> = 1 / 0.75</span></td>
+      <td class="num is-key">4/3</td></tr>
+    <tr><td><span class="sym">μ<sub>01</sub></span>（由 0 到 1 首次）</td>
+      <td><span class="sym">μ<sub>01</sub> = 1 + 0.8μ<sub>01</sub></span></td>
+      <td class="num is-key">5</td></tr>
+    <tr><td><span class="sym">μ<sub>10</sub></span>（由 1 到 0 首次）</td>
+      <td><span class="sym">μ<sub>10</sub> = 1 + 0.4μ<sub>10</sub></span></td>
+      <td class="num is-key">5/3</td></tr>
+  </tbody>
+</table></div>
+
+<p class="dpmk-note">
+  首次到達時間用<strong>期望首次到達方程</strong>（定理 5.6）：
+  <span class="sym">μ<sub>ij</sub> = 1 + Σ<sub>k≠j</sub> p<sub>ik</sub> μ<sub>kj</sub></span>。
+  <br>
+  <span class="sym">μ<sub>01</sub></span>：由乾日（0）出發，
+  有 <strong>0.8</strong> 概率又係乾日（要重新計），
+  有 <strong>0.2</strong> 概率落雨（到達咗，唔再計）。
+  所以 <span class="sym">μ<sub>01</sub> = 1 + 0.8μ<sub>01</sub></span>，
+  <span class="sym">0.2μ<sub>01</sub> = 1 ⟹ μ<sub>01</sub> = 5</span>。
+  <br>
+  <span class="sym">μ<sub>10</sub></span>：由雨天（1）出發，
+  有 <strong>0.6</strong> 概率乾（到達咗），
+  有 <strong>0.4</strong> 概率又落雨（重新計）。
+  所以 <span class="sym">μ<sub>10</sub> = 1 + 0.4μ<sub>10</sub></span>，
+  <span class="sym">0.6μ<sub>10</sub> = 1 ⟹ μ<sub>10</sub> = 5/3</span>。
+</p>
+
+<div class="trap">
+  <p class="trap__lbl">易錯點：首次到達 vs 返回，唔好撈亂</p>
+  <ul style="margin:0">
+    <li><strong>首次到達 <span class="sym">i → j</span>（<span class="sym">i ≠ j</span>）</strong>：
+      方程入面 <span class="sym">k = j</span> 嗰項<strong>唔出現</strong>，
+      因為到咗 <span class="sym">j</span> 就停。</li>
+    <li><strong>返回 <span class="sym">i → i</span></strong>：
+      就要小心定義（例如 <span class="sym">μ<sub>11</sub></span> 係
+      <strong>再返到狀態 1</strong>，唔係“由 1 離開再返”；
+      離開咗又返嚟嘅機率係 <span class="sym">p<sub>11</sub></span> 嗰條路徑）。</li>
+    <li>用 <span class="sym">μ<sub>ii</sub> = 1/π<sub>i</sub></span> 之前，
+      要確認條鏈係<strong>不可約而且非週期</strong>。</li>
+  </ul>
+</div>
+
+<div class="subhead"><span class="subhead__n">2.6</span><h2>吸收鏈（Absorbing Chain）</h2></div>
+
+<p>
+  如果一條鏈有啲狀態係<strong>吸收</strong>狀態
+  （<span class="sym">p<sub>ii</sub> = 1</span>，入咗去就唔會再離開），
+  其它狀態係暫留狀態，整條鏈就叫吸收鏈。
+  典型例子：賭博到有人破產、零件用到壞、信用評級跌到最差級。
+</p>
+
+<p>
+  講義的做法：<strong>重新排列狀態順序</strong>，令暫留狀態排前、吸收狀態排後，
+  然後將矩陣分塊：
+</p>
+
+<div class="eq">
+  <p class="sym">P = [ N&nbsp; A ; 0&nbsp; I ]</p>
+  <p class="sym">N = 暫留狀態之間嘅轉移機率（|N| × |N|）</p>
+  <p class="sym">A = 暫留狀態轉去吸收狀態嘅機率（|N| × 吸收狀態數）</p>
+</div>
+
+<div class="note note--key">
+  <p class="note__label">定理 5.8：吸收鏈三條公式</p>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th>想求</th><th>公式</th></tr></thead>
+    <tbody>
+      <tr><td>由 <span class="sym">i</span> 出發、吸收前喺狀態 <span class="sym">j</span>
+        度嘅期望時間</td>
+        <td><span class="sym">(I − N)<sup>−1</sup></span> 嘅第 <span class="sym">(i, j)</span> 格</td></tr>
+      <tr><td>期望吸收時間</td>
+        <td><span class="sym">(I − N)<sup>−1</sup>1</span>
+          （<span class="sym">1</span> 係全 1 嘅列向量）</td></tr>
+      <tr><td>吸收概率</td>
+        <td><span class="sym">(I − N)<sup>−1</sup>A</span></td></tr>
+    </tbody>
+  </table></div>
+</div>
+
+<h3>手算例子：信用評級問題（Example 5.29）</h3>
+
+<p>
+  狀態 <span class="sym">0</span> 同 <span class="sym">3</span> 係吸收狀態
+  （<span class="sym">p<sub>00</sub> = p<sub>33</sub> = 1</span>），
+  <span class="sym">1</span> 同 <span class="sym">2</span> 係暫留狀態。
+</p>
+
+<div class="tbl-wrap"><table class="dpmk-tbl dpmk-tbl--matrix">
+  <caption>重新排列之後嘅轉移矩陣 <span class="sym">P*</span></caption>
+  <thead><tr><th>狀態</th><th class="num">1</th><th class="num">2</th>
+    <th class="num">0</th><th class="num">3</th></tr></thead>
+  <tbody>
+    <tr><td class="num">1</td><td class="num">0.2</td><td class="num">0.1</td>
+      <td class="num">0.7</td><td class="num">0</td></tr>
+    <tr><td class="num">2</td><td class="num">0.1</td><td class="num">0.2</td>
+      <td class="num">0.5</td><td class="num">0.2</td></tr>
+    <tr><td class="num">0</td><td class="num">0</td><td class="num">0</td>
+      <td class="num">1</td><td class="num">0</td></tr>
+    <tr><td class="num">3</td><td class="num">0</td><td class="num">0</td>
+      <td class="num">0</td><td class="num">1</td></tr>
+  </tbody>
+</table></div>
+
+<div class="eq">
+  <p class="sym">N = [0.2 0.1 ; 0.1 0.2]&nbsp;&nbsp;&nbsp;
+  A = [0.7 0 ; 0.5 0.2]</p>
+  <p class="sym">I − N = [0.8 −0.1 ; −0.1 0.8]</p>
+  <p class="sym">(I − N)<sup>−1</sup> = [80/63 10/63 ; 10/63 80/63]</p>
+</div>
+
+<p class="dpmk-note">
+  自己計一次：<span class="sym">(I − N)<sup>−1</sup></span> 嘅
+  <span class="sym">(1,1)</span> 格 =
+  <span class="sym">0.8 / (0.8 × 0.8 − 0.01) = 0.8 / 0.63 = 80/63</span>；
+  <span class="sym">(1,2)</span> 格 =
+  <span class="sym">0.1 / 0.63 = 10/63</span>（對角線外嘅位置，
+  分母同樣係 0.63，但分子冇負號）。
+</p>
+
+<h3>期望吸收時間</h3>
+
+<div class="eq">
+  <p class="sym">(I − N)<sup>−1</sup>1 =
+  [80/63 + 10/63 ; 10/63 + 80/63] =
+  [90/63 ; 90/63] = [10/7 ; 10/7]</p>
+</div>
+
+<div class="ans">
+  <p class="ans__lbl">答案</p>
+  <div class="ans__body">
+    <p><strong>由狀態 1 或狀態 2 出發，期望都係 10/7 個單位時間被吸收</strong>
+      （約 1.43）。</p>
+    <p>順帶一提：<span class="sym">(I − N)<sup>−1</sup></span> 嘅對角線
+      90/63 ≈ 1.43 就係吸收之前喺狀態 1 嘅期望時間。</p>
+  </div>
+</div>
+
+<h3>吸收概率</h3>
+
+<div class="eq">
+  <p class="sym">(I − N)<sup>−1</sup>A =
+  [80/63 10/63 ; 10/63 80/63] · [0.7 0 ; 0.5 0.2]</p>
+  <p class="sym">= [ (80×0.7 + 10×0.5)/63&nbsp;&nbsp; (80×0 + 10×0.2)/63 ;
+  (10×0.7 + 80×0.5)/63&nbsp;&nbsp; (10×0 + 80×0.2)/63 ]</p>
+  <p class="sym">= [ 61/63&nbsp;&nbsp;2/63 ; 47/63&nbsp;&nbsp;16/63 ]</p>
+</div>
+
+<div class="tbl-wrap"><table class="dpmk-tbl">
+  <caption>吸收概率（行 = 出發狀態，列 = 吸收到邊個狀態）</caption>
+  <thead><tr><th>狀態</th><th class="num">吸收入 0</th>
+    <th class="num">吸收入 3</th></tr></thead>
+  <tbody>
+    <tr><td class="num">1</td><td class="num is-key">61/63 ≈ 0.968</td>
+      <td class="num">2/63 ≈ 0.032</td></tr>
+    <tr><td class="num">2</td><td class="num is-key">47/63 ≈ 0.746</td>
+      <td class="num">16/63 ≈ 0.254</td></tr>
+  </tbody>
+</table></div>
+
+<p class="dpmk-note">
+  解讀：由狀態 1 出發，有 <strong>96.8%</strong> 概率跌到最差評級 0，
+  只有 3.2% 概率升到評級 3；由狀態 2 出發，跌級概率 74.6%，
+  升級概率 25.4%。
+</p>
+
+<div class="trap">
+  <p class="trap__lbl">易錯點：吸收鏈三件事</p>
+  <ul style="margin:0">
+    <li><strong>一定要重新排列狀態順序</strong>，將吸收狀態排埋一齊（最後），
+      否則 <span class="sym">P</span> 唔會變成
+      <span class="sym">[N A; 0 I]</span> 嘅分塊形式。</li>
+    <li><strong><span class="sym">N</span> 只包含暫留狀態</strong> ——
+      吸收狀態嗰啲數字唔入 <span class="sym">N</span>，但入 <span class="sym">A</span>。</li>
+    <li><strong>期望吸收時間用 <span class="sym">(I − N)<sup>−1</sup>1</span>，
+      唔係 <span class="sym">(I − N)<sup>−1</sup></span> 某一行</strong>；
+      前者係所有吸收狀態加埋嘅總時間。</li>
+  </ul>
+</div>
+
+</section>
+<section id="mdp">
+
+<div class="rule">第三章 — 馬爾可夫決策過程（Markov Decision Processes）</div>
+
+<div class="masthead" style="border-bottom:none;padding-bottom:0;margin-bottom:1rem">
+  <p class="masthead__eyebrow">2018 舊版 第 5 章 §5.8 · 馬爾可夫決策過程（MDP）<span class="masthead__eyebrow__en">Section 5.8 (2018) · Markov Decision Processes</span></p>
+</div>
+
+<p>
+  前兩章講嘅係<strong>狀態自己行</strong>：你只可以觀察同計算。
+  <span class="term"><span class="term__en">Markov Decision Process (MDP)</span><span class="term__zh">馬可夫決策過程</span></span> 加多一樣嘢 ——
+  <strong>你可以落決定</strong>。喺每個狀態，你揀一個行動；
+  呢個行動會影響轉移機率，亦會影響即時同將來嘅收益。
+</p>
+
+<div class="note note--key">
+  <p class="note__label">DP 同 MDP 嘅分別（一句話）</p>
+  <p style="margin:0">
+    確定型 DP：<strong>決策定咗，下個狀態就唯一</strong>。<br>
+    隨機型 DP：<strong>下個狀態係隨機，但分佈唔受你控制</strong>。<br>
+    MDP：<strong>你揀邊個行動，就決定用邊個轉移機率同邊個收益表</strong>。<br>
+    所以 MDP 嘅遞推式裏面多咗一個 <span class="sym">max<sub>k</sub></span> ——
+    行動 <span class="sym">k</span> 係<strong>你</strong>嘅選擇變量。
+  </p>
+</div>
+
+<div class="subhead"><span class="subhead__n">3.1</span><h2>MDP 嘅要素同貝爾曼方程</h2></div>
+
+<div class="tbl-wrap"><table>
+  <caption>MDP 嘅建模要素（2018 舊版 §5.8.1）</caption>
+  <thead><tr><th>要素</th><th>符號</th><th>意思</th></tr></thead>
+  <tbody>
+    <tr><td><strong>階段</strong></td><td><span class="sym">t = 1, …, n</span></td>
+      <td>年／期</td></tr>
+    <tr><td><strong>狀態</strong></td><td><span class="sym">i</span></td>
+      <td>第 <span class="sym">t</span> 階段嘅系統狀況</td></tr>
+    <tr><td><strong>決策</strong></td><td><span class="sym">k</span></td>
+      <td>行動方案（例如用唔用肥料）</td></tr>
+    <tr><td><strong>轉移概率</strong></td>
+      <td><span class="sym">p<sup>k</sup><sub>ij</sub> =
+      P(X<sub>t+1</sub> = j | X<sub>t</sub> = i, 行動 = k)</span></td>
+      <td>揀咗行動 <span class="sym">k</span> 之後嘅轉移機率</td></tr>
+    <tr><td><strong>收益</strong></td>
+      <td><span class="sym">r<sup>k</sup><sub>ij</sub></span></td>
+      <td>由狀態 <span class="sym">i</span> 變到 <span class="sym">j</span>
+        嗰陣嘅收益</td></tr>
+    <tr><td><strong>一步期望收益</strong></td>
+      <td><span class="sym">v<sup>k</sup><sub>i</sub> = Σ<sub>j</sub>
+      p<sup>k</sup><sub>ij</sub> r<sup>k</sup><sub>ij</sub></span></td>
+      <td>喺狀態 <span class="sym">i</span> 揀行動 <span class="sym">k</span>
+        嘅即時期望收益</td></tr>
+  </tbody>
+</table></div>
+
+<div class="eq">
+  <span class="eq__lbl">MDP 貝爾曼方程（§5.8.1）</span>
+  <p class="sym">f<sub>t</sub>(i, k) = Σ<sub>j</sub> p<sup>k</sup><sub>ij</sub>
+  [ r<sup>k</sup><sub>ij</sub> + f*<sub>t+1</sub>(j) ]
+  = v<sup>k</sup><sub>i</sub> + Σ<sub>j</sub> p<sup>k</sup><sub>ij</sub> f*<sub>t+1</sub>(j)</p>
+  <p class="sym">f*<sub>t</sub>(i) = max<sub>k</sub> f<sub>t</sub>(i, k),
+  &nbsp;&nbsp; f*<sub>n+1</sub>(i) = 0</p>
+</div>
+
+<div class="trap">
+  <p class="trap__lbl">易錯點：MDP 嘅期望收益點計</p>
+  <p style="margin:0">
+    <span class="sym">v<sup>k</sup><sub>i</sub> = Σ<sub>j</sub> p<sup>k</sup><sub>ij</sub>
+    r<sup>k</sup><sub>ij</sub></span> —— 呢個係<strong>逐格相乘再相加</strong>
+    （同一個 <span class="sym">i</span> 行嘅 <span class="sym">p</span> 同
+    <span class="sym">r</span> 相乘）。<br>
+    <strong>唔係</strong> <span class="sym">P<sup>k</sup> × R<sup>k</sup></span> 嘅矩陣乘積 ——
+    咁樣會將唔同列嘅數乘埋，答案完全唔同。呢個係 MDP 計數最易錯嘅一步。
+  </p>
+</div>
+
+<div class="subhead"><span class="subhead__n">3.2</span><h2>手算例子：園丁問題（Example 5.31）</h2></div>
+
+<p>
+  園丁每年做一次土壤檢測，結果分三級：
+  <span class="sym">0</span> = 好、<span class="sym">1</span> = 一般、
+  <span class="sym">2</span> = 差。佢可以唔加肥料（行動 1）或者加肥料（行動 2）。
+  計劃期 <span class="sym">n = 3</span> 年。
+</p>
+
+<div class="tbl-wrap"><table class="dpmk-tbl dpmk-tbl--matrix">
+  <caption>轉移概率矩陣</caption>
+  <thead><tr><th></th><th colspan="3" class="c">行動 1：唔加肥料</th>
+    <th colspan="3" class="c">行動 2：加肥料</th></tr>
+  <tr><th>狀態</th>
+    <th class="num">0</th><th class="num">1</th><th class="num">2</th>
+    <th class="num">0</th><th class="num">1</th><th class="num">2</th></tr></thead>
+  <tbody>
+    <tr><td class="num">0</td><td class="num">0.2</td><td class="num">0.5</td><td class="num">0.3</td>
+      <td class="num">0.30</td><td class="num">0.60</td><td class="num">0.10</td></tr>
+    <tr><td class="num">1</td><td class="num">0</td><td class="num">0.5</td><td class="num">0.5</td>
+      <td class="num">0.10</td><td class="num">0.60</td><td class="num">0.30</td></tr>
+    <tr><td class="num">2</td><td class="num">0</td><td class="num">0</td><td class="num">1</td>
+      <td class="num">0.05</td><td class="num">0.40</td><td class="num">0.55</td></tr>
+  </tbody>
+</table></div>
+
+<div class="tbl-wrap"><table class="dpmk-tbl dpmk-tbl--matrix">
+  <caption>收益矩陣</caption>
+  <thead><tr><th></th><th colspan="3" class="c">行動 1：唔加肥料</th>
+    <th colspan="3" class="c">行動 2：加肥料</th></tr>
+  <tr><th>狀態</th>
+    <th class="num">0</th><th class="num">1</th><th class="num">2</th>
+    <th class="num">0</th><th class="num">1</th><th class="num">2</th></tr></thead>
+  <tbody>
+    <tr><td class="num">0</td><td class="num">7</td><td class="num">6</td><td class="num">3</td>
+      <td class="num">6</td><td class="num">5</td><td class="num">−1</td></tr>
+    <tr><td class="num">1</td><td class="num">0</td><td class="num">5</td><td class="num">1</td>
+      <td class="num">7</td><td class="num">4</td><td class="num">0</td></tr>
+    <tr><td class="num">2</td><td class="num">0</td><td class="num">0</td><td class="num">−1</td>
+      <td class="num">6</td><td class="num">3</td><td class="num">−2</td></tr>
+  </tbody>
+</table></div>
+
+<h3>第一步：一步期望收益 <span class="sym">v<sup>k</sup><sub>i</sub></span></h3>
+
+<div class="tbl-wrap"><table class="dpmk-tbl dpmk-tbl--calc">
+  <thead><tr><th class="num">i</th><th><span class="sym">v<sup>1</sup><sub>i</sub></span> 計數</th>
+    <th class="num">值</th><th><span class="sym">v<sup>2</sup><sub>i</sub></span> 計數</th>
+    <th class="num">值</th></tr></thead>
+  <tbody>
+    <tr><td class="num">0</td>
+      <td><span class="sym">0.2(7) + 0.5(6) + 0.3(3)</span></td><td class="num">5.3</td>
+      <td><span class="sym">0.30(6) + 0.60(5) + 0.10(−1)</span></td><td class="num">4.7</td></tr>
+    <tr><td class="num">1</td>
+      <td><span class="sym">0(0) + 0.5(5) + 0.5(1)</span></td><td class="num">3.0</td>
+      <td><span class="sym">0.10(7) + 0.60(4) + 0.30(0)</span></td><td class="num">3.1</td></tr>
+    <tr><td class="num">2</td>
+      <td><span class="sym">0(0) + 0(0) + 1(−1)</span></td><td class="num">−1.0</td>
+      <td><span class="sym">0.05(6) + 0.40(3) + 0.55(−2)</span></td><td class="num">0.4</td></tr>
+  </tbody>
+</table></div>
+
+<h3>Stage 3（最後一年）</h3>
+
+<div class="tbl-wrap"><table class="dpmk-tbl">
+  <caption>Stage 3</caption>
+  <thead><tr><th class="num">i</th><th class="num">f<sub>3</sub>(i, 1)</th>
+    <th class="num">f<sub>3</sub>(i, 2)</th><th class="num">f*<sub>3</sub>(i)</th>
+    <th class="num">k*</th></tr></thead>
+  <tbody>
+    <tr><td class="num">0</td><td class="num">5.3</td><td class="num">4.7</td>
+      <td class="num is-key">5.3</td><td class="num">1</td></tr>
+    <tr><td class="num">1</td><td class="num">3.0</td><td class="num">3.1</td>
+      <td class="num is-key">3.1</td><td class="num">2</td></tr>
+    <tr><td class="num">2</td><td class="num">−1.0</td><td class="num">0.4</td>
+      <td class="num is-key">0.4</td><td class="num">2</td></tr>
+  </tbody>
+</table></div>
+
+<p class="dpmk-note">
+  因為 <span class="sym">f*<sub>4</sub>(j) = 0</span>，
+  所以 <span class="sym">f<sub>3</sub>(i, k) = v<sup>k</sup><sub>i</sub></span>，
+  Stage 3 直接就係上面嗰個 <span class="sym">v</span> 表。
+</p>
+
+<h3>Stage 2</h3>
+
+<div class="tbl-wrap"><table class="dpmk-tbl dpmk-tbl--calc">
+  <thead><tr><th class="num">i</th><th><span class="sym">f<sub>2</sub>(i, 1)</span> 計數</th>
+    <th class="num">值</th><th><span class="sym">f<sub>2</sub>(i, 2)</span> 計數</th>
+    <th class="num">值</th><th class="num">f*<sub>2</sub></th>
+    <th class="num">k*</th></tr></thead>
+  <tbody>
+    <tr><td class="num">0</td>
+      <td><span class="sym">5.3 + 0.2(5.3) + 0.5(3.1) + 0.3(0.4)</span></td>
+      <td class="num">8.030</td>
+      <td><span class="sym">4.7 + 0.30(5.3) + 0.60(3.1) + 0.10(0.4)</span></td>
+      <td class="num">8.190</td>
+      <td class="num is-key">8.190</td><td class="num">2</td></tr>
+    <tr><td class="num">1</td>
+      <td><span class="sym">3.0 + 0.5(3.1) + 0.5(0.4)</span></td>
+      <td class="num">4.750</td>
+      <td><span class="sym">3.1 + 0.10(5.3) + 0.60(3.1) + 0.30(0.4)</span></td>
+      <td class="num">5.610</td>
+      <td class="num is-key">5.610</td><td class="num">2</td></tr>
+    <tr><td class="num">2</td>
+      <td><span class="sym">−1.0 + 1(0.4)</span></td>
+      <td class="num">−0.600</td>
+      <td><span class="sym">0.4 + 0.05(5.3) + 0.40(3.1) + 0.55(0.4)</span></td>
+      <td class="num">2.125</td>
+      <td class="num is-key">2.125</td><td class="num">2</td></tr>
+  </tbody>
+</table></div>
+
+<h3>Stage 1</h3>
+
+<div class="tbl-wrap"><table class="dpmk-tbl dpmk-tbl--calc">
+  <thead><tr><th class="num">i</th><th><span class="sym">f<sub>1</sub>(i, 1)</span> 計數</th>
+    <th class="num">值</th><th><span class="sym">f<sub>1</sub>(i, 2)</span> 計數</th>
+    <th class="num">值</th><th class="num">f*<sub>1</sub></th>
+    <th class="num">k*</th></tr></thead>
+  <tbody>
+    <tr><td class="num">0</td>
+      <td><span class="sym">5.3 + 0.2(8.19) + 0.5(5.61) + 0.3(2.125)</span></td>
+      <td class="num">10.3805</td>
+      <td><span class="sym">4.7 + 0.30(8.19) + 0.60(5.61) + 0.10(2.125)</span></td>
+      <td class="num">10.7355</td>
+      <td class="num is-key">10.7355</td><td class="num">2</td></tr>
+    <tr><td class="num">1</td>
+      <td><span class="sym">3.0 + 0.5(5.61) + 0.5(2.125)</span></td>
+      <td class="num">6.8675</td>
+      <td><span class="sym">3.1 + 0.10(8.19) + 0.60(5.61) + 0.30(2.125)</span></td>
+      <td class="num">7.9225</td>
+      <td class="num is-key">7.9225</td><td class="num">2</td></tr>
+    <tr><td class="num">2</td>
+      <td><span class="sym">−1.0 + 1(2.125)</span></td>
+      <td class="num">1.1250</td>
+      <td><span class="sym">0.4 + 0.05(8.19) + 0.40(5.61) + 0.55(2.125)</span></td>
+      <td class="num">4.22225</td>
+      <td class="num is-key">4.22225</td><td class="num">2</td></tr>
+  </tbody>
+</table></div>
+
+<div class="ans">
+  <p class="ans__lbl">答案</p>
+  <div class="ans__body">
+    <p><strong>第 1 年同第 2 年：無論土壤咩狀況，都要加肥料（<span class="sym">k* = 2</span>）。</strong></p>
+    <p><strong>第 3 年：只有喺狀態 2（土壤差）先加肥料</strong>
+      （Stage 3 嘅 <span class="sym">k*</span> 係 1、2、2）。</p>
+    <p>三年期總期望收益：
+      <span class="sym">f*<sub>1</sub>(0) = 10.7355</span>（土壤好）、
+      <span class="sym">f*<sub>1</sub>(1) = 7.9225</span>（一般）、
+      <span class="sym">f*<sub>1</sub>(2) = 4.22225</span>（差）。</p>
+  </div>
+</div>
+
+<div class="subhead"><span class="subhead__n">3.3</span><h2>窮舉法：比較 8 個靜態策略</h2></div>
+
+<p>
+  上面嘅倒推法適合<strong>有限期</strong>（<span class="sym">n</span> 年）。
+  如果要<strong>長期</strong>（無限期）最優，就要用講義 §5.8.2 嘅窮舉法：
+  列出所有<strong>靜態策略</strong>（stationary policy），
+  逐個計佢嘅長期平均收益。
+</p>
+
+<div class="note note--key">
+  <p class="note__label">窮舉法四步</p>
+  <ol style="margin:0">
+    <li>計每個策略嘅一步期望收益 <span class="sym">v<sup>s</sup><sub>i</sub></span>。</li>
+    <li>計策略 <span class="sym">s</span> 嘅穩態分佈
+      <span class="sym">π<sup>s</sup></span>（解
+      <span class="sym">(π<sup>s</sup>)<sup>T</sup>P<sup>s</sup> = (π<sup>s</sup>)<sup>T</sup></span>
+      加 <span class="sym">Σπ = 1</span>）。</li>
+    <li>計長期平均收益 <span class="sym">E<sub>s</sub> = Σ<sub>i</sub> π<sup>s</sup><sub>i</sub>
+      v<sup>s</sup><sub>i</sub></span>。</li>
+    <li>取 <span class="sym">E<sub>s</sub></span> 最大嗰個策略。</li>
+  </ol>
+</div>
+
+<div class="tbl-wrap"><table class="dpmk-tbl">
+  <caption>8 個靜態策略嘅結果（講義 Example 5.32）</caption>
+  <thead><tr><th class="num">s</th><th>策略</th>
+    <th class="num">v<sup>s</sup><sub>0</sub></th><th class="num">v<sup>s</sup><sub>1</sub></th>
+    <th class="num">v<sup>s</sup><sub>2</sub></th><th class="num">E<sub>s</sub></th></tr></thead>
+  <tbody>
+    <tr><td class="num">1</td><td>完全唔加肥料</td>
+      <td class="num">5.3</td><td class="num">3.0</td><td class="num">−1.0</td>
+      <td class="num">−1</td></tr>
+    <tr><td class="num">2</td><td><strong>一直加肥料</strong></td>
+      <td class="num">4.7</td><td class="num">3.1</td><td class="num">0.4</td>
+      <td class="num is-key"><strong>1331/590 ≈ 2.256</strong></td></tr>
+    <tr><td class="num">3</td><td>只在狀態 0 加肥料</td>
+      <td class="num">4.7</td><td class="num">3.0</td><td class="num">−1.0</td>
+      <td class="num">−1</td></tr>
+    <tr><td class="num">4</td><td>只在狀態 1 加肥料</td>
+      <td class="num">5.3</td><td class="num">3.1</td><td class="num">−1.0</td>
+      <td class="num">−1</td></tr>
+    <tr><td class="num">5</td><td>只在狀態 2 加肥料</td>
+      <td class="num">5.3</td><td class="num">3.0</td><td class="num">0.4</td>
+      <td class="num">531/308 ≈ 1.724</td></tr>
+    <tr><td class="num">6</td><td>狀態 0 或 1 加肥料</td>
+      <td class="num">4.7</td><td class="num">3.1</td><td class="num">−1.0</td>
+      <td class="num">−1</td></tr>
+    <tr><td class="num">7</td><td>狀態 0 或 2 加肥料</td>
+      <td class="num">4.7</td><td class="num">3.0</td><td class="num">0.4</td>
+      <td class="num">475/274 ≈ 1.734</td></tr>
+    <tr><td class="num">8</td><td>狀態 1 或 2 加肥料</td>
+      <td class="num">5.3</td><td class="num">3.1</td><td class="num">0.4</td>
+      <td class="num">997/450 ≈ 2.216</td></tr>
+  </tbody>
+</table></div>
+
+<p class="dpmk-note">
+  策略 2 嘅穩態分佈 <span class="sym">π = (6/59, 31/59, 22/59)</span>，
+  所以
+  <span class="sym">E<sub>2</sub> = (6/59)(4.7) + (31/59)(3.1) + (22/59)(0.4)
+  = 1331/590 ≈ 2.256</span>，係八個之中最大。
+</p>
+
+<div class="ans">
+  <p class="ans__lbl">答案</p>
+  <div class="ans__body">
+    <p><strong>策略 2（一直加肥料）長期平均收益最高，
+      E = 1331/590 ≈ 2.256</strong>，比策略 8（≈ 2.216）好。</p>
+    <p>即係話：<strong>長期最優策略係無論土壤咩狀況都加肥料</strong>。</p>
+  </div>
+</div>
+
+<div class="trap">
+  <p class="trap__lbl">易錯點：有限期 vs 長期</p>
+  <ul style="margin:0">
+    <li>倒推法（Stage n → Stage 1）答嘅係<strong>有限期 n 年</strong>最優，
+      結論會隨年份變（3 年期第 3 年唔使加肥料，但 1、2 年要加）。</li>
+    <li>窮舉法答嘅係<strong>長期平均</strong>最優，結論係一個固定規則
+      （策略 2：一直加）。</li>
+    <li>兩者答案<strong>唔一樣</strong>係正常嘅，唔係矛盾 ——
+      問嘅問題唔同。如果考題冇講明，就寫低你當做邊一種。</li>
+  </ul>
+</div>
+
+</section>
+
+<div class="subhead"><span class="subhead__n">工具</span><h2>互動計算器</h2></div>
+
+<p>
+  下面三個工具可以即刻驗證你手算嘅答案。
+  如果你砌嘅表同計算器出嚟唔同，就一定有一邊錯 —— 呢個係最好嘅自查方法。
+</p>
+
+<section class="tool"><div class="tool__hd"><h3 class="tool__t">馬爾可夫鏈轉移矩陣計算器</h3><span class="tool__badge">互動</span></div><p class="tool__hint">改 P 同 n 睇吓 Pⁿ 點樣變。預設就係天氣問題嘅轉移矩陣。</p><div data-mc='{"P": [[0.8, 0.2], [0.6, 0.4]], "states": ["0 乾", "1 雨"], "n": 2}'></div></section>
+<section class="tool"><div class="tool__hd"><h3 class="tool__t">貝爾曼倒推表生成器</h3><span class="tool__badge">互動</span></div><p class="tool__hint">用“名稱:單位收益:單位消耗”格式輸入，最多 40 單位資源。預設就係 Example 4.3 嘅三種貨物。</p><div data-dp='{"items": [{"name": "貨物 1（每單位 65，佔 2 容量）", "v": 65, "w": 2}, {"name": "貨物 2（每單位 30，佔 1 容量）", "v": 30, "w": 1}, {"name": "貨物 3（每單位 80，佔 3 容量）", "v": 80, "w": 3}], "Y": 5, "sense": "max"}'></div></section>
+<section class="tool"><div class="tool__hd"><h3 class="tool__t">吸收鏈計算器（附帶基本矩陣）</h3><span class="tool__badge">互動</span></div><p class="tool__hint">呢個係信用評級問題嘅重排矩陣（Example 5.29）。將 n 調大就會見到 Pⁿ 收斂去吸收概率。</p><div data-mc='{"P": [[0.2, 0.1, 0.7, 0.0], [0.1, 0.2, 0.5, 0.2], [0.0, 0.0, 1.0, 0.0], [0.0, 0.0, 0.0, 1.0]], "states": ["1", "2", "0 吸收", "3 吸收"], "n": 5}'></div></section>
+
+<div class="rule">三章總結</div>
+
+<div class="tbl-wrap"><table>
+  <caption>DP / Markov / MDP 對照表</caption>
+  <thead><tr><th></th><th>動態規劃</th><th>馬爾可夫鏈</th>
+    <th>馬爾可夫決策過程</th></tr></thead>
+  <tbody>
+    <tr><td><strong>你做緊乜</strong></td>
+      <td>拆解多階段決策問題</td><td>描述狀態隨機演變</td>
+      <td>控制狀態隨機演變</td></tr>
+    <tr><td><strong>核心結構</strong></td>
+      <td>六要素 ＋ 倒推表</td><td>轉移矩陣 <span class="sym">P</span></td>
+      <td>轉移矩陣 <span class="sym">P<sup>k</sup></span> ＋ 收益 <span class="sym">R<sup>k</sup></span></td></tr>
+    <tr><td><strong>關鍵式</strong></td>
+      <td><span class="sym">f<sub>j</sub> = max<sub>x</sub>
+      {r<sub>j</sub>(x) + f*<sub>j+1</sub>}</span></td>
+      <td><span class="sym">P<sup>(n)</sup> = P<sup>n</sup></span>、
+        <span class="sym">π = πP</span></td>
+      <td><span class="sym">f<sub>t</sub>(i,k) = v<sup>k</sup><sub>i</sub> +
+        Σ<sub>j</sub> p<sup>k</sup><sub>ij</sub> f*<sub>t+1</sub>(j)</span></td></tr>
+    <tr><td><strong>方向</strong></td>
+      <td>倒推（後往前）</td><td>冇方向，但有極限</td>
+      <td>有限期倒推；長期窮舉策略</td></tr>
+    <tr><td><strong>典型題</strong></td>
+      <td>資源分配、設備更換、存貨</td>
+      <td>天氣、賭博、機台故障、信用評級</td>
+      <td>園丁施肥、廣告投放</td></tr>
+  </tbody>
+</table></div>
+
+<h3>考試寫題自檢清單</h3>
+
+<ol>
+  <li>DP 題：有冇寫齊<strong>六要素</strong>（階段、狀態、決策、轉移、遞推、邊界）？
+    目標 <span class="sym">f*<sub>1</sub>(Y)</span> 寫咗未？</li>
+  <li>DP 題：砌表嗰陣，每一格嘅<strong>計數過程</strong>寫咗未？
+    唔好淨係填數字。</li>
+  <li>Markov 題：轉移矩陣<strong>行同列冇掉轉</strong>？
+    每行加埋係咪等於 1？</li>
+  <li>Markov 題：解穩態方程嗰陣，講明咗<strong>刪走邊條</strong>方程。</li>
+  <li>Markov 題：如果係吸收鏈，有冇<strong>重新排列狀態順序</strong>？</li>
+  <li>MDP 題：一步期望收益係咪用
+    <span class="sym">Σ<sub>j</sub> p<sub>ij</sub> r<sub>ij</sub></span>
+    （逐格相乘）而唔係矩陣乘積？</li>
+  <li>MDP 題：答嘅係<strong>有限期</strong>定<strong>長期</strong>？寫低咗未？</li>
+</ol>
+
+<div class="note note--exam">
+  <p class="note__label">同其他頁嘅關係</p>
+  <p style="margin:0">
+    呢一頁係<strong>概念教學</strong>。
+    <a href="hw-guide.html#hw4">作業四逐步解</a>有 DP 嘅完整手算題目
+    （士多投資同機台維修），
+    <a href="hw-guide.html#hw5">作業五逐步解</a>有 Markov 鏈嘅完整手算題目
+    （機台狀態同賭徒破產）。
+    兩邊嘅數字唔重複，可以對住練。
+  </p>
+</div>
+
+<div class="rule">原文出處</div>
+<div class="docs"><a class="doc" href="assets/pdf/lec-ch04-dynamic-programming-2018.pdf" target="_blank" rel="noopener"><span class="doc__icon">PDF</span><span><span class="doc__t">2018 舊版講義 · 第 4 章 動態規劃</span> <span class="doc__d">76 頁；本頁第一章出處</span></span></a>
+<a class="doc" href="assets/pdf/lec-ch05-markov-chains-2018.pdf" target="_blank" rel="noopener"><span class="doc__icon">PDF</span><span><span class="doc__t">2018 舊版講義 · 第 5 章 馬爾可夫鏈</span> <span class="doc__d">82 頁；本頁第二章出處</span></span></a>
+<a class="doc" href="assets/pdf/lec-ch05b-markov-decision-2018.pdf" target="_blank" rel="noopener"><span class="doc__icon">PDF</span><span><span class="doc__t">2018 舊版講義 · §5.8 馬爾可夫決策過程</span> <span class="doc__d">24 頁；本頁第三章出處</span></span></a>
+<a class="doc" href="assets/pdf/lec-ch04.pdf" target="_blank" rel="noopener"><span class="doc__icon">PDF</span><span><span class="doc__t">2025–26 現行講義 · 第 4 章 一維無約束</span> <span class="doc__d">對照：現行講義冇 DP 同 Markov</span></span></a>
+<a class="doc" href="assets/pdf/lec-ch05.pdf" target="_blank" rel="noopener"><span class="doc__icon">PDF</span><span><span class="doc__t">2025–26 現行講義 · 第 5 章 多維無約束</span> <span class="doc__d">對照：同上</span></span></a></div>
+<nav class="pagenav"><a class="prev" href="ch6-constrained.html"><small>← 上一頁</small><strong>第 3 章 §3.4–3.5 KKT</strong></a><a class="next" href="formulas.html"><small>下一頁 →</small><strong>公式速查表</strong></a></nav>
+    </main>
+
+    <footer class="foot">
+      <div class="foot__in">
+        <div>
+          <strong>SEEM3440 運籌學（二）</strong><br>
+          終期試 — 12 月 17 日（四）12:30–14:30，大學體育館。<br>
+          開卷，只准紙本；所有電子器材一律禁止。
+        </div>
+        <div class="foot__sig">
+          由 <strong>Carlos</strong>（學號 1155214176）自學編製<br>
+          香港中文大學 系統工程及工程管理學系<br>
+          講義版權 © 吳志光博士（Dr. Ng Chi-Kong）
+        </div>
+      </div>
+      <p class="foot__note">
+        呢個網站係一個人讀書時整出嚟嘅讀書筆記，主要用途係考試前可以快速翻返公式表同自己嘅推導步驟。
+        內容以課程講義為準；如果同老師講嘅有出入，梗係以老師為準。唔好轉發課程材料。
+      </p>
+    </footer>
+  </div>
+</div>
+<script src="assets/js/tools.js" defer></script>
+</body>
+</html>

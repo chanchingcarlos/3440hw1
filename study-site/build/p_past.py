@@ -21,6 +21,19 @@ BODY = r"""
     ["<strong>1717–18</strong>", "12", "18", "70", "—", "—", "<strong>100</strong>"],
 ], aligns=["l", "r", "r", "r", "r", "r", "r"]) + r"""
 
+<div class="note note--warn">
+  <p class="note__label">舊題唔一定照抄得</p>
+  <p style="margin:0">
+    考試章程明講：<strong>“this year’s curriculum is new, so some questions in the past
+    papers are no longer relevant.”</strong>
+    即係話下面呢啲舊題<strong>唔可以照抄答案</strong> ——
+    今年課程重新編排過章節（2025–26 版講義將非線性規劃由舊版嘅一章拆成第 3 至 6 章），
+    所以要對住每條題嘅<strong>對應章節</strong>睇清楚先做。
+    尤其係歷屆卷冇出過嘅動態規劃同馬爾可夫鏈，
+    雖然舊卷冇題目參考，但一樣喺<strong>Scope: All materials</strong>範圍內。
+  </p>
+</div>
+
 <div class="note note--key">
   <p class="note__label">要留意嘅規律</p>
   <p style="margin:0">

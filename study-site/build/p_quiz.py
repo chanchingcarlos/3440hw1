@@ -325,6 +325,66 @@ Q = [
        exp="<strong>每題另起一頁，並在每頁頂部清楚寫上題號。</strong>"
            "唔寫題號會直接扣分 —— 尤其係有五題、而且有大量圖嘅情況。"),
 
+    dict(tag="DP", a=1, opts=[
+        "由第一個階段開始，逐階段向後推",
+        "由最後一個階段開始，逐階段向前推（倒推法）",
+        "邊行邊計，唔需要預先砌表",
+        "隨意，兩種都得",
+    ], q="動態規劃嘅<strong>倒推法</strong>（backward recursion）係點樣行嘅？",
+       exp="倒推法係<strong>由最後一個階段開始</strong>砌起。"
+           "先計「仲得一個階段」時每個狀態嘅最優值，再向前一個階段推。"
+           "砌出嘅表係「階段 × 狀態」，每一格都係「本階段收益 + 下一階段最優值」嘅最大值。"
+           "向前推嘅原因好簡單：最後一個階段嘅答案唔需要靠任何後續決定，所以可以先計。"),
+
+    dict(tag="DP", a=2, opts=[
+        "狀態越多越好，咁樣最靈活",
+        "狀態一定要細過收益",
+        "狀態要足以決定「由呢度開始仲可以做咩」，唔可以兩個唔同時點共用同一狀態",
+        "狀態同階段數目一樣就夠",
+    ], q="揀 DP 嘅<strong>狀態</strong>（state）嗰陣，最重要嘅判準係咩？",
+       exp="有效狀態嘅條件係：<strong>由同一個狀態出發，之後仲有咩選擇係完全一樣嘅</strong>。"
+           "如果兩個唔同時點雖然狀態標籤一樣，但之後嘅可行選擇唔同，咁就要拆開做兩個狀態。"
+           "狀態太細會失去「由呢度可以做咩」嘅資訊，太大會令表爆炸 —— "
+           "呢個就係 DP 最核心嘅建模技巧。"),
+
+    dict(tag="Markov", a=0, opts=[
+        "P(i,j) = 由狀態 i 一步去到狀態 j 嘅機率，每行加埋等於 1",
+        "P(i,j) = 由狀態 j 一步去到狀態 i 嘅機率，每行加埋等於 1",
+        "P(i,j) = 狀態 i 同 j 之間嘅相關係數",
+        "P(i,j) = 狀態 i 停留喺 j 嘅期望時間",
+    ], q="馬爾可夫鏈嘅轉移機率矩陣 <span class='sym'>P</span>，"
+       "<span class='sym'>P<sub>ij</sub></span> 應該點理解？",
+       exp="<span class='sym'>P<sub>ij</sub> = P(X<sub>t+1</sub> = j | X<sub>t</sub> = i)</span>，"
+           "即係「已知而家喺狀態 i，下一個時刻去狀態 j」嘅機率。"
+           "係<strong>列</strong>睇：每一行加埋等於 1（由某個狀態出發，下一個狀態總係有一個）。"
+           "寫表時記住呢個方向，就唔會整到轉置。"),
+
+    dict(tag="Markov", a=1, opts=[
+        "π = πP",
+        "π = Pπ",
+        "π = πP²",
+        "π = π − P",
+    ], q="穩態分佈（steady-state distribution）<span class='sym'>π</span> 滿足邊個方程？",
+       exp="<strong>π = πP</strong>，即係「用 π 做分佈行一次轉移之後，分佈唔變」。"
+           "配合 <span class='sym'>Σ π<sub>i</sub> = 1</span> 求解。"
+           "要留意方向：<span class='sym'>π</span> 係<strong>行向量</strong>所以寫 <span class='sym'>πP</span>；"
+           "如果用列向量就寫 <span class='sym'>π<sup>T</sup> = P<sup>T</sup>π<sup>T</sup></span>。"
+           "計完之後一定要<strong>代返去驗算</strong> πP 係咪等於 π。"),
+
+    dict(tag="Markov", a=3, opts=[
+        "1.5",
+        "2",
+        "2.5",
+        "3",
+    ], q="吸收鏈：每一步有機率 <span class='sym'>0.5</span> 離開暫態狀態進入吸收狀態，"
+       "其餘 <span class='sym'>0.5</span> 機率留返喺原狀。"
+       "由暫態狀態出發到達吸收狀態嘅<strong>期望步數</strong>係幾多？",
+       exp="<strong>2 步。</strong>呢個係幾何分佈：期望 = <span class='sym'>1/p = 1/0.5 = 2</span>。"
+           "用矩陣寫法：<span class='sym'>t = N(I − Q)<sup>−1</sup></span>，"
+           "其中 <span class='sym'>Q</span> 係暫態之間嘅轉移矩陣、"
+           "<span class='sym'>N = (I − Q)<sup>−1</sup></span> 係基本矩陣 —— "
+           "呢條 <span class='sym'>(I − Q)<sup>−1</sup></span> 幾乎每次都一定考，記熟佢。"),
+
     dict(tag="題型", a=1, opts=[
         "12 月 5 日之前登記 1 至 2 部科學計算機",
         "完全唔需要登記",
@@ -340,7 +400,7 @@ BODY = r"""
   <p class="masthead__eyebrow">自測</p>
   <h1>自測測驗</h1>
   <p class="masthead__lede">
-    30 條題目，每一條都對應歷屆試卷真實出過嘅題型。
+    36 條題目，每一條都對應歷屆試卷真實出過嘅題型，或者係 DP／馬爾可夫鏈嘅核心概念。
     每條都有解析，答錯會即刻話你知錯喺邊同正確答案係咩。
     當係考前嘅快速體檢 —— 全部答啱先好過背書。
   </p>
@@ -398,12 +458,24 @@ BODY = r"""
     <p>Lagrangian、KKT 條件、臨界方向同二階判別。</p>
     <a class="card__link" href="ch6-constrained.html">開啟</a>
   </div>
+  <div class="card">
+    <p class="card__tag">動態規劃</p>
+    <h3>2018 舊版 第 4 章</h3>
+    <p>貝爾曼原理、狀態設計、倒推法砌表。</p>
+    <a class="card__link" href="dpmk.html">開啟</a>
+  </div>
+  <div class="card">
+    <p class="card__tag">馬爾可夫鏈</p>
+    <h3>2018 舊版 第 5 章</h3>
+    <p>轉移矩陣、穩態分佈、吸收鏈同 MDP。</p>
+    <a class="card__link" href="dpmk.html">開啟</a>
+  </div>
 </div>
 
 <div class="rule">再深入啲</div>
 
 """ + kcards([
-    ("完整公式", "全科 173 條公式一頁紙，每條有中文解釋同“幾時用”。", "copper"),
+    ("完整公式", "全科核心公式一頁紙，每條有中文解釋同“幾時用”。", "copper"),
     ("逐題解答", "2526 終期試五條題嘅完整官方解答拆解，每一步都有分數分配。", "copper"),
     ("歷屆試卷", "1718、2122、2526 三份舊卷逐題拆解，標明對應邊一章。", "copper"),
     ("線搜索模擬器", "自己砌表之前先喺度試一次，睇下淘汰過程點樣行。", "copper"),
@@ -415,7 +487,7 @@ if __name__ == "__main__":
     out.write_text(page(
         slug="quiz.html",
         title="自測測驗",
-        crumb="<b>自測</b> · 31 題 · 即時計分",
+        crumb="<b>自測</b> · 36 題 · 即時計分",
         body=BODY,
     ), encoding="utf-8")
     print("wrote", out, "—", len(Q), "questions")

@@ -32,10 +32,12 @@
 <a href="ch4-nlp-1d.html">§3.2 一維無約束<span class="n">線搜索</span></a>
 <a href="ch5-nlp-nd.html">§3.3 多維無約束<span class="n">下降法</span></a>
 <a href="ch6-constrained.html">§3.4–3.5 約束最優化<span class="n">KKT</span></a>
+<div class="rail__group">今年評核內容 — 全範圍必溫</div>
+<a href="dpmk.html">動態規劃 + 馬爾可夫鏈 + MDP<span class="n">DP／MK</span></a>
 <div class="rail__group">參考</div>
 <a href="formulas.html" aria-current="page">公式速查表<span class="n">必背</span></a>
 <a href="glossary.html">術語對照表<span class="n">EN＋中</span></a>
-<a href="quiz.html">自測測驗<span class="n">31 題</span></a>
+<a href="quiz.html">自測測驗<span class="n">36 題</span></a>
 <a href="library.html">PDF 資料庫<span class="n">121 份</span></a>
 <div class="rail__group">習題詳解</div>
 <a href="hw-guide.html">五份作業逐步解<span class="n">手算</span></a>
@@ -372,6 +374,57 @@ fathoming 同最優性判斷；如果未被 fathom，就當佢係第一次完整
 唔好假設每個 <span class="sym">μ<sub>j</sub></span> 都係 0，要用第 4 條逐個推。
 </div></div>
 
+<div class="rule">動態規劃與馬爾可夫鏈</div>
+
+<div class="formula" data-ff="Bellman&#x27;s Principle of Optimality Bellman&#x27;s Principle of Optimality 貝爾曼最優性原理 f n (s) = max u { r(s, u) + f n+1 (s&#x27;) } ， 其中 s 係狀態、 u 係決策、 s&#x27; = T(s, u) 係轉移後狀態。 f n (s) 係由狀態 s 出發仲有 n 個階段時嘅最優總收益。 倒推法順序： 由最後一個階段 f N (s) = r(s) 開始， 逐個階段向前推，"><span class="formula__lbl"><span class="termlbl"><span class="termlbl__en">Bellman's Principle of Optimality</span><span class="termlbl__zh">貝爾曼最優性原理</span></span></span><div class="formula__body">
+<span class="sym">f<sub>n</sub>(s) = max<sub>u</sub> { r(s, u) + f<sub>n+1</sub>(s') }</span>，
+其中 <span class="sym">s</span> 係狀態、<span class="sym">u</span> 係決策、
+<span class="sym">s' = T(s, u)</span> 係轉移後狀態。
+<span class="sym">f<sub>n</sub>(s)</span> 係由狀態 <span class="sym">s</span> 出發仲有
+<span class="sym">n</span> 個階段時嘅最優總收益。
+</div><div class="formula__note">
+<strong>倒推法順序：</strong>由最後一個階段 <span class="sym">f<sub>N</sub>(s) = r(s)</span> 開始，
+逐個階段向前推，砌一張“階段 × 狀態”嘅表。
+</div></div><div class="formula" data-ff="DP Standard Elements DP Standard Elements DP 五大要素 stage （階段）、 state （狀態）、 decision （決策）、 transition function （轉移函數）、 return function （收益函數）。 最易錯： 狀態一定要足以決定“由呢度開始仲可以做咩”—— 如果同一個狀態喺唔同時點有唔同選擇，就唔係有效狀態。"><span class="formula__lbl"><span class="termlbl"><span class="termlbl__en">DP Standard Elements</span><span class="termlbl__zh">DP 五大要素</span></span></span><div class="formula__body">
+<span class="sym">stage</span>（階段）、<span class="sym">state</span>（狀態）、
+<span class="sym">decision</span>（決策）、<span class="sym">transition function</span>（轉移函數）、
+<span class="sym">return function</span>（收益函數）。
+</div><div class="formula__note">
+<strong>最易錯：</strong>狀態一定要足以決定“由呢度開始仲可以做咩”——
+如果同一個狀態喺唔同時點有唔同選擇，就唔係有效狀態。
+</div></div><div class="formula" data-ff="Transition Probability Matrix Transition Probability Matrix 狀態轉移機率矩陣 P ij = P(X t+1 = j | X t = i) ， P 每行加埋等於 1。n 步轉移機率矩陣係 P (n) = P n 。 方向要睇清楚： 如果老師用列向量（ x t+1 = Pᵀx t ）， 就要按佢嘅寫法，唔好自己改。畫表時每格寫點解係咁數。"><span class="formula__lbl"><span class="termlbl"><span class="termlbl__en">Transition Probability Matrix</span><span class="termlbl__zh">狀態轉移機率矩陣</span></span></span><div class="formula__body">
+<span class="sym">P<sub>ij</sub> = P(X<sub>t+1</sub> = j | X<sub>t</sub> = i)</span>，
+<span class="sym">P</span> 每行加埋等於 1。n 步轉移機率矩陣係
+<span class="sym">P<sup>(n)</sup> = P<sup>n</sup></span>。
+</div><div class="formula__note">
+<strong>方向要睇清楚：</strong>如果老師用列向量（<span class="sym">x<sub>t+1</sub> = Pᵀx<sub>t</sub></span>），
+就要按佢嘅寫法，唔好自己改。畫表時每格寫點解係咁數。
+</div></div><div class="formula" data-ff="Steady-state Distribution Steady-state Distribution 穩態分佈 π = πP ，即 π(P − I) = 0 ，連同 Σ i π i = 1 。 另一個寫法： π T (P − I) = 0 （行向量）。 步驟： ① 寫出平衡方程（通常得 n − 1 條獨立方程）； ② 加總和等於 1；③ 聯立求解；④ 驗算 把 π 代回 πP 睇係咪等於 π。"><span class="formula__lbl"><span class="termlbl"><span class="termlbl__en">Steady-state Distribution</span><span class="termlbl__zh">穩態分佈</span></span></span><div class="formula__body">
+<span class="sym">π = πP</span>，即 <span class="sym">π(P − I) = 0</span>，連同
+<span class="sym">Σ<sub>i</sub> π<sub>i</sub> = 1</span>。
+另一個寫法：<span class="sym">π<sup>T</sup>(P − I) = 0</span>（行向量）。
+</div><div class="formula__note">
+<strong>步驟：</strong>① 寫出平衡方程（通常得 n − 1 條獨立方程）；
+② 加總和等於 1；③ 聯立求解；④ <strong>驗算</strong>把 π 代回 <span class="sym">πP</span> 睇係咪等於 π。
+</div></div><div class="formula" data-ff="Absorbing Chain Absorbing Chain 吸收鏈 吸收狀態係 P ii = 1 嘅狀態；一旦進入就永遠留喺度。 矩陣 P 可寫成 P = [Q R; 0 I] ， Q 係暫態狀態之間嘅轉移、 R 係由暫態到吸收狀態嘅轉移。 F = (I − Q) −1 係基本矩陣。 期望步數 由 t = N( I − Q ) −1 計 （ N 係起始狀態個數）。"><span class="formula__lbl"><span class="termlbl"><span class="termlbl__en">Absorbing Chain</span><span class="termlbl__zh">吸收鏈</span></span></span><div class="formula__body">
+吸收狀態係 <span class="sym">P<sub>ii</sub> = 1</span> 嘅狀態；一旦進入就永遠留喺度。
+矩陣 <span class="sym">P</span> 可寫成 <span class="sym">P = [Q R; 0 I]</span>，
+<span class="sym">Q</span> 係暫態狀態之間嘅轉移、<span class="sym">R</span> 係由暫態到吸收狀態嘅轉移。
+<span class="sym">F = (I − Q)<sup>−1</sup></span> 係基本矩陣。
+</div><div class="formula__note">
+<strong>期望步數</strong>由 <span class="sym">t = N( I − Q )<sup>−1</sup></span> 計
+（<span class="sym">N</span> 係起始狀態個數）。
+</div></div><div class="formula" data-ff="Markov Decision Process (MDP) Markov Decision Process (MDP) 馬爾可夫決策過程 一個 MDP 由五樣嘢組成：狀態集 S 、決策集 A 、 轉移機率 P(s&#x27;|s,a) 、收益 r(s,a,s&#x27;) 、折扣因子 γ ∈ [0, 1) 。目標係搵一個 策略 π: S → A ，最大化 V π (s) = E π [ Σ t=0 ∞ γ t R t+1 | X t = s ] 。 Bellman 最優方程："><span class="formula__lbl"><span class="termlbl"><span class="termlbl__en">Markov Decision Process (MDP)</span><span class="termlbl__zh">馬爾可夫決策過程</span></span></span><div class="formula__body">
+一個 MDP 由五樣嘢組成：狀態集 <span class="sym">S</span>、決策集 <span class="sym">A</span>、
+轉移機率 <span class="sym">P(s'|s,a)</span>、收益 <span class="sym">r(s,a,s')</span>、折扣因子
+<span class="sym">γ ∈ [0, 1)</span>。目標係搵一個 <strong>策略</strong>
+<span class="sym">π: S → A</span>，最大化
+<span class="sym">V<sup>π</sup>(s) = E<sub>π</sub>[ Σ<sub>t=0</sub><sup>∞</sup> γ<sup>t</sup> R<sub>t+1</sub> | X<sub>t</sub> = s ]</span>。
+</div><div class="formula__note">
+<strong>Bellman 最優方程：</strong>
+<span class="sym">V*(s) = max<sub>a</sub> { Σ<sub>s'</sub> P(s'|s,a)[ r(s,a,s') + γ V*(s') ] }</span>。
+</div></div>
+
 <div class="rule">考試常用英文句式</div>
 
 <div class="tbl-wrap"><table class=""><thead><tr><th class="">場合</th><th class="">照抄呢句</th></tr></thead><tbody><tr><td class="">證明正定</td><td class="">Its leading principal minors are 3 and 55. Since both are positive, the Hessian is positive definite by Sylvester's criterion.</td></tr><tr><td class="">fathom 測試</td><td class="">Bound ≈ 23.33 &gt; z* = 23, so test 1 fails. The LP relaxation has no feasible solution, so it is fathomed by test 2.</td></tr><tr><td class="">LP 解係整數</td><td class="">The optimal solution of the LP relaxation is integral, so the node is fathomed by test 3 and becomes the incumbent solution.</td></tr><tr><td class="">分支變數</td><td class="">The first fractional variable in natural order is x₁ = 3.75, so we branch on x₁.</td></tr><tr><td class="">KKT</td><td class="">The multiplier μ₁ = 0 by complementary slackness since g₁(x*) &lt; 0.</td></tr><tr><td class="">切空間</td><td class="">The critical direction y must satisfy ∇h(x*)ᵀy = 0.</td></tr></tbody></table></div>
@@ -395,7 +448,7 @@ fathoming 同最優性判斷；如果未被 fathom，就當佢係第一次完整
   </p>
 </div>
 
-<nav class="pagenav"><a class="prev" href="ch6-constrained.html"><small>← 上一頁</small><strong>第 3 章 §3.4–3.5 KKT</strong></a><a class="next" href="glossary.html"><small>下一頁 →</small><strong>術語對照表</strong></a></nav>
+<nav class="pagenav"><a class="prev" href="dpmk.html"><small>← 上一頁</small><strong>2018 舊版 · DP／Markov／MDP</strong></a><a class="next" href="glossary.html"><small>下一頁 →</small><strong>術語對照表</strong></a></nav>
     </main>
 
     <footer class="foot">
